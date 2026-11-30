@@ -878,6 +878,138 @@ paths:
           headers:
             Retry-After:
               schema: { type: integer, minimum: 1 }
+  /auth/options:
+    get:
+      tags: [Authentication]
+      operationId: getNativeAuthOptions
+      summary: Get sign-in methods configured on this deployment
+      description: Public display metadata only. Provider names and IDs come from this server's configuration. No credentials are exposed; responses are never cached.
+      security: []
+      responses:
+        "200":
+          description: Available sign-in methods
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [passwordEnabled, browserSignIn, providers]
+                properties:
+                  passwordEnabled:
+                    type: boolean
+                  browserSignIn:
+                    type: boolean
+                  providers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name]
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+  /auth/browser/start:
+    post:
+      tags: [Authentication]
+      summary: Start native browser sign-in using the existing web SSO providers
+      security: []
+      description: Requires an external SSO provider configured on this deployment. Creates a ten-minute PKCE-bound handoff. The native app opens /api/v1/auth/browser/authorize with the returned requestId. Callback destinations are fixed by the server.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [codeChallenge, codeChallengeMethod, state]
+              properties:
+                codeChallenge: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                codeChallengeMethod: { type: string, const: S256 }
+                state: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                deviceName: { type: string, minLength: 1, maxLength: 80, default: iOS }
+      responses:
+        "201":
+          description: Browser handoff created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [requestId, expiresAt]
+                properties:
+                  requestId: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                  expiresAt: { type: string, format: date-time }
+        "400": { description: Invalid sign-in request }
+        "413": { description: Request exceeds 4096 bytes }
+        "429": { description: Too many sign-in attempts }
+  /auth/browser/authorize:
+    get:
+      tags: [Authentication]
+      summary: Open native sign-in in the system authentication browser
+      security: []
+      description: Binds a host-only browser cookie, redirects through the existing web login if needed, and displays explicit account and organization confirmation. No bearer token is accepted as browser authentication.
+      parameters:
+        - in: query
+          name: request
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+      responses:
+        "200": { description: HTML account confirmation }
+        "303": { description: Continue through web login }
+        "403": { description: Invalid browser binding or unavailable account }
+        "410": { description: Expired or already approved handoff }
+  /auth/browser/complete:
+    post:
+      tags: [Authentication]
+      summary: Confirm or cancel a native browser handoff
+      security: []
+      description: Requires the bound browser cookie, same-origin Origin header, CSRF value from the confirmation form and a valid web session for approval. Redirects only to de.polyxo.openinventory://auth/callback with state and a one-time code or access_denied. Codes expire after sixty seconds.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [requestId, csrf, decision]
+              properties:
+                requestId: { type: string }
+                csrf: { type: string }
+                decision: { type: string, enum: [allow, deny] }
+                organizationId: { type: string, format: uuid }
+                userId: { type: string, format: uuid }
+      responses:
+        "303": { description: Return one-time code or cancellation to the native app }
+        "403": { description: Invalid confirmation or access denied }
+        "409": { description: Handoff already used }
+        "410": { description: Expired or already approved handoff }
+  /auth/browser/exchange:
+    post:
+      tags: [Authentication]
+      summary: Exchange a native sign-in code with its original PKCE verifier
+      security: []
+      description: Atomically consumes the server-bound code and issues a revocable user-bound token. Rechecks active user, session version, membership and current role policy. Invalid verifiers do not consume the code; successful codes cannot be replayed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, code, codeVerifier]
+              properties:
+                requestId: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                code: { type: string, pattern: '^[A-Za-z0-9_-]{43}$' }
+                codeVerifier: { type: string, pattern: '^[A-Za-z0-9._~-]{43,128}$' }
+      responses:
+        "201":
+          description: Revocable native device session issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NativeLoginResponse" }
+        "400": { description: Invalid exchange request }
+        "401": { description: Invalid or expired code or session }
+        "403": { description: Current account or role cannot connect a native app }
+        "404": { description: Organization membership is no longer available }
+        "429": { description: Too many exchange attempts }
   /auth/logout:
     parameters:
       - { $ref: "#/components/parameters/OrganizationId" }
@@ -2292,6 +2424,14 @@ paths:
       description: Creates up to 1,000 items from a raw CSV body of at most 5 MB. Rows are validated independently, existing items are never overwritten, and structured fields may contain JSON. The same Idempotency-Key and identical file can be retried safely.
       parameters:
         - { $ref: "#/components/parameters/RequiredIdempotencyKey" }
+        - in: query
+          name: system
+          schema: { type: string, enum: [open-inventory, snipe-it, homebox], default: open-inventory }
+          description: Source CSV schema. External CSV also accepts semicolon or tab delimiters. Extra columns are retained in notes; attachments and relationships are not migrated.
+        - in: query
+          name: currency
+          schema: { type: string, pattern: "^[A-Za-z]{3}$", default: EUR }
+          description: Currency for external purchase prices without a currency column. Included in the external import idempotency hash.
       requestBody:
         required: true
         content:
@@ -2299,7 +2439,7 @@ paths:
             schema:
               type: string
               format: binary
-              description: UTF-8 CSV with a required name header. See CsvImportResponse for row-level outcomes.
+              description: UTF-8 CSV using the selected source schema (native CSV requires name). See CsvImportResponse for row-level outcomes.
           application/csv:
             schema: { type: string, format: binary }
           application/vnd.ms-excel:
@@ -2335,6 +2475,10 @@ paths:
       description: Returns up to 100,000 inventory records. CSV remains the default and is BOM-prefixed with potential spreadsheet formulas escaped. Excel includes formatted, filterable inventory and variant sheets; PDF is a compact printable report.
       parameters:
         - in: query
+          name: system
+          schema: { type: string, enum: [open-inventory, snipe-it, homebox], default: open-inventory }
+          description: Destination CSV schema. External systems require format=csv. Snipe-IT requires one unit per entry; Homebox portable text limits are checked before download.
+        - in: query
           name: format
           schema: { type: string, enum: [csv, xlsx, pdf], default: csv }
           description: Download format. Omitting the parameter preserves the existing CSV response.
@@ -2358,6 +2502,7 @@ paths:
               schema: { type: string, format: binary }
         "400": { description: "Unsupported export format" }
         "413": { description: "The workspace contains more than 100,000 records" }
+        "422": { description: "Inventory cannot be represented in the selected destination format; no partial file is returned" }
   /resources/batch:
     parameters:
       - { $ref: "#/components/parameters/OrganizationId" }
@@ -4600,8 +4745,10 @@ paths:
       tags:
         - Label printing
       summary: List enabled shared printers
-      description: Requires a browser session with labels.read. online means an agent poll was received
-        within 45 seconds.
+      description: Requires a browser session with labels.read. online means an agent
+        heartbeat within 45 seconds. telemetry and checkedAt describe a separate
+        device observation, which also expires after 45 seconds. Queue discovery
+        alone does not imply device readiness.
       security:
         - adminSession: []
       responses:
@@ -4619,15 +4766,15 @@ paths:
                     items:
                       $ref: "#/components/schemas/SharedPrinter"
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
     post:
       tags:
         - Label printing
       summary: Provision a shared Office printer
-      description: Requires a browser session with tokens.manage. Currently provisions 24 mm tape only.
-        The returned iprt_ token is shown once and is restricted to this printer; store it in the
-        agent configuration.
+      description: Requires a browser session with tokens.manage. Register each
+        computer separately. The returned iprt_ token is shown once and is
+        restricted to this printer.
       security:
         - adminSession: []
       requestBody:
@@ -4679,8 +4826,8 @@ paths:
         "400":
           description: Malformed request.
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
         "413":
           description: Request exceeds the size limit.
         "422":
@@ -4689,8 +4836,9 @@ paths:
       tags:
         - Label printing
       summary: Disable a shared printer
-      description: Requires a browser session with tokens.manage. Revokes agent access and cancels queued
-        jobs. To rotate credentials, provision a replacement printer.
+      description: Requires a browser session with tokens.manage. Revokes agent access
+        and cancels queued jobs. To rotate credentials, provision a replacement
+        printer.
       security:
         - adminSession: []
       requestBody:
@@ -4726,8 +4874,8 @@ paths:
         "400":
           description: Malformed request.
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
         "404":
           description: Printer not found in this organization.
         "413":
@@ -4741,8 +4889,8 @@ paths:
       tags:
         - Label printing
       summary: List your latest shared print jobs
-      description: Requires a browser session with labels.read. Returns at most 20 jobs submitted by the
-        current user in this organization.
+      description: Requires a browser session with labels.read. Returns at most 20
+        jobs submitted by the current user in this organization.
       security:
         - adminSession: []
       responses:
@@ -4760,16 +4908,16 @@ paths:
                     items:
                       $ref: "#/components/schemas/SharedPrintJob"
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
     post:
       tags:
         - Label printing
       summary: Queue a prepared PT-P710BT print job
-      description: "Requires a browser session with labels.read. The browser renders and validates labels
-        before submission. Reuse body.id only with identical data to retrieve an existing job. Limits:
-        100 labels, 4 MB RAW data, 10 submissions/minute per user/printer and 20 pending jobs per
-        printer. Queued jobs expire after 10 minutes."
+      description: "Requires labels.read and an online selected computer. Known device
+        errors and a confirmed tape mismatch reject new jobs with 409. Reuse
+        body.id with identical data for an idempotent retry. Queued jobs expire
+        after 10 minutes."
       security:
         - adminSession: []
       requestBody:
@@ -4793,12 +4941,13 @@ paths:
         "400":
           description: Malformed request.
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
         "404":
           description: Printer unavailable.
         "409":
-          description: Idempotency ID reused with different data, or tape width differs from the printer.
+          description: Idempotency ID reused with different data, or tape width differs
+            from the printer.
         "413":
           description: Request exceeds the size limit.
         "422":
@@ -4808,9 +4957,13 @@ paths:
     delete:
       tags:
         - Label printing
-      summary: Cancel one of your waiting print jobs
-      description: Requires a browser session with labels.read. Only a queued job owned by the caller can
-        be cancelled.
+      summary: Cancel your queued job or request a stop from a version 2 agent
+      description: Queued jobs are cancelled atomically. Claimed jobs support
+        cancellation when claimed by a version 2 agent. Submitted spool jobs can
+        be stopped for 10 minutes using the agent’s durable local receipt.
+        Returns the updated job; cancelRequestedAt without cancelResult means
+        pending. Stopping a transfer or spool queue cannot retract printed or
+        device-buffered pages.
       security:
         - adminSession: []
       requestBody:
@@ -4828,36 +4981,189 @@ paths:
               additionalProperties: false
       responses:
         "200":
-          description: Job cancelled.
+          description: Updated job and whether it was cancelled before transfer.
           content:
             application/json:
               schema:
                 type: object
-                required:
-                  - cancelled
                 properties:
                   cancelled:
                     type: boolean
-                    const: true
+                  job:
+                    $ref: "#/components/schemas/SharedPrintJob"
         "400":
           description: Malformed request.
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
         "409":
           description: Job already dispatched or not found.
         "413":
           description: Request exceeds the size limit.
         "422":
           description: Invalid input or raster data.
+  /label-print-agent/control:
+    post:
+      tags:
+        - Label printing
+      summary: Check cancellation or authorize one physical dispatch
+      security:
+        - printAgent: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+                - claimId
+                - action
+              additionalProperties: false
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                claimId:
+                  type: string
+                  format: uuid
+                action:
+                  type: string
+                  enum:
+                    - check
+                    - start
+      responses:
+        "200":
+          description: cancel, mayPrint, status. A start is authorized at most once; a
+            lost start response must not result in automatic printing.
+        "400":
+          description: Invalid request
+        "403":
+          description: Not authorized
+  /label-print-agent/status:
+    post:
+      tags:
+        - Label printing
+      summary: Report agent heartbeat, device observation and optional OS queue snapshot
+      security:
+        - printAgent: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                telemetry:
+                  $ref: "#/components/schemas/PrinterTelemetry"
+                spool:
+                  $ref: "#/components/schemas/SpoolSnapshot"
+                spoolReceipts:
+                  type: array
+                  maxItems: 20
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [id, result]
+                    properties:
+                      id: { type: string, format: uuid }
+                      result: { type: string, enum: [done, uncertain] }
+      responses:
+        "200":
+          description: recheck, spoolCommands (id and snapshot refs only), and cancellations (id and claimId only). Cancellation must
+            use the matching local spool receipt, never a server-supplied spool
+            destination.
+        "400":
+          description: Invalid request
+        "403":
+          description: Not authorized
+  /label-printers/spool:
+    get:
+      tags: [Label printing]
+      summary: Read the remote operating system queue (requires tokens.manage)
+      parameters:
+        - in: query
+          name: printerId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Snapshot, server checkedAt, freshness flag and recent command receipts. Snapshots expire after 45 seconds.
+        "403":
+          description: Not authorized
+    post:
+      tags: [Label printing]
+      summary: Cancel selected remote spool jobs (requires tokens.manage)
+      description: Only opaque references from a fresh snapshot are accepted. Commands expire after 60 seconds. Agents revalidate job identities and persist receipts before executing OS commands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [printerId, refs]
+              properties:
+                printerId: { type: string, format: uuid }
+                refs:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items: { type: string, pattern: '^[a-f0-9]{64}$' }
+      responses:
+        "202":
+          description: Queued command id and status; not proof of physical cancellation.
+        "409":
+          description: Snapshot unavailable, stale, changed, or another command is pending.
+        "403":
+          description: Not authorized
+  /label-printers/status:
+    post:
+      tags:
+        - Label printing
+      summary: Request a new device check without printing (labels.read)
+      security:
+        - adminSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              additionalProperties: false
+              properties:
+                id:
+                  type: string
+                  format: uuid
+      responses:
+        "200":
+          description: requested; requests are coalesced for 10 seconds.
+        "400":
+          description: Invalid request
+        "403":
+          description: Not authorized
+  /label-printers/agent:
+    get:
+      tags:
+        - Label printing
+      summary: Download credential-free agent installation sources (tokens.manage)
+      security:
+        - adminSession: []
+      responses:
+        "200":
+          description: Gzip tar archive for Windows and macOS
   /label-print-agent/claim:
     post:
       tags:
         - Label printing
       summary: Claim the next job for a printer
-      description: Windows agent endpoint; use the dedicated iprt_ credential, not an inventory API token.
-        Reuse claimId to recover the same claim. Stale claims become uncertain after five minutes and
-        are never handed out again. History cleanup runs on polling after seven days.
+      description: Windows agent endpoint; use the dedicated iprt_ credential, not an
+        inventory API token. Reuse claimId to recover the same claim. Stale
+        claims become uncertain after five minutes and are never handed out
+        again. History cleanup runs on polling after seven days.
       security:
         - printAgent: []
       requestBody:
@@ -4872,6 +5178,23 @@ paths:
                 claimId:
                   type: string
                   format: uuid
+                version:
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                  default: 1
+                formats:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - ptouch
+                      - pdf
+                  minItems: 1
+                  maxItems: 2
+                  default:
+                    - ptouch
               additionalProperties: false
       responses:
         "200":
@@ -4905,8 +5228,8 @@ paths:
         "401":
           description: Invalid, disabled or read-only printer credential.
         "403":
-          description: Required permission or browser session missing; printing mutations also reject
-            read-only organizations and cross-site requests.
+          description: Required permission or browser session missing; printing mutations
+            also reject read-only organizations and cross-site requests.
         "413":
           description: Request exceeds the size limit.
   /label-print-agent/ack:
@@ -4914,9 +5237,11 @@ paths:
       tags:
         - Label printing
       summary: Acknowledge a printer claim
-      description: Agent only. Report submitted after Windows accepts the RAW job, failed after a definite
-        failure, or uncertain if acceptance is ambiguous. The receipt clears the stored payload. It
-        does not prove physical printing.
+      description: Agent receipt. submitted confirms spool acceptance, completed
+        requires device completion, uncertain means output needs inspection.
+        cancelled is accepted only before dispatch after a cancellation request.
+        cancelResult distinguishes a stop request from confirmed pre-transfer
+        cancellation.
       security:
         - printAgent: []
       requestBody:
@@ -4940,14 +5265,27 @@ paths:
                   type: string
                   enum:
                     - submitted
+                    - completed
                     - failed
                     - uncertain
+                    - cancelled
                 spoolJobId:
                   anyOf:
                     - type: integer
                       minimum: 1
                     - type: "null"
                   default: null
+                cancelResult:
+                  type:
+                    - string
+                    - "null"
+                  enum:
+                    - cancelled
+                    - stopped
+                    - uncertain
+                    - too_late
+                    - unsupported
+                    - null
               additionalProperties: false
       responses:
         "200":
@@ -5515,6 +5853,7 @@ components:
             - queued
             - claimed
             - submitted
+            - completed
             - failed
             - uncertain
             - cancelled
@@ -5526,8 +5865,87 @@ components:
           anyOf:
             - type: integer
             - type: "null"
-      description: submitted confirms Windows spooler acceptance, not physical output. uncertain jobs are
-        never automatically reprinted.
+        cancelRequestedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        cancelResult:
+          type:
+            - string
+            - "null"
+        canCancel:
+          type: boolean
+      description: submitted confirms Windows spooler acceptance, not physical output.
+        uncertain jobs are never automatically reprinted.
+    SpoolSnapshot:
+      type: object
+      additionalProperties: false
+      required: [supported, jobs]
+      properties:
+        supported: { type: boolean }
+        jobs:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+            additionalProperties: false
+            required: [ref, id, title, owner, state]
+            properties:
+              ref: { type: string, pattern: '^[a-f0-9]{64}$' }
+              id: { type: integer, minimum: 1 }
+              title: { type: string, maxLength: 240 }
+              owner: { type: string, maxLength: 120 }
+              state: { type: string, maxLength: 80 }
+    PrinterTelemetry:
+      type: object
+      additionalProperties: false
+      required:
+        - host
+        - transport
+        - device
+        - state
+        - tape
+        - detail
+        - cancellation
+      properties:
+        host:
+          type: string
+          maxLength: 120
+        device:
+          type: string
+          maxLength: 200
+        transport:
+          type: string
+          enum:
+            - bluetooth
+            - system
+        state:
+          type: string
+          enum:
+            - ready
+            - busy
+            - unreachable
+            - error
+            - unknown
+        tape:
+          type:
+            - number
+            - "null"
+        detail:
+          type: string
+          enum:
+            - none
+            - connection
+            - device_error
+            - queue_only
+            - probe_failed
+        cancellation:
+          type: string
+          enum:
+            - transfer
+            - spooler
+            - process
     SharedPrinter:
       type: object
       required:
@@ -5548,6 +5966,22 @@ components:
           type: boolean
         enabled:
           type: boolean
+        agentVersion:
+          type: integer
+        checkedAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        lastSeenAt:
+          type:
+            - string
+            - "null"
+          format: date-time
+        telemetry:
+          anyOf:
+            - $ref: "#/components/schemas/PrinterTelemetry"
+            - type: "null"
     LabelWorkspace:
       type: object
       required:
@@ -8004,11 +8438,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8127,11 +8561,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8182,11 +8616,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8234,11 +8668,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8303,11 +8737,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8424,11 +8858,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8545,11 +8979,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8666,11 +9100,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8708,11 +9142,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number
@@ -8829,11 +9263,11 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             x:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             y:
               type: number
-              minimum: 0
+              minimum: -100
               maximum: 100
             width:
               type: number

@@ -54,8 +54,8 @@ export async function generateMetadata({
       images: [
         {
           url: group.screenshot.src,
-          width: 1440,
-          height: 960,
+          width: group.screenshot.width ?? 1440,
+          height: group.screenshot.height ?? 960,
           alt: imageAlt,
         },
       ],

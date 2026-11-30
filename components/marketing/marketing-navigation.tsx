@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Github, Menu, X, Camera, Shapes, PackageCheck, Printer, MapPin, ShieldCheck, Wrench, House, Rocket, Users, Archive, GraduationCap, Hammer, FlaskConical, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Github, Menu, X, CalendarRange, Camera, Shapes, PackageCheck, Printer, MapPin, ShieldCheck, Wrench, House, Rocket, Users, Archive, GraduationCap, Hammer, FlaskConical, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { MarketingLanguageSwitcher } from "@/components/marketing/marketing-language-switcher";
@@ -51,6 +51,7 @@ const featureItemsDe: DropdownItem[] = [
     href: "/features/orte-raeume", icon: MapPin,
     description: "Karten, Räume und Fundorte verbinden.",
   },
+  { label: "Raumbuchung", href: "/features/raumbuchung", icon: CalendarRange, description: "Räume finden, Termine planen und die Belegung auf Paperless Paper anzeigen." },
   {
     label: "Betrieb & Sicherheit",
     href: "/features/betrieb-sicherheit", icon: ShieldCheck,
@@ -64,6 +65,7 @@ const featureItemsEn: DropdownItem[] = [
   { label: "Stock & operations", href: "/features/bestand-ausleihe", icon: PackageCheck, description: "Track stock and loans, plan replenishment and production." },
   { label: "Labels, printing & API", href: "/features/labels-api", icon: Printer, description: "Design labels, print locally or share a printer, and connect the API." },
   { label: "Locations & 3D spaces", href: "/features/orte-raeume", icon: MapPin, description: "Connect maps, rooms and storage locations." },
+  { label: "Room booking", href: "/features/raumbuchung", icon: CalendarRange, description: "Find rooms, schedule meetings and show availability on Paperless Paper." },
   { label: "Operations & security", href: "/features/betrieb-sicherheit", icon: ShieldCheck, description: "Self-hosting, roles and data control." },
 ];
 

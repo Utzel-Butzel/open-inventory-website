@@ -13,6 +13,7 @@ export type UseCaseIcon =
   | "stock";
 
 export type UseCaseFeature = {
+  href?: string;
   icon: UseCaseIcon;
   title: string;
   description: string;
@@ -144,6 +145,12 @@ export const useCases: UseCase[] = [
       }
     ],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Workshopraum für einen Kurs reservieren",
+        description: "Buche den Raum für einen einzelnen Kurs oder eine wöchentliche Werkstatteinführung. Auf einem Paperless-Paper-Display am Eingang sehen Mitglieder, welcher Raum als Nächstes frei wird.",
+      },
       {
         icon: "camera",
         title: "Mit einem Foto anfangen",
@@ -321,6 +328,12 @@ export const useCases: UseCase[] = [
     steps: [{"title":"Laptop erfassen","description":"Fotografiere das Gerät und ergänze seine Seriennummer. Hänge den Kaufbeleg an den Eintrag."},{"title":"Zubehör zuordnen","description":"Verknüpfe Netzteil und Dock mit dem Laptop, damit bei der Übergabe klar ist, was dazugehört."},{"title":"An Teammitglied ausgeben","description":"Wähle den Empfänger und buche die Ausgabe. Der Verlauf zeigt, wann das Gerät übergeben wurde."},{"title":"Rückgabe festhalten","description":"Buche zurückgegebene Geräte und ergänze ihren Zustand. So siehst du, was für die nächste Ausgabe bereitliegt."}],
     features: [
       {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Einen Raum fürs Teammeeting finden",
+        description: "Suche für sechs Personen einen Raum mit Bildschirm. Ein Türschild von Paperless Paper zeigt, wie lange das laufende Meeting dauert. Über den QR-Code lässt sich der nächste freie Zeitraum buchen.",
+      },
+      {
         icon: "stock",
         title: "Bauteile getrennt führen",
         description: "Displays und Platinen erhalten eigene Einträge. Varianten unterscheiden die Ausführungen; Entnahmen für die Montage werden am jeweiligen Bestand gebucht.",
@@ -390,6 +403,12 @@ export const useCases: UseCase[] = [
     ],
     steps: [{"title":"Ausrüstung zusammenstellen","description":"Suche Pavillon, Kabel und Mikrofone im Katalog. Fotos zeigen, welche Koffer und Sets gemeint sind."},{"title":"Für den Termin reservieren","description":"Reserviere die benötigten Geräte für die Veranstaltung. Im Kalender siehst du weitere Belegungen."},{"title":"An das Veranstaltungsteam ausgeben","description":"Buche die Ausgabe mit Empfänger. Mehrere Gegenstände lassen sich in einem Vorgang zusammenfassen."},{"title":"Rückläufer abhaken","description":"Buche zurückgegebene Teile ein. Bleibt ein Koffer beim Team, ist diese Position weiter offen."}],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Vereinsräume für Gruppen freigeben",
+        description: "Reserviere den Saal für regelmäßige Proben. Wenn du Gastbuchungen freigibst, können Gruppen über einen ausgedruckten QR-Code am Vereinsheim einen freien Termin buchen.",
+      },
       {
         icon: "sharing",
         title: "Öffentlicher Materialkatalog",
@@ -579,6 +598,12 @@ export const useCases: UseCase[] = [
     ],
     steps: [{"title":"Beamer aufnehmen","description":"Fotografiere das Gerät und halte Seriennummer sowie den Platz im Medienschrank fest."},{"title":"Zubehör verknüpfen","description":"Ordne Fernbedienung, Kabel und Transporttasche zu. Ein Foto zeigt, was zum Set gehört."},{"title":"Ausgabe eintragen","description":"Scanne das Etikett und buche das Gerät auf die ausleihende Person."},{"title":"Rückgabe und Zustand notieren","description":"Buche den Beamer zurück. Ergänze einen Hinweis, wenn ein Kabel fehlt oder das Gerät beschädigt ist."}],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Den Fachraum für eine Unterrichtsreihe buchen",
+        description: "Plane den Chemieraum als wöchentlichen Termin. Fällt eine Stunde aus, kannst du nur diesen Termin absagen. Eine Raumübersicht von Paperless Paper im Flur zeigt die nächste Belegung.",
+      },
       { icon: "stock", title: "Geräte & Mengenbestand", description: "Verwalte Tablets als einzelne Einheiten und Kabel, Sensoren oder Verbrauchsmaterial als Mengenbestand im selben System." },
       { icon: "labels", title: "QR- und Barcode-Etiketten", description: "Eigene Vorlagen verbinden Geräte, Wagen und Schränke mit dem passenden offenen Datensatz." },
       { icon: "history", title: "Ausgabe & Rückgabe", description: "Dokumentiere Ausleihen, Reservierungen und Rückgaben, ohne ältere Bewegungen zu überschreiben." },
@@ -680,6 +705,12 @@ export const useCases: UseCase[] = [
       { title: "Nutzung dokumentieren", description: "Zuweisung, Standortwechsel und Inventur werden datiert gespeichert; offene Datenwege ermöglichen weitere Auswertung." },
     ],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Einen Messplatz reservieren",
+        description: "Filtere nach Zeitraum und Ausstattung, bevor du einen Versuch planst. Du kannst den Arbeitsplatz oder ein gemeinsam genutztes Messgerät als eigene Ressource buchen.",
+      },
       { icon: "camera", title: "Mehrere Ansichten", description: "Dokumentiere Gerät, Typenschild, Zubehör und Zustand mit geordneten Fotos und zugänglichen Alt-Texten." },
       { icon: "stock", title: "Geräte & Teilemengen", description: "Seriennummern für Messgeräte, Mengenbestand für Sensoren, Stecker und andere gleichartige Teile." },
       { icon: "relations", title: "Beziehungen & Stücklisten", description: "Verknüpfe Gerät und Zubehör. Für Prototypen kannst du eine Stückliste hinterlegen und die verbauten Teile vom Bestand abbuchen." },

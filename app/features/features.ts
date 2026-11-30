@@ -44,9 +44,10 @@ export type FeatureSlug =
   | "bestand-ausleihe"
   | "labels-api"
   | "orte-raeume"
-  | "betrieb-sicherheit";
+  | "betrieb-sicherheit"
+  | "raumbuchung";
 
-export const featureIOSCaptures: Record<FeatureSlug, string> = {
+export const featureIOSCaptures: Record<Exclude<FeatureSlug, "raumbuchung">, string> = {
   erfassen: "/marketing/screenshots/ios-inventory.png",
   strukturieren: "/marketing/screenshots/ios-item-detail.png",
   "bestand-ausleihe": "/marketing/screenshots/ios-stock-management.png",
@@ -87,11 +88,13 @@ export type FeatureGroup = {
     }>;
   };
   screenshot: {
+    width?: number;
+    height?: number;
     src: string;
     alt: string;
     caption: string;
   };
-  ios: {
+  ios?: {
     title: string;
     copy: string;
     points: string[];
@@ -782,6 +785,60 @@ export const featureGroups: FeatureGroup[] = [
         title: "MIT Open Source",
         copy: "Web-App, API und native iOS-App liegen offen in einem Repository. Unter der MIT-Lizenz darfst du den Code prüfen, anpassen, betreiben und weitergeben.",
       },
+    ],
+  },
+  {
+    slug: "raumbuchung",
+    menuTitle: "Raumbuchung",
+    eyebrow: "07 · Raumbuchung",
+    title: "Räume und Arbeitsplätze buchen",
+    intro: "Finde einen freien Raum mit der passenden Ausstattung. Reserviere ihn für jetzt, später oder als Serie. Ein E-Paper-Display von Paperless Paper zeigt an der Tür, wann der Raum wieder frei ist.",
+    description: "Raumbuchung mit Raumfinder, Grundriss, Serienterminen, Check-in, Google- und Microsoft-Kalendern, Auswertungen und Türschildern von Paperless Paper.",
+    detailIntro: "Im Buchungsbereich siehst du den Tagesplan jeder Ressource. Auch auf der Karte und am Raumschild kannst du eine Buchung beginnen.",
+    outcomes: [
+      "Nach Zeitraum, Personenzahl und Ausstattung suchen und direkt aus dem Grundriss buchen",
+      "Freie Zeiten auf Paperless Paper anzeigen und per QR-Code am Handy buchen",
+    ],
+    screenshot: {
+      src: "/marketing/paperlesspaper/room-overview.png",
+      width: 800, height: 480,
+      alt: "Paperless Paper zeigt Studio 01 als belegt und Meetingraum 02 als frei an. Daneben steht der gemeinsame Buchungs-QR-Code.",
+      caption: "Raumübersicht von Paperless Paper mit Beispieldaten. Der Zeitstempel unten rechts zeigt den letzten Datenabruf.",
+    },
+    items: [
+      { icon: Search, title: "Den passenden Raum finden", copy: "Suche Räume, Schreibtische, Stellplätze oder Geräte nach Zeitraum, Kapazität, Ausstattung, Gebäude und Etage. Der Raumfinder unterscheidet freie und belegte Ressourcen, gesperrte Zeiträume, reine Leseansichten und ungeklärte Kalenderstände." },
+      { icon: MapPinned, title: "Vom Grundriss aus buchen", copy: "Wähle einen verknüpften Raum auf der Karte oder einen Treffer im Raumfinder. Im Buchungsbereich siehst du den Tagesplan. Spontane Treffen starten mit 15, 30 oder 60 Minuten. Für spätere Termine wählst du Beginn und Ende." },
+      { icon: CalendarRange, title: "Wiederkehrende Termine planen", copy: "Buche täglich, wöchentlich oder monatlich bis zu 52 Termine. Monatlich kannst du etwa den 12. oder den zweiten Dienstag wählen. Lege Anzahl oder Enddatum fest. Vor dem Anlegen prüft Open Inventory die ganze Serie auf Überschneidungen." },
+      { icon: History, title: "Termine ändern oder verschieben", copy: "Ändere Titel, Zeiten, Raum, Gäste oder Erinnerung für einen Termin oder ab einem Termin der Serie. Du kannst die Serie verkürzen, ihre Wiederholung ändern oder kommende Termine absagen. Bei einem ausstehenden Kalenderwechsel bleiben beide Räume reserviert. Der Wechsel lässt sich abbrechen oder zurücknehmen." },
+      { icon: Users, title: "Einladen und Rückmeldungen sehen", copy: "Lade Teilnehmende per E-Mail ein und lege eine Erinnerung fest. Bei lokalen Terminen können Eingeladene über ihren persönlichen Link ohne Konto zusagen, absagen oder mit Vielleicht antworten. Bei Google und Microsoft kommen die Antworten aus dem Kalender. Du siehst sie an der Buchung." },
+      { icon: ClipboardCheck, title: "Einchecken und Räume wieder freigeben", copy: "Checke beim Eintreffen ein, verlängere um 15 Minuten oder beende das Treffen früher. Bleibt der Check-in aus, kann der Raum nach einer einstellbaren Frist wieder frei werden. Für beschreibbare externe Termine lässt sich die Freigabe gesondert aktivieren." },
+      { icon: ShieldCheck, title: "Buchungsregeln festlegen", copy: "Lege Buchungshorizont, Höchstdauer, Gastzugang und Check-in-Frist für die Organisation fest. Gebäude und einzelne Ressourcen können eigene Regeln bekommen. Kapazität, Inventarstatus, Berechtigungen und bestehende Buchungen werden vor der Reservierung geprüft." },
+      { icon: Link2, title: "Google, Microsoft und iCalendar anbinden", copy: "Wähle Google-Kalender, Microsoft-365-Kalender oder Räume aus dem Firmenverzeichnis. Importiere sie als neue Räume oder verknüpfe sie mit vorhandenen. Beschreibbare Kalender gleichen Änderungen ab. Bei Raum-Postfächern ist die Zusage sichtbar. HTTPS-iCalendar-Feeds zeigen Belegungen schreibgeschützt an." },
+      { icon: QrCode, title: "Gäste per QR-Code buchen lassen", copy: "Gib Gastbuchungen für Organisation, Anzeige und Raum frei. Gäste buchen Einzeltermine ohne Konto. Im selben Browser können sie einchecken, verlängern, früher beenden oder stornieren. Drucke einen dauerhaften QR-Code oder lass ihn täglich wechseln. Links lassen sich jederzeit widerrufen." },
+      { icon: Layers3, title: "Türschild und Gebäudeübersicht gestalten", copy: "Zeige einen Raum oder bis zu 20 Räume als Liste oder Raster im Browser-Kiosk und auf Paperless Paper. Wähle Logo, helles oder dunkles Design, Zeitzone und Uhrzeitformat. QR-Code, Agenda, Termintitel und Namen der Organisierenden lassen sich einzeln einblenden." },
+      { icon: FileSpreadsheet, title: "Raumnutzung auswerten", copy: "Vergleiche Buchungen, reservierte Minuten, Auslastung, Check-ins, ausgebliebene Check-ins, Absagen und spontane Buchungen je Ressource. Offene Vorgänge sind separat sichtbar. Wähle den Zeitraum und exportiere die Ergebnisse als CSV. Die Auslastung bezieht sich auf alle Stunden im gewählten Zeitraum." },
+      { icon: Braces, title: "Synchronisation und Zustellung verfolgen", copy: "Browseransichten übernehmen Änderungen automatisch. Die Buchungs-API stellt Belegungen, Buchungen und Berichte für eigene Anwendungen bereit. In den Einstellungen siehst du fehlgeschlagene Kalender-, E-Mail- und Display-Aufträge samt Ursache und kannst sie einzeln erneut starten." },
+    ],
+    workflowTitle: "Ein Raumschild mit Paperless Paper einrichten",
+    workflowIntro: "Ein Schild an der Tür zeigt den nächsten Termin. Eine gemeinsame Anzeige am Empfang hilft Gästen, einen freien Raum zu finden.",
+    workflow: [
+      { title: "Ressourcen freigeben", copy: "Aktiviere vorhandene Inventareinträge für die Buchung und ergänze Kapazität und Ausstattung." },
+      { title: "Anzeige zusammenstellen", copy: "Wähle in den Buchungseinstellungen Räume, Layout und sichtbare Termindetails. Aktiviere bei Bedarf Gastbuchungen." },
+      { title: "Display verbinden", copy: "Trage in der Open-Inventory-Integration von Paperless Paper die Instanzadresse und einen API-Schlüssel mit Buchungs-Leserechten ein. Wähle die konfigurierte Anzeige und weise sie dem Rahmen zu." },
+      { title: "Aktualisierung einstellen", copy: "Optional koppelst du die Anzeige per Einmalcode für Content Push. Änderungen stoßen dann ein neues Bild an. Ein schlafender Rahmen holt es bei seinem nächsten Abruf ab. In den Einstellungen siehst du den Zustellstatus je Rahmen." },
+    ],
+    example: {
+      eyebrow: "Beispiel · Besprechungsraum",
+      title: "Jeden zweiten Dienstag im Monat ins Studio",
+      copy: "Das Designteam braucht sechs Plätze und einen Bildschirm. Es legt den Termin als monatliche Serie an. Für einen Workshop mit mehr Gästen verschiebt es nur das betreffende Treffen in einen größeren Raum.",
+      facts: [{ label: "Suche", value: "6 Plätze · Bildschirm" }, { label: "Wiederholung", value: "Zweiter Dienstag" }, { label: "Raumwechsel", value: "Einzelner Termin" }],
+    },
+    trustTitle: "Buchung und Betrieb einrichten",
+    trustCopy: "Der Buchungsbereich deiner Instanz verwaltet Regeln, Kalender und öffentliche Anzeigen.",
+    trustPoints: [
+      "Im Buchungsbereich legst du fest, wer Belegungen lesen, Termine verwalten und Anzeigen konfigurieren darf.",
+      "Private Kalendertermine erscheinen mit geschützten Details. E-Mail-Adressen von Teilnehmenden bleiben auf öffentlichen Anzeigen verborgen.",
+      "Für lokale Einladungen und Erinnerungen richtest du den E-Mail-Versand auf deiner Instanz ein.",
     ],
   },
 ];

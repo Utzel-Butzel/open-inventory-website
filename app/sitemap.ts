@@ -18,6 +18,7 @@ const featurePages = [
   "labels-api",
   "orte-raeume",
   "betrieb-sicherheit",
+  "raumbuchung",
 ];
 const posts = [
   "serienerfassung-in-sekunden",

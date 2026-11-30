@@ -102,7 +102,12 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: M
           <h2>{example?.sectionTitle ?? features}</h2>
           {example && <p className={styles.body}>{useCase.challenge}</p>}
           <dl className={styles.featureList}>
-            {useCase.features.map(feature => <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.description}</dd></div>)}
+            {useCase.features.map(feature => (
+              <div key={feature.title}>
+                <dt>{feature.href ? <Link href={href(feature.href)} className="site-link">{feature.title}<ArrowRight className="size-4" aria-hidden="true" /></Link> : feature.title}</dt>
+                <dd>{feature.description}</dd>
+              </div>
+            ))}
           </dl>
           <Link href={href("/features")} className="site-link">{de ? "Alle Funktionen ansehen" : "Explore all features"}<ArrowRight aria-hidden="true" /></Link>
         </section>

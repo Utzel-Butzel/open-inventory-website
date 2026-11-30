@@ -641,6 +641,57 @@ const englishFeatureCopy = {
       },
     ],
   },
+  raumbuchung: {
+    menuTitle: "Room booking",
+    eyebrow: "07 · Room booking",
+    title: "Book rooms and workspaces",
+    intro: "Find a free room with the equipment you need. Book it now, schedule it for later or reserve a recurring slot. A Paperless Paper e-paper sign at the door shows when the room will be free again.",
+    description: "Room booking with availability search, floor plans, recurring meetings, check-in, Google and Microsoft calendars, usage reports and Paperless Paper room signs.",
+    detailIntro: "Check each resource’s daily schedule in the booking dashboard. You can also start a booking from the map or a room sign.",
+    outcomes: [
+      "Find rooms by time, capacity and equipment, and book from the floor plan",
+      "Show free slots on Paperless Paper and book by scanning a QR code",
+    ],
+    screenshot: {
+      alt: "Paperless Paper shows Studio 01 as occupied and Meeting Room 02 as free, alongside a shared booking QR code.",
+      caption: "Paperless Paper room overview with German demo data. The timestamp at the bottom right shows when the schedule was retrieved.",
+    },
+    items: [
+      { title: "Find a suitable space", copy: "Search rooms, desks, parking spaces and equipment by time, capacity, amenities, building and floor. Results distinguish available, occupied, unavailable, policy-restricted and read-only resources, as well as calendars with unknown availability." },
+      { title: "Book from the floor plan", copy: "Select a linked room on the map or a result in the room finder. Check its daily schedule. Start a 15-, 30- or 60-minute meeting on the spot, or choose a start and end time for a future booking." },
+      { title: "Schedule recurring meetings", copy: "Book up to 52 daily, weekly or monthly meetings. For monthly bookings, choose a date such as the 12th or a weekday such as the second Tuesday. Set the number of meetings or an end date. Open Inventory checks the whole series for conflicts before reserving it." },
+      { title: "Edit meetings and change rooms", copy: "Change the title, time, room, attendees or reminder for one meeting or for that meeting and those that follow. Shorten a series, adjust its recurrence or cancel upcoming meetings. During a calendar transfer, both rooms stay reserved until the move completes. You can cancel or roll back a pending move." },
+      { title: "Invite people and track replies", copy: "Invite attendees by email and choose when to send a reminder. For local meetings, each attendee gets a personal link to accept, decline or reply tentatively without an account. Google and Microsoft collect replies in their calendars. Responses appear alongside the booking." },
+      { title: "Check in and release the room", copy: "Check in on arrival, extend by 15 minutes or finish early. If nobody checks in, the room can become available again after a configurable grace period. You can enable this separately for writable external meetings." },
+      { title: "Set booking rules", copy: "Set advance booking limits, maximum duration, guest access and check-in deadlines for the organisation. Buildings and individual resources can have their own rules. Open Inventory checks capacity, inventory status, permissions and existing reservations before confirming a booking." },
+      { title: "Connect Google, Microsoft and iCalendar", copy: "Select Google calendars, Microsoft 365 calendars or rooms from the company directory. Import them as rooms or link them to existing ones. Writable calendars sync changes, and room mailboxes report whether they accepted the invitation. HTTPS iCalendar feeds show read-only schedules." },
+      { title: "Let guests book by QR code", copy: "Enable guest booking for the organisation, display and room. Guests can book a single meeting without an account. In the same browser they can check in, extend, finish early or cancel. Print a permanent QR code or rotate it daily on screen. You can revoke links at any time." },
+      { title: "Design a sign or a building directory", copy: "Show one room, or list up to 20 rooms in a list or grid in a browser kiosk or on Paperless Paper. Set the logo, light or dark theme, time zone and clock format. Choose whether to show the QR code, agenda, meeting titles and organiser names." },
+      { title: "Review room usage", copy: "Compare bookings, reserved minutes, occupancy, check-ins, no-shows, cancellations and spontaneous bookings per resource. Pending operations appear separately. Select a reporting period and export the figures as CSV. Occupancy uses all hours in the selected period." },
+      { title: "Monitor sync and delivery", copy: "Browser schedules update automatically. The booking API exposes schedules, reservations and reports for your own applications. Settings show failed calendar, email and display jobs with the reason and let you retry each one individually." },
+    ],
+    workflowTitle: "Set up a Paperless Paper room sign",
+    workflowIntro: "A sign at the door shows the next meeting. A shared display at reception helps visitors find a free room.",
+    workflow: [
+      { title: "Enable resources", copy: "Make existing inventory records bookable and add their capacity and equipment." },
+      { title: "Choose what to show", copy: "In booking settings, select the rooms, layout and meeting details to display. Enable guest booking if visitors should be able to reserve a room." },
+      { title: "Connect the frame", copy: "In the Paperless Paper integration for Open Inventory, enter your instance URL and an API key with booking read access. Select the configured display and assign it to the frame." },
+      { title: "Set the refresh behaviour", copy: "Optionally pair the display with a one-time code for content push. A booking change then requests a new image. A sleeping frame retrieves it on its next refresh. Settings show delivery status for each frame." },
+    ],
+    example: {
+      eyebrow: "Example · Meeting room",
+      title: "Studio time on the second Tuesday of each month",
+      copy: "The design team needs six seats and a screen, so it books a monthly slot in the studio. When extra guests join for a workshop, the organiser moves just that meeting to a larger room.",
+      facts: [{ label: "Search", value: "6 seats · Screen" }, { label: "Repeat", value: "Second Tuesday" }, { label: "Room change", value: "One meeting" }],
+    },
+    trustTitle: "Configure booking and access",
+    trustCopy: "The booking area in your instance manages rules, calendars and public displays.",
+    trustPoints: [
+      "Choose who can read schedules, manage meetings and configure displays.",
+      "Private calendar events have their details protected. Public displays keep attendee email addresses private.",
+      "Configure outgoing email on your instance for local invitations and reminders.",
+    ],
+  },
 } satisfies Record<FeatureSlug, EnglishFeatureCopy>;
 
 export function getEnglishFeatureCopy(
@@ -668,10 +719,14 @@ const presentationCopy = {
     "orte-raeume": { title: "Find the location. Find the shelf.", intro: "Assign objects to rooms, cabinets and storage locations. Add maps and room views when you need more spatial context." },
     "betrieb-sicherheit": { title: "Your server and access controls", intro: "Run Open Inventory on your infrastructure, manage roles and back up your data. The source and documentation are public." },
   },
-} satisfies Record<MarketingLocale, Record<FeatureSlug, { title: string; intro: string }>>;
+} satisfies Record<MarketingLocale, Record<Exclude<FeatureSlug, "raumbuchung">, { title: string; intro: string }>>;
 
 function featureCopy(locale: MarketingLocale, group: FeatureGroup): EnglishFeatureCopy {
   return locale === "en" ? englishFeatureCopy[group.slug] : group;
+}
+
+function featurePresentation(locale: MarketingLocale, group: FeatureGroup) {
+  return group.slug === "raumbuchung" ? featureCopy(locale, group) : presentationCopy[locale][group.slug];
 }
 
 function ProductScreenshot({
@@ -689,8 +744,8 @@ function ProductScreenshot({
         <Image
           src={group.screenshot.src}
           alt={copy.screenshot.alt}
-          width={1440}
-          height={960}
+          width={group.screenshot.width ?? 1440}
+          height={group.screenshot.height ?? 960}
           loading={eager ? "eager" : "lazy"}
           sizes="(max-width: 1024px) 100vw, 58vw"
           className="h-auto w-full"
@@ -777,7 +832,7 @@ export function FeatureOverviewPage({ locale }: { locale: MarketingLocale }) {
         <div className="site-shell">
           {featureGroups.map((group, index) => {
             const copy = featureCopy(locale, group);
-            const presentation = presentationCopy[locale][group.slug];
+            const presentation = featurePresentation(locale, group);
             return (
               <section id={group.slug} key={group.slug} className="site-section scroll-mt-28 border-b border-border last:border-b-0">
                 <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -847,7 +902,7 @@ export function EnglishFeaturesPage() {
 export function FeatureDetailContent({ locale, group }: { locale: MarketingLocale; group: FeatureGroup }) {
   const de = locale === "de";
   const copy = featureCopy(locale, group);
-  const presentation = presentationCopy[locale][group.slug];
+  const presentation = featurePresentation(locale, group);
   const href = (path: string) => marketingHref(locale, path);
   const nextGroup = featureGroups[(featureGroups.findIndex((item) => item.slug === group.slug) + 1) % featureGroups.length];
   const nextCopy = featureCopy(locale, nextGroup);
@@ -922,6 +977,23 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
           </div>
         </section>
 
+        {group.slug === "raumbuchung" ? (
+          <section className="site-section border-y border-border bg-surface">
+            <div className="site-shell grid items-center gap-12 lg:grid-cols-2">
+              <figure>
+                <div className="site-product-frame">
+                  <Image src="/marketing/paperlesspaper/room-sign.png" width={800} height={480} sizes="(max-width: 1024px) 100vw, 48vw" alt={de ? "Türschild für Studio 01 mit laufender Besprechung, Endzeit und nächstem Termin" : "Studio 01 door sign showing the current meeting, its end time and the next booking"} className="h-auto w-full" />
+                </div>
+                <figcaption className="mt-3 text-xs leading-5 text-muted">{de ? "Einzelraumansicht mit Beispieldaten · Buchung mit Anmeldung" : "Single-room view with German demo data · Sign-in required to book"}</figcaption>
+              </figure>
+              <div>
+                <h2 className="site-heading">{de ? "Am Türschild sehen, wann der Raum frei wird" : "See when the room will be free, right at the door"}</h2>
+                <p className="mt-5 text-base leading-7 text-muted">{de ? "Auf Paperless Paper liest du die Belegung im Vorbeigehen. In der Einzelraumansicht öffnet der QR-Code den Buchungsbereich für angemeldete Teammitglieder. Für Gäste wählst du eine konfigurierte Anzeige mit öffentlicher Buchung. Der Scan führt dann zur Buchung am eigenen Handy." : "Read the schedule on Paperless Paper as you walk past. In the single-room view, the QR code opens the booking dashboard for signed-in team members. For visitors, choose a configured display with guest booking enabled. Scanning its code lets them book on their own phone."}</p>
+                <a href="https://paperlesspaper.de" className="site-link mt-6 inline-flex items-center gap-2">Paperless Paper<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+              </div>
+            </div>
+          </section>
+        ) : copy.ios && (
         <section className="site-section border-y border-border bg-surface">
           <div className="site-shell grid items-center gap-12 lg:grid-cols-[0.65fr_1fr] lg:gap-20">
             <figure className="mx-auto w-full max-w-[248px]">
@@ -939,6 +1011,7 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
             </div>
           </div>
         </section>
+        )}
 
         <section className="site-section">
           <div className="site-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
@@ -958,7 +1031,7 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
             <Link href={href(`/features/${nextGroup.slug}`)} className="group block">
               <p className="site-eyebrow">{de ? "Nächster Funktionsbereich" : "Next feature area"}</p>
               <h2 className="mt-4 flex items-center gap-4 text-3xl font-semibold leading-tight">{nextCopy.menuTitle}<ArrowRight className="size-6 shrink-0 text-brand transition-transform group-hover:translate-x-1" aria-hidden="true" /></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">{presentationCopy[locale][nextGroup.slug].intro}</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">{featurePresentation(locale, nextGroup).intro}</p>
             </Link>
             <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><p className="site-eyebrow">{de ? "Selbst ausprobieren" : "Try it yourself"}</p><h2 className="mt-4 text-3xl font-semibold leading-tight">{de ? "Ein erster Blick in dein neues Inventar." : "Take a look at your next inventory."}</h2><FeatureActions locale={locale} /></div>
           </div>

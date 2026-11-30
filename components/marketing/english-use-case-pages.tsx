@@ -112,6 +112,12 @@ const englishCopyBySlug = {
     ],
     features: [
       {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Reserve a workshop for a class",
+        description: "Book a room for a one-off class or a weekly induction. A Paperless Paper display at the entrance can show members which workshop will be free next.",
+      },
+      {
         icon: "camera",
         title: "Start with a photo",
         description: "Photograph a tool, check the suggested details and save it. Build the catalogue a few items at a time alongside regular workshop activity.",
@@ -278,6 +284,12 @@ const englishCopyBySlug = {
     steps: [{"title":"Record the laptop","description":"Photograph the device and add its serial number. Attach the purchase receipt to its record."},{"title":"Link the accessories","description":"Link the charger and dock to the laptop so you know what belongs in the handover."},{"title":"Issue it to a team member","description":"Select the recipient and record the issue. The history shows when the device was handed over."},{"title":"Record the return","description":"Book returned devices back in and note their condition. See what is ready for the next handover."}],
     features: [
       {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Find a room for a team meeting",
+        description: "Search for a room with six seats and a screen. A Paperless Paper sign shows when the current meeting ends. Scan the QR code to book the next free slot.",
+      },
+      {
         icon: "stock",
         title: "Track each component",
         description: "Displays and circuit boards get separate records, with variants for different versions. Parts taken for assembly are booked against the relevant stock.",
@@ -342,6 +354,12 @@ const englishCopyBySlug = {
     ],
     steps: [{"title":"Gather the equipment","description":"Find the gazebo, cables and microphones in the catalogue. Photos identify the cases and sets."},{"title":"Reserve for the date","description":"Reserve the equipment for the event. Check other bookings in the calendar."},{"title":"Issue to the event team","description":"Record the recipient. Several items can be grouped in one loan."},{"title":"Record what comes back","description":"Book returned items back in. If the team still has one case, that line remains open."}],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Share the club hall with groups",
+        description: "Reserve the hall for regular rehearsals. Enable guest booking so visiting groups can scan a printed QR code at the clubhouse to reserve a free slot.",
+      },
       {
         icon: "sharing",
         title: "Public equipment catalogue",
@@ -534,6 +552,12 @@ const englishCopyBySlug = {
     steps: [{"title":"Record the projector","description":"Photograph it and add its serial number and place in the media cupboard."},{"title":"Link the accessories","description":"Link the remote, cable and carry bag. A photo shows what belongs in the set."},{"title":"Record the loan","description":"Scan the label and issue the device to the borrower."},{"title":"Record return and condition","description":"Book the projector back in. Add a note if a cable is missing or the device is damaged."}],
     features: [
       {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Book a specialist classroom for the term",
+        description: "Reserve the chemistry room for a weekly lesson. If one class is cancelled, release just that session. A Paperless Paper display in the corridor can show the next booking.",
+      },
+      {
         icon: "stock",
         title: "Devices and quantity stock",
         description:
@@ -724,6 +748,12 @@ const englishCopyBySlug = {
       },
     ],
     features: [
+      {
+        icon: "locations",
+        href: "/features/raumbuchung",
+        title: "Reserve a test bench",
+        description: "Filter by time and equipment when planning an experiment. Make the bench or a shared instrument a bookable resource so colleagues can see when it is available.",
+      },
       {
         icon: "camera",
         title: "Several documented views",

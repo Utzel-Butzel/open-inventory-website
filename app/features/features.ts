@@ -1,3 +1,5 @@
+import { stockModules, type StockModule } from "./stock-modules";
+import { stockFeature } from "./stock-module-content";
 import type { LucideIcon } from "lucide-react";
 import {
   Barcode,
@@ -45,9 +47,10 @@ export type FeatureSlug =
   | "labels-api"
   | "orte-raeume"
   | "betrieb-sicherheit"
-  | "raumbuchung";
+  | "raumbuchung"
+  | StockModule["slug"];
 
-export const featureIOSCaptures: Record<Exclude<FeatureSlug, "raumbuchung">, string> = {
+export const featureIOSCaptures: Partial<Record<FeatureSlug, string>> = {
   erfassen: "/marketing/screenshots/ios-inventory.png",
   strukturieren: "/marketing/screenshots/ios-item-detail.png",
   "bestand-ausleihe": "/marketing/screenshots/ios-stock-management.png",
@@ -841,6 +844,7 @@ export const featureGroups: FeatureGroup[] = [
       "Für lokale Einladungen und Erinnerungen richtest du den E-Mail-Versand auf deiner Instanz ein.",
     ],
   },
+  ...stockModules.map((stockModule) => stockFeature(stockModule, "de")),
 ];
 
 export function getFeatureGroup(slug: string) {

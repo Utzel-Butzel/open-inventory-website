@@ -53,7 +53,7 @@ export function websiteSearchDocuments(locale: MarketingLocale): SearchDocument[
     ...overviewPages[locale].map(([url, title, description]) => ({ url: href(url), title, description, body: description, image: overviewImages[url] ?? searchFallbackImage(url) })),
     ...featureGroups.map((group) => {
       const content = locale === "de" ? group : getEnglishFeatureCopy(group.slug)!;
-      return { url: href(`/features/${group.slug}`), title: content.title, description: content.description, body: textContent(content), image: group.screenshot.src };
+      return { url: href(`/features/${group.slug}`), title: content.title, description: content.description, body: textContent(content), image: content.screenshot.src ?? group.screenshot.src };
     }),
     ...(locale === "de" ? useCases : englishUseCases).map((item) => ({ url: href(`/use-cases/${item.slug}`), title: item.name, description: item.description, body: textContent(item), image: item.image ?? "/og.png" })),
     ...(locale === "de" ? articles : englishArticles).map((item) => ({ url: href(`/blog/${item.slug}`), title: item.title, description: item.description, body: textContent(item), image: item.cover.src })),

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight, ArrowLeftRight, Boxes, Box, Braces, Camera, CalendarRange,
-  ClipboardCheck, FileSpreadsheet, GitBranch, ImageIcon, Layers3, ListTree,
+  FileSpreadsheet, GitBranch, ImageIcon, Layers3, ListTree,
   MapPinned, MapPin, PackageSearch, QrCode, ScanLine, Search, Server,
   ShieldCheck, SlidersHorizontal, Sparkles, Store, TrendingUp, Users,
   Barcode, ChevronDown, CircleDollarSign, Database, FileText, Fingerprint,
@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { stockModules } from "@/app/features/stock-modules";
 import type { FeatureSlug } from "@/app/features/features";
 import { marketingHref, type MarketingLocale } from "@/lib/marketing-i18n";
 import styles from "./feature-explorer.module.css";
@@ -54,9 +55,9 @@ const features: Feature[] = [
   { id: "fields", group: "strukturieren", icon: SlidersHorizontal,
     title: { de: "Eigene Felder", en: "Custom fields" },
     description: { de: "Ergänze die Angaben, die dein Bestand braucht: etwa Zustand, technische Daten oder interne Kennungen.", en: "Add the details your inventory needs, such as condition, technical specifications or internal identifiers." } },
-  { id: "counts", group: "bestand-ausleihe", icon: ClipboardCheck,
-    title: { de: "Inventur", en: "Stocktaking" },
-    description: { de: "Zähle Bestände in Inventurzyklen und gleiche die erfassten Mengen mit dem tatsächlichen Bestand ab.", en: "Count stock in inventory cycles and reconcile recorded quantities with what is actually on the shelf." } },
+  ...stockModules.map(({ slug, title, description, icon }): Feature => ({
+    id: slug, group: "bestand-ausleihe", detailGroup: slug, title, description, icon,
+  })),
   { id: "forecast", group: "bestand-ausleihe", icon: TrendingUp,
     title: { de: "Bestandsprognosen", en: "Stock forecasts" },
     description: { de: "Plane Nachbestellungen anhand von Verbrauch, Lieferzeit und Mindestbestand, bevor Material knapp wird.", en: "Plan reorders using consumption, lead times and minimum stock levels before supplies run low." } },

@@ -5,6 +5,21 @@ not generated or reconstructed marketing artwork.
 
 ## Web application
 
+### Stock operations in the public demo, 2026-12-31
+
+These unedited Playwright screenshots show the read-only Werkstatt Nord
+[demo](https://demo.openinventory.polyxo.de/login?demo=1). Each view was
+captured twice, with the interface set to German (`-de.png`) and English
+(`-en.png`). Item names, notes and workshop data are German in both. The small previews
+show the workspace below the header and beside the sidebar. The feature pages
+link to each full viewport at its original resolution.
+
+| File stem | View | Viewport |
+| --- | --- | --- |
+| `web-stocktakes` | `/demo/stock/stocktakes`, open the K3 count and filter by “Needs review” | 1380 × 864 |
+| `web-lots` | `/demo/stock/lots`, all five lots in expiry order | 1380 × 864 |
+| `web-maintenance` | `/demo/stock/maintenance`, all four active plans | 1380 × 864 |
+
 ### Public demo capture, 2026-11-01
 
 `web-inventory-cards-demo.png` is an unaltered 1440 × 1266 browser screenshot

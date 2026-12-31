@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { featureGroups } from "./features/features";
 
 const useCases = [
   "makerspace",
@@ -10,15 +11,6 @@ const useCases = [
   "schule",
   "handwerk",
   "labor",
-];
-const featurePages = [
-  "erfassen",
-  "strukturieren",
-  "bestand-ausleihe",
-  "labels-api",
-  "orte-raeume",
-  "betrieb-sicherheit",
-  "raumbuchung",
 ];
 const posts = [
   "serienerfassung-in-sekunden",
@@ -34,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     "",
     "/features",
-    ...featurePages.map((slug) => `/features/${slug}`),
+    ...featureGroups.map(({ slug }) => `/features/${slug}`),
     "/app",
     "/app/privacy",
     "/app/support",

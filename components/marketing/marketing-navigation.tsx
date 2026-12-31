@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronDown, Github, Menu, X, CalendarRange, Camera, Shapes, PackageCheck, Printer, MapPin, ShieldCheck, Wrench, House, Rocket, Users, Archive, GraduationCap, Hammer, FlaskConical, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { stockModules } from "@/app/features/stock-modules";
 import { MarketingLanguageSwitcher } from "@/components/marketing/marketing-language-switcher";
 import {
   marketingHref,
@@ -25,6 +26,15 @@ type DropdownItem = {
   description: string;
 };
 
+function stockNavigation(locale: MarketingLocale): DropdownItem[] {
+  return stockModules.map(({ slug, icon, title, description }) => ({
+    label: title[locale],
+    description: description[locale],
+    icon,
+    href: `/features/${slug}`,
+  }));
+}
+
 const featureItemsDe: DropdownItem[] = [
   {
     label: "Foto & KI-Erfassung",
@@ -41,6 +51,7 @@ const featureItemsDe: DropdownItem[] = [
     href: "/features/bestand-ausleihe", icon: PackageCheck,
     description: "Bestand und Ausleihe verfolgen, Nachbestellung und Fertigung planen.",
   },
+  ...stockNavigation("de"),
   {
     label: "Etiketten, Drucken & API",
     href: "/features/labels-api", icon: Printer,
@@ -63,6 +74,7 @@ const featureItemsEn: DropdownItem[] = [
   { label: "Photo & AI capture", href: "/features/erfassen", icon: Camera, description: "Remove backgrounds and draft titles and descriptions." },
   { label: "Structure inventory", href: "/features/strukturieren", icon: Shapes, description: "Model types, variants, options and relations." },
   { label: "Stock & operations", href: "/features/bestand-ausleihe", icon: PackageCheck, description: "Track stock and loans, plan replenishment and production." },
+  ...stockNavigation("en"),
   { label: "Labels, printing & API", href: "/features/labels-api", icon: Printer, description: "Design labels, print locally or share a printer, and connect the API." },
   { label: "Locations & 3D spaces", href: "/features/orte-raeume", icon: MapPin, description: "Connect maps, rooms and storage locations." },
   { label: "Room booking", href: "/features/raumbuchung", icon: CalendarRange, description: "Find rooms, schedule meetings and show availability on Paperless Paper." },
@@ -189,7 +201,7 @@ function DesktopDropdown({
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute left-1/2 top-[calc(100%+16px)] z-50 w-[560px] -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
+        className="absolute left-1/2 top-[calc(100%+16px)] z-50 max-h-[calc(100dvh-110px)] w-[560px] -translate-x-1/2 overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
       >
         <Link
           href={overviewHref}

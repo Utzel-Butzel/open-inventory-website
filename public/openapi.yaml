@@ -241,7 +241,7 @@ paths:
     patch:
       tags: [Integrations]
       summary: Enable or disable WooCommerce order synchronization
-      description: Creates or removes signed order.created and order.updated webhooks in WooCommerce. Enabling requires a public HTTPS AUTH_URL and a Consumer Key with write access.
+      description: Creates or removes signed order.created and order.updated webhooks for the legacy SKU importer. Enabling an inactive connection requires WOOCOMMERCE_ALLOW_LEGACY_SYNC=true, a public HTTPS AUTH_URL and a Consumer Key with write access. The importer does not use preview drafts.
       security: [{ adminSession: [] }]
       requestBody:
         required: true
@@ -257,6 +257,7 @@ paths:
         "401": { description: An authenticated browser session is required }
         "403": { description: Browser session lacks webhooks.manage }
         "404": { description: No WooCommerce connection is configured }
+        "409": { description: Live import is blocked in preview mode }
         "422": { description: Invalid stock sync setting }
         "502": { description: WooCommerce webhook registration failed }
         "503": { description: Public callback URL or integration encryption is not configured }
@@ -269,6 +270,64 @@ paths:
         "204": { description: "Connection removed, or no connection existed" }
         "401": { description: An authenticated browser session is required }
         "403": { description: Browser session lacks webhooks.manage }
+  /integrations/woocommerce/stock-export:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    post:
+      tags: [Integrations]
+      summary: Compare and confirm one bulk stock level in WooCommerce
+      description: >-
+        Requires an active order sync and a same-origin browser session with
+        webhooks.manage, inventory.read, inventory.export, stock.read and stock.manage.
+        Preview looks up one simple product with stock management enabled and no
+        backorders. Confirm rechecks both stores and replaces the WooCommerce
+        quantity with the current Inventory quantity. Never retry a failed write
+        without verifying the store first.
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [action, sku]
+                  properties:
+                    action: { type: string, enum: [preview] }
+                    sku: { type: string, minLength: 1, maxLength: 80 }
+                - type: object
+                  additionalProperties: false
+                  required: [action, sku, token]
+                  properties:
+                    action: { type: string, enum: [confirm] }
+                    sku: { type: string, minLength: 1, maxLength: 80 }
+                    token: { type: string, maxLength: 7500 }
+      responses:
+        "200":
+          description: The preview token expires in two minutes and is null after confirmation or when quantities already match.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sku, name, productId, storeUrl, current, target, token]
+                properties:
+                  sku: { type: string }
+                  name: { type: string }
+                  productId: { type: integer }
+                  storeUrl: { type: string, format: uri }
+                  current: { type: integer, description: Shop quantity before the update }
+                  target: { type: integer, description: Inventory quantity }
+                  token: { type: [string, "null"] }
+        "400": { description: Invalid JSON }
+        "401": { description: Browser session required }
+        "403": { description: Origin or permissions rejected }
+        "409": { description: Ineligible product, sync issue, stale preview or unconfirmed write }
+        "413": { description: Request exceeds 8192 bytes }
+        "415": { description: JSON required }
+        "422": { description: Invalid export request }
+        "429": { description: Rate limit exceeded }
+        "502": { description: Store unavailable or update could not be verified }
   /integrations/woocommerce/test:
     parameters:
       - { $ref: "#/components/parameters/OrganizationId" }
@@ -288,13 +347,80 @@ paths:
         "404": { description: No WooCommerce connection is configured }
         "502": { description: WooCommerce rejected the request or returned an invalid response }
         "503": { description: Integration credential encryption is not configured }
+  /integrations/woocommerce/preview:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    get:
+      tags: [Integrations]
+      summary: Read a WooCommerce stock preview without synchronizing
+      description: Requires an inactive connection and webhooks.manage, inventory.read and stock.read. Order scopes additionally require orders.read. Reads the catalog and independent inventory quantities with optional orders, refunds and prior applied quantities. The UI computes projections locally.
+      security: [{ adminSession: [] }]
+      parameters:
+        - in: query
+          name: scope
+          schema: { type: string, enum: [catalog, recent, order, issues], default: catalog }
+          description: Recent selects orders created in the last seven days. Issues selects orders with unresolved imports.
+        - in: query
+          name: orderId
+          description: Required only for the order scope
+          schema: { type: integer, minimum: 1 }
+      responses:
+        "200":
+          description: Private uncached snapshot without shop credentials or customer addresses
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [connectionId, storeUrl, revision, draft, asOf, scope, catalog, items, orders]
+                properties:
+                  connectionId: { type: string, format: uuid }
+                  storeUrl: { type: string, format: uri }
+                  revision: { type: integer, minimum: 0 }
+                  draft:
+                    oneOf:
+                      - { $ref: "#/components/schemas/WooCommercePreviewDraft" }
+                      - { type: "null" }
+                  asOf: { type: string, format: date-time }
+                  scope: { type: string, enum: [catalog, recent, order, issues] }
+                  catalog: { type: array, items: { type: object } }
+                  items: { type: array, items: { type: object } }
+                  orders: { type: array, items: { type: object } }
+        "401": { description: An authenticated browser session is required }
+        "403": { description: Missing management or read permission }
+        "409": { description: Store missing, changed or already synchronizing }
+        "422": { description: Invalid scope or order ID }
+        "502": { description: Incomplete preview data }
+        "503": { description: Integration encryption is unavailable }
+    put:
+      tags: [Integrations]
+      summary: Save a preview configuration draft without applying any movements
+      security: [{ adminSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [connectionId, storeUrl, revision, draft]
+              properties:
+                connectionId: { type: string, format: uuid }
+                storeUrl: { type: string, format: uri }
+                revision: { type: integer, minimum: 0 }
+                draft: { $ref: "#/components/schemas/WooCommercePreviewDraft" }
+      responses:
+        "200": { description: The new draft revision }
+        "401": { description: An authenticated browser session is required }
+        "403": { description: Missing management or read permission }
+        "409": { description: Stale revision, invalid inventory item or store no longer in preview }
+        "422": { description: Invalid configuration }
   /integrations/woocommerce/sync:
     parameters:
       - { $ref: "#/components/parameters/OrganizationId" }
     post:
       tags: [Integrations]
       summary: Import recent WooCommerce orders, reconcile one order, or retry issues
-      description: Fetches canonical order and refund data from WooCommerce, projects the customer and sales order into Inventory, maps exact item or variant SKUs, and writes idempotent issue or return stock movements. Set window to last-7-days for a read-only WooCommerce import based on order creation time. Omitting both fields retries up to 20 recorded orders with issues.
+      description: Requires an active legacy sync. Fetches canonical order and refund data from WooCommerce, projects the customer and sales order into Inventory, maps exact SKUs and writes stock movements. The last-7-days window changes Inventory. Omitting both fields retries up to 20 orders with issues.
       security: [{ adminSession: [] }]
       requestBody:
         required: false
@@ -306,6 +432,7 @@ paths:
         "401": { description: An authenticated browser session is required }
         "403": { description: Browser session lacks webhooks.manage }
         "404": { description: No WooCommerce connection is configured }
+        "409": { description: Order import is disabled }
         "422": { description: Invalid order ID }
         "502": { description: WooCommerce order or refund retrieval failed }
   /integrations/woocommerce/webhook/{connectionId}:
@@ -3366,6 +3493,551 @@ paths:
               schema: { $ref: "#/components/schemas/StockLocationsResponse" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { description: Invalid resource id }
+  /stock/stocktakes:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    get:
+      tags: [Inventory cycles]
+      summary: List stocktake sessions
+      description: Supply the session id for count lines and review status. Uncounted blind targets are withheld. The lead reviews, pauses, cancels and closes. Send the line id and current version to count, approve or recount.
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Organization catalog, capabilities, stocktake sessions and optional detail" }
+        "403": { description: Insufficient permissions }
+    post:
+      tags: [Inventory cycles]
+      summary: Manage stocktake sessions
+      parameters:
+        - { $ref: "#/components/parameters/RequiredIdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                oneOf:
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: create
+                      title:
+                        type: string
+                        minLength: 1
+                        maxLength: 160
+                      kind:
+                        type: string
+                        enum:
+                          - full
+                          - cycle
+                          - spot
+                      blind:
+                        type: boolean
+                      resourceIds:
+                        maxItems: 5000
+                        type: array
+                        items:
+                          type: string
+                          format: uuid
+                      locationResourceId:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                          - type: "null"
+                      participants:
+                        maxItems: 250
+                        type: array
+                        items:
+                          type: string
+                          format: email
+                      toleranceUnits:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      tolerancePercent:
+                        type: number
+                        minimum: 0
+                        maximum: 100
+                    required:
+                      - action
+                      - title
+                      - kind
+                      - blind
+                      - resourceIds
+                      - locationResourceId
+                      - participants
+                      - toleranceUnits
+                      - tolerancePercent
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: count
+                      id:
+                        type: string
+                        format: uuid
+                      version:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      counted:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      note:
+                        default: ""
+                        type: string
+                        maxLength: 2000
+                    required:
+                      - action
+                      - id
+                      - version
+                      - counted
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        enum:
+                          - approve
+                          - recount
+                      id:
+                        type: string
+                        format: uuid
+                      version:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                    required:
+                      - action
+                      - id
+                      - version
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        enum:
+                          - pause
+                          - resume
+                          - close
+                          - cancel
+                      id:
+                        type: string
+                        format: uuid
+                    required:
+                      - action
+                      - id
+                    additionalProperties: false
+      responses:
+        "200":
+          description: Affected lot, session, template or plan id
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, replayed]
+                properties:
+                  id: { type: string, format: uuid }
+                  replayed: { type: boolean }
+        "400": { description: Invalid or missing idempotency key }
+        "403": { description: Insufficient permissions }
+        "404": { description: Record unavailable }
+        "409": { description: "Conflict with stock, version, status or idempotency key" }
+        "422": { description: Invalid command }
+  /stock/lots:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    get:
+      tags: [Stock]
+      summary: List stock lots
+      description: Supply a lot id for trace history. Balances are by lot and location. Create using receipt for new stock or allocate for stock already on hand. Issue requires a recipient. Transfers require different locations. A null location means unassigned.
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Organization catalog, capabilities, stock lots and optional detail" }
+        "403": { description: Insufficient permissions }
+    post:
+      tags: [Stock]
+      summary: Manage stock lots
+      parameters:
+        - { $ref: "#/components/parameters/RequiredIdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                oneOf:
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: create
+                      resourceId:
+                        type: string
+                        format: uuid
+                      number:
+                        type: string
+                        minLength: 1
+                        maxLength: 120
+                      expiresOn:
+                        anyOf:
+                          - type: string
+                            format: date
+                          - type: "null"
+                      supplier:
+                        type: string
+                        maxLength: 240
+                      unitPriceCents:
+                        anyOf:
+                          - type: integer
+                            minimum: 0
+                            maximum: 2000000000
+                          - type: "null"
+                      minimum:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      kind:
+                        type: string
+                        enum:
+                          - receipt
+                          - allocate
+                      quantity:
+                        type: integer
+                        minimum: 1
+                        maximum: 2000000000
+                      locationResourceId:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                          - type: "null"
+                      note:
+                        default: ""
+                        type: string
+                        maxLength: 2000
+                    required:
+                      - action
+                      - resourceId
+                      - number
+                      - expiresOn
+                      - supplier
+                      - unitPriceCents
+                      - minimum
+                      - kind
+                      - quantity
+                      - locationResourceId
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        enum:
+                          - receipt
+                          - issue
+                          - transfer
+                          - waste
+                          - allocate
+                          - release
+                      id:
+                        type: string
+                        format: uuid
+                      quantity:
+                        type: integer
+                        minimum: 1
+                        maximum: 2000000000
+                      locationResourceId:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                          - type: "null"
+                      destination:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                          - type: "null"
+                      recipient:
+                        default: ""
+                        type: string
+                        maxLength: 240
+                      note:
+                        default: ""
+                        type: string
+                        maxLength: 2000
+                    required:
+                      - action
+                      - id
+                      - quantity
+                      - locationResourceId
+                    additionalProperties: false
+      responses:
+        "200":
+          description: Affected lot, session, template or plan id
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, replayed]
+                properties:
+                  id: { type: string, format: uuid }
+                  replayed: { type: boolean }
+        "400": { description: Invalid or missing idempotency key }
+        "403": { description: Insufficient permissions }
+        "404": { description: Record unavailable }
+        "409": { description: "Conflict with stock, version, status or idempotency key" }
+        "422": { description: Invalid command }
+  /stock/maintenance/import-preview:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    post:
+      tags: [Stock]
+      summary: Resolve inspection CSV rows without writing any records
+      description: Requires inventory.read, stock.read and stock.manage. Review the resolved rows and submit the returned command to /stock/maintenance with an idempotency key after confirmation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [csv, templateId, assignee]
+              properties:
+                csv: { type: string, minLength: 1, maxLength: 2000000 }
+                templateId: { type: string, format: uuid }
+                assignee: { type: string, minLength: 1, maxLength: 320 }
+      responses:
+        "200": { description: Validated import command with resolved resources and units }
+        "403": { description: Insufficient permissions }
+        "422": { description: Invalid CSV or unresolved identifier }
+  /stock/maintenance:
+    parameters:
+      - { $ref: "#/components/parameters/OrganizationId" }
+    get:
+      tags: [Stock]
+      summary: List inspection plans
+      description: Supply a plan id for the device log. Plan actions use the current version. Failed inspections require a note and place the device on hold until repair and successful retest. Import creates new plans from historical results.
+      parameters:
+        - name: id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: "Organization catalog, capabilities, inspection plans and optional detail" }
+        "403": { description: Insufficient permissions }
+    post:
+      tags: [Stock]
+      summary: Manage inspection plans
+      parameters:
+        - { $ref: "#/components/parameters/RequiredIdempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+                oneOf:
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: template
+                      title:
+                        type: string
+                        minLength: 1
+                        maxLength: 160
+                      checklist:
+                        minItems: 1
+                        maxItems: 80
+                        type: array
+                        items:
+                          type: string
+                          minLength: 1
+                          maxLength: 160
+                      intervalDays:
+                        type: integer
+                        minimum: 1
+                        maximum: 3650
+                      meterInterval:
+                        anyOf:
+                          - type: integer
+                            minimum: 1
+                            maximum: 2000000000
+                          - type: "null"
+                      meterUnit:
+                        type: string
+                        minLength: 1
+                        maxLength: 25
+                    required:
+                      - action
+                      - title
+                      - checklist
+                      - intervalDays
+                      - meterInterval
+                      - meterUnit
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: plan
+                      templateId:
+                        type: string
+                        format: uuid
+                      resourceId:
+                        type: string
+                        format: uuid
+                      unitId:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                          - type: "null"
+                      meter:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      assignee:
+                        type: string
+                        minLength: 1
+                        maxLength: 320
+                      dueOn:
+                        type: string
+                        format: date
+                    required:
+                      - action
+                      - templateId
+                      - resourceId
+                      - unitId
+                      - meter
+                      - assignee
+                      - dueOn
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        const: import
+                      templateId:
+                        type: string
+                        format: uuid
+                      rows:
+                        minItems: 1
+                        maxItems: 500
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            resourceId:
+                              type: string
+                              format: uuid
+                            unitId:
+                              anyOf:
+                                - type: string
+                                  format: uuid
+                                - type: "null"
+                            meter:
+                              type: integer
+                              minimum: 0
+                              maximum: 2000000000
+                            assignee:
+                              type: string
+                              minLength: 1
+                              maxLength: 320
+                            performedOn:
+                              type: string
+                              format: date
+                            passed:
+                              type: boolean
+                            note:
+                              default: ""
+                              type: string
+                              maxLength: 2000
+                          required:
+                            - resourceId
+                            - unitId
+                            - meter
+                            - assignee
+                            - performedOn
+                            - passed
+                    required:
+                      - action
+                      - templateId
+                      - rows
+                    additionalProperties: false
+                  - type: object
+                    properties:
+                      action:
+                        type: string
+                        enum:
+                          - inspect
+                          - repair
+                          - assign
+                          - meter
+                          - archive
+                          - defect
+                      id:
+                        type: string
+                        format: uuid
+                      version:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      meter:
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      assignee:
+                        type: string
+                        minLength: 1
+                        maxLength: 320
+                      note:
+                        default: ""
+                        type: string
+                        maxLength: 2000
+                      costCents:
+                        default: 0
+                        type: integer
+                        minimum: 0
+                        maximum: 2000000000
+                      results:
+                        default: []
+                        maxItems: 80
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            ok:
+                              type: boolean
+                            value:
+                              type: string
+                              maxLength: 500
+                          required:
+                            - ok
+                            - value
+                    required:
+                      - action
+                      - id
+                      - version
+                      - meter
+                    additionalProperties: false
+      responses:
+        "200":
+          description: Affected lot, session, template or plan id
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, replayed]
+                properties:
+                  id: { type: string, format: uuid }
+                  replayed: { type: boolean }
+        "400": { description: Invalid or missing idempotency key }
+        "403": { description: Insufficient permissions }
+        "404": { description: Record unavailable }
+        "409": { description: "Conflict with stock, version, status or idempotency key" }
+        "422": { description: Invalid command }
   /inventory-counts/due:
     parameters:
       - { $ref: "#/components/parameters/OrganizationId" }
@@ -4066,6 +4738,10 @@ paths:
       tags: [Purchasing]
       summary: List purchase orders and their open incoming quantities
       parameters:
+        - name: deliveries
+          in: query
+          description: Restrict to outstanding deliveries or overdue lines before applying the limit.
+          schema: { type: string, enum: [incoming, late] }
         - name: status
           in: query
           schema: { type: string, enum: [draft, ordered, partially-received, received, cancelled] }
@@ -4652,6 +5328,7 @@ paths:
     get:
       tags: [Insights]
       summary: Retrieve aggregate dashboard statistics
+      description: With orders.read, stats.deliveries includes open and overdue purchase order counts and the outstanding base quantity.
       responses:
         "200": { description: Statistics }
   /duplicates:
@@ -5002,6 +5679,127 @@ paths:
           description: Request exceeds the size limit.
         "422":
           description: Invalid input or raster data.
+  /label-printers/opengate:
+    parameters:
+      - $ref: "#/components/parameters/OrganizationId"
+    post:
+      tags: [Label printing]
+      summary: Issue a one-time PT-P710BT pairing code
+      description: Requires tokens.manage in a writable organization. Pair within ten minutes.
+      security: [{adminSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: {type: string, minLength: 1, maxLength: 120}
+                location: {type: string, maxLength: 120}
+                tape: {type: number, enum: [3.5, 6, 9, 12, 18, 24], default: 24}
+      responses:
+        "201":
+          description: The pairing code is returned once.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, code, expiresAt]
+                properties:
+                  id: {type: string, format: uuid}
+                  code: {type: string, pattern: '^[A-F0-9]{20}$'}
+                  expiresAt: {type: string, format: date-time}
+        "403": {description: Permission denied}
+    delete:
+      tags: [Label printing]
+      summary: Withdraw a pending code without affecting an already paired printer
+      security: [{adminSession: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              additionalProperties: false
+              properties:
+                id: {type: string, format: uuid}
+      responses:
+        "200": {description: No unused code remains for this printer}
+        "403": {description: Permission denied}
+  /label-print-agent/opengate/pair:
+    post:
+      tags: [Label printing]
+      summary: Exchange a one-time code for a device credential over HTTPS
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code]
+              properties:
+                code: {type: string, pattern: '^[A-F0-9]{20}$'}
+      responses:
+        "200":
+          description: Printer-specific agent credential
+          content:
+            text/plain:
+              schema: {type: string, pattern: '^iprt_[A-Za-z0-9_-]{43}$'}
+        "403": {description: Invalid or expired pairing code}
+  /label-print-agent/opengate:
+    post:
+      tags: [Label printing]
+      summary: Report USB state and claim at most one P-touch job when ready
+      security: [{printAgent: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [claimId, state]
+              additionalProperties: false
+              properties:
+                claimId: {type: string, format: uuid}
+                state: {type: string, enum: [ready, busy, unreachable, error]}
+      responses:
+        "200":
+          description: Job UUID and decimal byte count separated by one space
+          content:
+            text/plain:
+              schema: {type: string}
+        "204": {description: No work}
+        "401": {description: Credential revoked or invalid}
+  /label-print-agent/opengate/job:
+    post:
+      tags: [Label printing]
+      summary: Authorize one dispatch and download the binary P-touch job
+      description: Never retry a transfer. Report the result using /label-print-agent/ack.
+      security: [{printAgent: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, claimId]
+              additionalProperties: false
+              properties:
+                id: {type: string, format: uuid}
+                claimId: {type: string, format: uuid}
+      responses:
+        "200":
+          description: Validated raster for a single series of up to 100 labels
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        "404": {description: Claim not found}
+        "409": {description: Job cancelled, expired or already started}
   /label-print-agent/control:
     post:
       tags:
@@ -5662,7 +6460,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: iprt_ token
-      description: Dedicated printer credential issued once by POST /label-printers. Only valid for agent claim and acknowledgement.
+      description: Printer-specific credential issued during registration or OpenGate pairing. Valid only for the assigned queue.
     bearerAuth:
       type: http
       scheme: bearer
@@ -5920,6 +6718,7 @@ components:
           enum:
             - bluetooth
             - system
+            - opengate
         state:
           type: string
           enum:
@@ -5965,6 +6764,8 @@ components:
         online:
           type: boolean
         enabled:
+          type: boolean
+        opengate:
           type: boolean
         agentVersion:
           type: integer
@@ -7140,6 +7941,32 @@ components:
           maxLength: 200
           pattern: '^cs_'
           writeOnly: true
+    WooCommercePreviewDraft:
+      type: object
+      additionalProperties: false
+      required: [mappings, safety, shipping]
+      properties:
+        mappings:
+          type: object
+          description: Product ID and variation ID separated by a colon. Zero denotes a simple product and a null value excludes the item.
+          additionalProperties: { type: [string, "null"], format: uuid }
+        safety:
+          type: object
+          additionalProperties: { type: integer, minimum: 0, maximum: 1000000 }
+        shipping:
+          type: array
+          maxItems: 500
+          items:
+            type: object
+            additionalProperties: false
+            required: [product, material, quantity, basis, minimum, maximum]
+            properties:
+              product: { type: string, format: uuid }
+              material: { type: string, format: uuid }
+              quantity: { type: integer, minimum: 1, maximum: 100000 }
+              basis: { type: string, enum: [unit, parcel, order] }
+              minimum: { type: integer, minimum: 1, maximum: 100000 }
+              maximum: { type: [integer, "null"], minimum: 1, maximum: 100000 }
     WooCommerceConnection:
       type: object
       additionalProperties: false
@@ -7153,6 +7980,7 @@ components:
           examples: [ck_1234…cdef]
         status: { type: string, enum: [connected, error] }
         syncEnabled: { type: boolean }
+        legacySyncAvailable: { type: boolean }
         lastCheckedAt: { type: [string, "null"], format: date-time }
         lastSuccessAt: { type: [string, "null"], format: date-time }
         lastError: { type: [string, "null"] }

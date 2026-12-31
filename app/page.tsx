@@ -9,6 +9,7 @@ import { FeatureExplorer } from "@/components/marketing/feature-explorer";
 import { OpenSourceBadge } from "@/components/marketing/open-source-badge";
 import { AppStoreBadges } from "@/components/marketing/app-store-badges";
 import { RealWorldLabels } from "@/components/marketing/real-world-labels";
+import { StockModuleLinks } from "@/components/marketing/stock-module-links";
 import { StockWalkthrough } from "@/components/marketing/stock-walkthrough";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing/site-chrome";
 import { marketingHref, marketingOgLocale, marketingPathAlternates } from "@/lib/marketing-i18n";
@@ -191,6 +192,8 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        <StockModuleLinks locale={locale} previews />
 
         <section className="site-section" id="ki-werkzeuge">
           <div className={`site-shell ${styles.photoExampleGrid}`}>

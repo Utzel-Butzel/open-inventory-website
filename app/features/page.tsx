@@ -13,16 +13,16 @@ export async function generateMetadata(): Promise<Metadata> {
     ? {
         title: "Inventory features — Open Inventory",
         description:
-          "Explore photo capture, inventory records, stock, lending, room booking, Paperless Paper displays, QR labels and self-hosting in Open Inventory.",
+          "Explore Open Inventory features for stocktaking, lot tracking, maintenance, equipment inspections, lending, room booking, labels and self-hosting.",
         openGraphDescription:
-          "How Open Inventory implements capture, stock, labels, room booking, spatial data, operations and its native iOS client.",
+          "Count stock, trace lots and schedule equipment inspections on the web, iPhone and Android.",
       }
     : {
         title: "Alle Funktionen — Open Inventory",
         description:
-          "Von Fotoerfassung, Varianten und Lagerbewegungen über Einkauf, Ausleihe, Raumbuchung und Paperless-Paper-Anzeigen bis zur offenen API: alle Funktionen verständlich erklärt.",
+          "Entdecke professionelle Inventur, Chargenverwaltung, Wartung und Prüfungen sowie Ausleihe, Raumbuchung und Etikettendruck in Open Inventory.",
         openGraphDescription:
-          "Gegenstände erfassen, Standorte finden und Räume buchen – mit Web-App, iOS-App und offener API.",
+          "Bestände zählen, Chargen verfolgen und Geräteprüfungen planen. Im Browser, auf dem iPhone und unter Android.",
       };
 
   return {

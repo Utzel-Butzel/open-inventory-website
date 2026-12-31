@@ -53,7 +53,7 @@ export async function generateMetadata({
       url: marketingHref(locale, `/features/${group.slug}`),
       images: [
         {
-          url: group.screenshot.src,
+          url: englishCopy?.screenshot.src ?? group.screenshot.src,
           width: group.screenshot.width ?? 1440,
           height: group.screenshot.height ?? 960,
           alt: imageAlt,

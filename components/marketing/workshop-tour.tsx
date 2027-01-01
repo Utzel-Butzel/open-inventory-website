@@ -19,9 +19,9 @@ export function WorkshopTour({ locale }: { locale: MarketingLocale }) {
         ? "Fotografiere die Werkzeuge aus einem Regal nacheinander. Den Lagerort trägst du einmal für die ganze Serie ein. Auf Wunsch schlägt die KI Namen und Beschreibungen vor."
         : "Photograph the tools on a shelf one by one. Set the location once for the whole batch. Optional AI can suggest names and descriptions for you to review.",
       link: de ? "Zur Fotoerfassung" : "Explore photo capture",
-      visual: <ProductCapture locale={locale} src={`/marketing/screenshots/web-workshop-${locale}.png`} width={1280} height={870}
-        alt={de ? "Inventarkarten für Multimeter, Akku-Bohrschrauber und Kabelbinder mit Status, Menge und Standort" : "Inventory cards for the multimeter, cordless drill and cable ties with status, quantity and location"}
-        caption={de ? "Werkstatt Nord · Das Multimeter ist in Wartung. In Fach K3 liegen noch 34 Kabelbinder." : "Workshop demo · The multimeter is in for service. There are 34 cable ties left in bin K3."} />,
+      visual: <ProductCapture locale={locale} src="/marketing/screenshots/web-batch.png" width={1440} height={960}
+        alt={de ? "Serienerfassung im Browser mit einem Werkstattfoto in der Fotoablage" : "Batch capture with a workshop photo in the photo tray"}
+        caption={de ? "In der Fotoablage kannst du die Aufnahmen der Serie vor dem Speichern prüfen." : "Check the photos in the tray before saving the batch. The demo interface is in German."} />,
     },
     {
       slug: "bestand-ausleihe",

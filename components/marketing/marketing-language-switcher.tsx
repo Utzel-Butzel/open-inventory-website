@@ -59,11 +59,11 @@ export function MarketingLanguageSwitcher({
           title={item === "de" ? "Deutsch" : "English"}
           lang={item}
           aria-current={locale === item ? "page" : undefined}
-          className={`grid h-full min-w-8 place-items-center rounded px-1.5 transition-colors ${
+          className={`grid h-8 min-w-8 place-items-center rounded-md px-1.5 transition-colors ${
             locale === item
               ? inverse
                 ? "bg-white text-[#111216]"
-                : "bg-surface-muted text-foreground"
+                : "bg-brand-soft text-brand"
               : inverse
                 ? "hover:bg-white/10 hover:text-white"
                 : "hover:bg-surface-muted hover:text-foreground"

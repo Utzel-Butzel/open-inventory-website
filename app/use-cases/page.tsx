@@ -77,7 +77,7 @@ export default async function UseCasesPage() {
             <Link key={item.slug} href={href(item.slug)} className="group">
               <Image src={item.slug === "makerspace" ? "/marketing/screenshots/web-workshop-" + locale + ".png" : item.image!} width={1200} height={800} alt=""
                 sizes="(max-width: 1023px) 94vw, 570px" loading="eager"
-                className="aspect-[3/2] w-full rounded-sm object-cover object-top" />
+                className="site-product-frame aspect-[3/2] w-full object-cover object-top" />
               <h2 className="mt-5 text-2xl font-semibold tracking-tight group-hover:text-brand">{item.title}</h2>
               <p className="mt-3 max-w-[60ch] leading-7 text-muted-strong">{item.cardCopy}</p>
             </Link>
@@ -89,7 +89,7 @@ export default async function UseCasesPage() {
               className="group grid grid-cols-[25%_1fr] items-center gap-x-6 gap-y-2 py-6 md:grid-cols-[18%_22%_1fr] md:gap-10">
               <Image src={"/marketing/photography/" + photos[item.slug] + ".webp"} alt=""
                 width={450} height={300} sizes="(max-width: 767px) 25vw, 220px"
-                className="row-span-2 aspect-square w-full rounded-sm object-cover md:row-span-1 md:aspect-[1.65]" />
+                className="row-span-2 aspect-square w-full rounded-xl object-cover md:row-span-1 md:aspect-[1.65]" />
               <h2 className="text-xl font-semibold tracking-tight group-hover:text-brand sm:text-2xl">{item.name}</h2>
               <p className="max-w-[54ch] text-[15px] leading-6 text-muted-strong md:text-base md:leading-7">{item.cardCopy}</p>
             </Link>

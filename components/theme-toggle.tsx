@@ -17,7 +17,7 @@ function resolvedTheme(): Theme {
 
 function updateThemeColor(theme: Theme) {
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(
-    (meta) => meta.setAttribute("content", theme === "dark" ? "#191b1f" : "#f6f5f1"),
+    (meta) => meta.setAttribute("content", theme === "dark" ? "#10111a" : "#ffffff"),
   );
 }
 

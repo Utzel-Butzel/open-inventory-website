@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Github } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 
 import {
   DesktopMarketingNavigation,
@@ -37,10 +37,15 @@ export function OpenInventoryBrand({
       }`}
       aria-label={homeLabel}
     >
-      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-brand-solid text-on-brand">
-        <Boxes className="size-[19px]" strokeWidth={1.8} aria-hidden="true" />
+      <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-brand-solid text-on-brand shadow-sm sm:size-9">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-6">
+          <path d="m12 1 10 5.5-10 5.6L2 6.5z" />
+          <path d="M2 7.8 11.4 13v10L2 17.7z" opacity=".92" />
+          <path d="M22 7.8 12.6 13v10l9.4-5.3z" opacity=".68" />
+          <path d="m5.1 9.5 3.2 1.8v4.4l-3.2-1.8z" className="fill-brand-solid" />
+        </svg>
       </span>
-      <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.035em] sm:text-base">
+      <span className="whitespace-nowrap text-base font-[650] tracking-[-0.045em] sm:text-[19px]">
         Open Inventory
       </span>
     </Link>
@@ -73,7 +78,7 @@ export async function MarketingHeader({ home = false }: { home?: boolean } = {})
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-3 focus:text-sm focus:text-background">
         {copy.skip}
       </a>
-      <div className="site-shell flex h-[80px] items-center justify-between gap-3">
+      <div className="site-shell max-[359px]:!px-3 flex h-16 items-center justify-between gap-1 sm:h-[72px] sm:gap-3">
         <OpenInventoryBrand
           href={marketingHref(locale, "/")}
           homeLabel={copy.home}
@@ -81,24 +86,26 @@ export async function MarketingHeader({ home = false }: { home?: boolean } = {})
 
         <DesktopMarketingNavigation locale={locale} />
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-0 sm:gap-1">
           <SiteSearch locale={locale} />
-          <div className="hidden xl:block"><MarketingLanguageSwitcher locale={locale} /></div>
+          <div className="hidden min-[1180px]:block"><MarketingLanguageSwitcher locale={locale} /></div>
           <ThemeToggle
             className="site-control w-10"
             lightLabel={copy.lightTheme}
             darkLabel={copy.darkTheme}
             pendingLabel={copy.toggleTheme}
           />
-          {!home && <div className="hidden items-center gap-2 xl:flex">
-            <a href={publicDemoUrl} className="site-button site-button-primary site-control !px-3 !text-sm">
-              {copy.openApp}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+          <div className="ml-1 hidden items-center min-[1180px]:flex">
+            {!home && (
+              <a href={publicDemoUrl} className="site-button site-button-primary site-control !px-3 !text-sm">
+                {copy.openApp}<ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
+            <a href={githubUrl} target="_blank" rel="noreferrer" className={home ? "site-button site-button-secondary site-control !px-4" : "site-control grid w-10 place-items-center ml-1 rounded-lg hover:bg-surface-muted"} aria-label="GitHub">
+              <Github size={17} aria-hidden="true" />{home && "GitHub"}
             </a>
-            <a href={githubUrl} target="_blank" rel="noreferrer" className="site-control inline-flex items-center gap-2 pl-3 text-sm font-medium hover:text-brand">
-              <Github size={17} aria-hidden="true" />GitHub
-            </a>
-          </div>}
-          <div className="xl:hidden">
+          </div>
+          <div className="min-[1180px]:hidden">
             <MobileMarketingNavigation appUrl={publicDemoUrl} githubUrl={githubUrl} locale={locale} />
           </div>
         </div>

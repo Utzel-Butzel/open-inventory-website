@@ -70,11 +70,11 @@ export default async function OpenSourcePage() {
                 ? "Du verwaltest Zugänge, TLS und Updates. Sichere regelmäßig die Datenbank und die hochgeladenen Dateien."
                 : "You manage access, TLS and updates. Schedule backups for both the database and uploaded files."}
             </p>
-            <Link href={href("/docs#hosting")} className="site-link mt-6">{de ? "Zur Installationsanleitung" : "Installation guide"}</Link>
+            <Link href={href("/docs#hosting")} className="site-button site-button-primary mt-6">{de ? "Zur Installationsanleitung" : "Installation guide"}</Link>
           </div>
           <figure>
             <Image src="/marketing/real-world/shelf-labels.webp" width={1280} height={960} loading="eager"
-              sizes="(max-width: 1023px) 92vw, 560px" className="w-full rounded-sm"
+              sizes="(max-width: 1023px) 92vw, 560px" className="w-full rounded-2xl"
               alt={de ? "Batteriefächer mit QR-Etiketten" : "QR labels on battery bins"} />
             <figcaption className="mt-3 text-sm text-muted">
               {de ? "Die QR-Codes am Regal führen direkt zu den Einträgen auf unserem Server." : "The QR codes on our shelves link directly to the records on our server."}

@@ -117,9 +117,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </header>
 
           <div className="grid gap-10 border-t border-border py-12 lg:grid-cols-[240px_minmax(0,720px)] lg:justify-between lg:pr-[5%]">
-            <nav aria-label={de ? "Inhaltsverzeichnis" : "Table of contents"} className="hidden self-start lg:sticky lg:top-28 lg:grid lg:gap-4">
+            <nav aria-label={de ? "Inhaltsverzeichnis" : "Table of contents"} className="hidden self-start lg:sticky lg:top-28 lg:grid lg:gap-1">
               {article.sections.map(section => (
-                <a key={section.id} href={"#" + section.id} className="text-sm leading-6 text-muted-strong hover:text-brand hover:underline">{section.title}</a>
+                <a key={section.id} href={"#" + section.id} className="rounded-lg px-3 py-2 text-sm font-medium leading-6 text-muted-strong hover:bg-brand-soft hover:text-brand">{section.title}</a>
               ))}
             </nav>
             <div className="min-w-0 text-[17px] leading-[1.8] text-muted-strong">

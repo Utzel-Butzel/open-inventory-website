@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" fill="none" stroke="#7974bd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <!-- Faces share a 2:1 warehouse floor grid. -->
+    <pattern id="grid" width="128" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 0l128 64M128 0 0 64" stroke="#c5c6eb" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".62" stop-color="white"/>
+    </linearGradient>
+    <mask id="fade"><rect y="152" width="1600" height="468" fill="url(#wash)" stroke="none"/></mask>
+    <pattern id="holes" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.45" stroke="none" fill="#aaa9d7"/>
+    </pattern>
+    <g id="barcode" fill="#7770b7" stroke="none">
+      <path d="M0 0h2v8H0zm4 0h1v8H4zm3 0h3v8H7zm5 0h1v8h-1zm3 0h2v8h-2zm4 0h1v8h-1z"/>
+    </g>
+    <g id="box">
+      <path d="M0 0 44-22 104 8 60 30Z" fill="#fff"/>
+      <path d="M60 30 104 8v49L60 79Z" fill="#d4d4fa"/>
+      <g transform="skewY(26.565)">
+        <path d="M0 0h60v49H0Z" fill="#f3f3ff"/>
+        <path d="M23 0v15l4-3 3 3 4-3 3 3V0l44-44H67Z" fill="#c6c3fd" stroke="none"/>
+        <rect x="7" y="23" width="28" height="19" rx="1" fill="#fff" stroke-width="1"/>
+        <use href="#barcode" x="11" y="27"/>
+        <path d="M11 38h11m3 0h3m14 2h11m-9-3v-6m-2 2 2-2 2 2m4 4v-6m-2 2 2-2 2 2" stroke-width="1"/>
+      </g>
+    </g>
+    <g id="bin">
+      <path d="M0 0 56-28 108-2 52 26Z" fill="#aba6fc"/>
+      <path d="M52 26 108-2l-4 34-48 24Z" fill="#766be2"/>
+      <path d="M0 0 52 26l4 30L4 30Z" fill="#978bfc"/>
+      <path d="M0 0 56-28 108-2 52 26Zm7 0 49-24 45 22-49 24Z" fill="#eeecff" fill-rule="evenodd"/>
+      <g transform="skewY(26.565)">
+        <rect x="11" y="6" width="31" height="15" rx="1.5" fill="#fff"/>
+        <use href="#barcode" x="16" y="9"/>
+      </g>
+    </g>
+    <g id="shelf">
+      <path d="M0 0 84-42 308 70 224 112Z" fill="#efefff"/>
+      <path d="M0 0v10l224 112v-10Z" fill="#fafaff"/>
+      <path d="M224 112v10l84-42V70Z" fill="#aba8e2"/>
+    </g>
+    <g id="post">
+      <path d="M0 0v307l8 4V4Z" fill="#e1e1f9"/>
+      <path d="M8 4v307l6-3V1Z" fill="#bcbce9"/>
+      <path d="M4 13v284" stroke-dasharray="3 11"/>
+    </g>
+    <g id="spanner">
+      <path d="M-5 5a10 10 0 0 0 0 17l-1 35a10 10 0 1 0 12 0L5 22a10 10 0 0 0 0-17v9l-5 3-5-3Z" fill="#fff"/>
+      <circle cy="65" r="4"/>
+      <path d="M0 29v23"/>
+    </g>
+    <g id="driver">
+      <path d="M-2 2h4v8L1 14v30h-2V14l-2-4Z" fill="#fff"/>
+      <rect x="-6" y="40" width="12" height="31" rx="5" fill="#9085ef"/>
+      <path d="M-7 40H7M-2 47v16" stroke="#e0ddff"/>
+    </g>
+    <g id="drawer">
+      <rect width="100" height="32" fill="#fafaff"/>
+      <rect width="48" height="5" x="26" y="5" rx="2" fill="#cbcbef"/>
+      <path d="M9 22h20m-20 4h12" stroke-width="1.2"/>
+    </g>
+  </defs>
+
+  <path d="M0 152h1600v468H0z" fill="url(#grid)" mask="url(#fade)" stroke="none"/>
+  <g transform="translate(-12 105)">
+    <path d="M-10 309 90 259 398 413 296 465Z" stroke="none" fill="#dcddfa" opacity=".7"/>
+    <use href="#post" x="70" y="-35"/>
+    <use href="#post" x="294" y="77"/>
+    <path d="m222 380 78-218m0 180L222 200" stroke-width="4"/>
+    <use href="#shelf" y="274"/>
+    <use href="#box" x="38" y="211"/>
+    <use href="#box" x="109" y="246"/>
+    <use href="#box" x="180" y="282"/>
+    <use href="#shelf" y="182"/>
+    <use href="#bin" x="15" y="147"/>
+    <use href="#bin" x="69" y="174"/>
+    <use href="#bin" x="123" y="201"/>
+    <use href="#bin" x="177" y="228"/>
+    <use href="#shelf" y="90"/>
+    <use href="#box" x="23" y="35"/>
+    <use href="#box" x="92" y="69"/>
+    <use href="#box" x="161" y="104"/>
+    <use href="#post"/>
+    <use href="#post" x="216" y="108"/>
+    <use href="#shelf"/>
+    <use href="#box" transform="translate(280 287) scale(1.35)"/>
+    <use href="#box" transform="translate(262 249) scale(1.05)"/>
+    <use href="#bin" transform="translate(181 379) scale(1.16)"/>
+  </g>
+
+  <g transform="translate(1310 228)">
+    <path d="m-100 173 320-160 210 105-320 160Z" fill="#dcddfa" opacity=".7" stroke="none"/>
+    <path d="M84-20 364-160l10 5v221L94 206l-10-5Z" fill="#cecef3"/>
+    <g transform="matrix(1 -.5 0 1 94 -15)">
+      <rect width="280" height="154" fill="#f6f6ff"/>
+      <rect x="6" y="6" width="268" height="142" fill="url(#holes)" stroke="none"/>
+      <use href="#spanner" x="28" y="18"/>
+      <use href="#spanner" transform="translate(57 18) scale(.8)"/>
+      <use href="#spanner" transform="translate(81 18) scale(.65)"/>
+      <path d="M112 23v63" stroke-width="7"/>
+      <path d="M112 60v26" stroke="#9287ef" stroke-width="9"/>
+      <path d="M92 16h33v13H92l5-6Z" fill="#d2d3ff"/>
+      <use href="#driver" x="155" y="12"/>
+      <use href="#driver" x="175" y="12"/>
+      <use href="#driver" x="195" y="12"/>
+      <rect x="141" y="46" width="69" height="7" rx="2" fill="#fff"/>
+      <path d="M222 20h42v55h-42z" fill="white"/>
+    </g>
+    <path d="M12 118 96 160v124l-84-42Z" fill="#c0c1ef"/>
+    <g transform="matrix(1 -.5 0 1 96 154)">
+      <rect width="268" height="130" fill="#ececff"/>
+      <use href="#drawer" x="6" y="6"/>
+      <use href="#drawer" x="6" y="38"/>
+      <use href="#drawer" x="6" y="70"/>
+      <path d="M6 102h100v20H6Z" fill="#fafaff"/>
+      <rect x="114" y="6" width="144" height="116" fill="#fff"/>
+      <path d="M186 6v116m-10-99v32m20-32v32" stroke-width="3"/>
+    </g>
+    <path d="M-3 103 285-41l102 51L99 154Z" fill="#fff"/>
+    <path d="M-3 103v16l102 51v-16Z" fill="#adaaeb"/>
+    <path d="M99 154v16L387 26V10Z" fill="#d5d4fb"/>
+    <use href="#bin" transform="translate(100 39) scale(.83)"/>
+    <use href="#bin" transform="translate(43 75) scale(.83)"/>
+    <use href="#box" transform="translate(222 -44) scale(1.13)"/>
+    <use href="#box" transform="translate(35 203) scale(-1.3 1.3)"/>
+    <use href="#box" transform="translate(80 244) scale(-1.05 1.05)"/>
+  </g>
+</svg>

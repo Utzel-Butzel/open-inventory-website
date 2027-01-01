@@ -826,13 +826,13 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
     <div className="min-h-dvh bg-background text-foreground">
       <MarketingHeader />
       <main id="main-content">
-        <section className="border-b border-border pb-16 pt-8 sm:pb-24 sm:pt-10">
+        <section className="site-intro border-b border-border pb-16 pt-8 sm:pb-24 sm:pt-10">
           <div className="site-shell">
             <Link href={href(`/features#${group.slug}`)} className="site-link inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" aria-hidden="true" />{de ? "Alle Funktionen" : "All features"}</Link>
             <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.78fr_1.22fr]">
               <div>
                 <h1 className="site-title hyphens-auto [overflow-wrap:anywhere] lg:!text-[clamp(44px,4vw,58px)]">{copy.title}</h1>
-                <p className="mt-6 text-lg leading-8 text-muted">{copy.intro}</p>
+                <p className="mt-6 text-lg leading-8 text-muted-strong">{copy.intro}</p>
                 <FeatureDemo locale={locale} slug={group.slug} />
               </div>
               <ProductCapture locale={locale} width={1440} height={960} {...copy.screenshot} eager />
@@ -923,8 +923,8 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
               <h2 className="sr-only">{copy.menuTitle}</h2>
               {copy.items.map(item => (
                 <section key={item.id} id={item.id} className="scroll-mt-28 border-b border-border py-5 first-of-type:pt-0 last:border-0 last:pb-0 target:border-brand">
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-1 max-w-[68ch] leading-7 text-muted-strong">{item.copy}</p>
+                  <h3 className="text-xl tracking-tight font-semibold">{item.title}</h3>
+                  <p className="mt-2 max-w-[68ch] leading-7 text-muted-strong">{item.copy}</p>
                   {item.id === "mcp" && (
                     <a href={technicalDocsHref("mcp")} className="site-link mt-4">
                       {de ? "MCP einrichten" : "Set up MCP"}<ArrowUpRight aria-hidden="true" />

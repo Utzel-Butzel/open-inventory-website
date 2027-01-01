@@ -1,11 +1,12 @@
-.page h1 { max-width: 15ch; font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
-.page h2 { max-width: 26ch; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+.page h1 { max-width: 15ch; font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 620; text-wrap: balance; }
+.page h2 { max-width: 26ch; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
 .hero { padding-block: 2rem 5rem; }
 .heroGrid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 3rem; margin-top: 3rem; }
 .heroGrid > *, .workflowGrid > * { min-width: 0; }
 .intro, .body { margin-top: 1.5rem; font-size: 1rem; line-height: 1.8; color: var(--color-muted-strong); max-width: 60ch; }
+.intro { font-size: clamp(17px, 1.45vw, 19px); line-height: 1.65; }
 .note, .product figcaption { color: var(--color-muted); font-size: .75rem; line-height: 1.6; margin-top: 1rem; }
-.product img { border: 1px solid var(--color-border); border-radius: 6px; }
+.product img { border: 1px solid var(--color-border); border-radius: 14px; box-shadow: var(--shadow-sm); }
 .workflow { background: var(--color-surface-subtle); border-block: 1px solid var(--color-border); padding-block: 4rem; }
 .workflowGrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
 .features { padding-block: 4rem; }

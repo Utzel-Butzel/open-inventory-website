@@ -217,7 +217,7 @@ export default async function AppPage() {
       <MarketingHeader />
 
       <main id="main-content">
-        <section className="border-b border-border">
+        <section className="site-intro border-b border-border">
           <div className="site-shell relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_0.78fr] lg:gap-10">
             <div className="max-w-[650px]">
               <h1 className="site-title">{isEnglish ? "Open Inventory for iPhone and Android" : "Open Inventory für iPhone und Android"}</h1>

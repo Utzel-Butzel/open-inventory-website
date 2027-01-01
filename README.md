@@ -96,7 +96,11 @@ Shared colours and layout primitives live in `app/globals.css`: `site-shell`,
 `site-link` and `site-product-frame`. Use semantic colour tokens for surfaces
 that change with the theme; use `brand-inverse` for accents on fixed dark panels.
 Use single-colour headings, descriptive captions and plain lists for instructions. Reserve buttons for actions and keep informational links in the text.
-Homepage-specific composition lives in `app/page.module.css`.
+The website serves Geist Sans locally. Homepage layout lives in
+`app/page.module.css`. The workshop drawing (`public/marketing/workshop.svg`)
+frames the web capture on larger screens and the iPhone preview on phones.
+The picture sources skip the hidden preview download. Full-resolution
+screenshots load on first zoom.
 
 Product screenshots show the actual applications with demo data. Contextual
 photography is documented in `public/marketing/photography/README.md`; it does

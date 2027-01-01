@@ -75,7 +75,7 @@ export default async function BlogPage() {
               <Image src={article.cover.src} alt="" width={article.cover.width} height={article.cover.height}
                 sizes={index === 0 ? "(max-width: 767px) 94vw, 580px" : "(max-width: 639px) 94vw, 300px"}
                 loading={index === 0 ? "eager" : "lazy"}
-                className="aspect-[1.7] w-full rounded-sm object-cover" />
+                className="aspect-[1.7] w-full rounded-xl object-cover" />
               <div className="max-w-[65ch]">
                 <h2 className={index === 0 ? "site-heading group-hover:text-brand" : "text-2xl font-semibold leading-tight tracking-tight group-hover:text-brand sm:text-3xl"}>
                   {article.title}

@@ -14,7 +14,7 @@ import {
 type DropdownKey = "features" | "use-cases";
 
 const desktopNavigationItemClassName =
-  "site-control inline-flex items-center whitespace-nowrap rounded-md px-1 text-[15px] font-medium transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "site-control inline-flex items-center whitespace-nowrap rounded-md px-1 text-sm font-medium transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const mobileNavigationItemClassName =
   "flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-medium text-muted-strong transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border";
@@ -188,7 +188,7 @@ function DesktopDropdown({
         aria-controls={panelId}
         onClick={onToggle}
         className={`${desktopNavigationItemClassName} gap-1 ${
-          isOpen ? "text-foreground" : "text-muted"
+          isOpen ? "text-brand" : "text-muted-strong"
         }`}
       >
         {label}
@@ -201,7 +201,7 @@ function DesktopDropdown({
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute left-1/2 top-[calc(100%+16px)] z-50 max-h-[calc(100dvh-110px)] w-[560px] -translate-x-1/2 overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
+        className="absolute left-1/2 top-[calc(100%+16px)] z-50 max-h-[calc(100dvh-110px)] w-[560px] -translate-x-1/2 overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
       >
         <Link
           href={overviewHref}
@@ -231,7 +231,7 @@ function DesktopDropdown({
                 onClick={onClose}
                 className="group flex min-h-[86px] items-start gap-3 rounded-md p-3 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border"
               >
-                <item.icon className="mt-1 size-5 shrink-0 text-muted" strokeWidth={1.7} aria-hidden="true" />
+                <item.icon className="mt-1 size-5 shrink-0 text-brand" strokeWidth={1.7} aria-hidden="true" />
                 <span className="min-w-0 pt-0.5">
                   <span className="block text-[13px] font-semibold text-foreground">
                     {item.label}
@@ -332,7 +332,7 @@ export function DesktopMarketingNavigation({
   return (
     <nav
       ref={navigationRef}
-      className="hidden items-center gap-3 xl:flex 2xl:gap-4"
+      className="hidden items-center gap-3 min-[1180px]:flex 2xl:gap-4"
       aria-label={copy.navigation}
     >
       <DesktopDropdown
@@ -373,7 +373,7 @@ export function DesktopMarketingNavigation({
           key={link.href}
           href={link.href}
           onClick={closeDropdown}
-          className={`${desktopNavigationItemClassName} text-muted`}
+          className={`${desktopNavigationItemClassName} text-muted-strong`}
         >
           {link.label}
         </Link>
@@ -539,7 +539,7 @@ export function MobileMarketingNavigation({
           setIsOpen((current) => !current);
           if (isOpen) setExpandedAccordion(null);
         }}
-        className="site-control grid w-10 place-items-center rounded-md border border-border text-foreground transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="site-control grid w-10 place-items-center rounded-lg text-foreground transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         {isOpen ? (
           <X className="size-5" aria-hidden="true" />
@@ -554,7 +554,7 @@ export function MobileMarketingNavigation({
       <nav
         id="mobile-marketing-navigation"
         hidden={!isOpen}
-        className="absolute right-0 top-14 max-h-[calc(100dvh-96px)] w-[min(390px,calc(100vw-40px))] overflow-y-auto rounded-lg border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
+        className="absolute right-0 top-14 max-h-[calc(100dvh-96px)] w-[min(390px,calc(100vw-40px))] overflow-y-auto rounded-2xl border border-border bg-surface p-3 shadow-[0_12px_32px_rgb(0_0_0/0.10)]"
         aria-label={copy.mobile}
       >
         <div className="mb-1 flex items-center justify-end px-2 py-1">

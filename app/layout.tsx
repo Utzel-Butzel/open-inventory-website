@@ -1,3 +1,4 @@
+import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 
@@ -53,8 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#191b1f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#10111a" },
   ],
 };
 
@@ -70,7 +71,7 @@ const resolvedTheme = theme === "light" || theme === "dark"
   ? theme
   : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-  meta.setAttribute("content", resolvedTheme === "dark" ? "#191b1f" : "#f6f5f1");
+  meta.setAttribute("content", resolvedTheme === "dark" ? "#10111a" : "#ffffff");
 });
 `;
 
@@ -86,7 +87,7 @@ export default async function RootLayout({
     : "en";
 
   return (
-    <html lang={language} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html className={GeistSans.variable} lang={language} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

@@ -26,7 +26,7 @@ export default async function DocsPage() {
     <MarketingHeader />
     <LegacyDocsLinks locale={locale} />
     <main id="main-content">
-      <section className="border-b border-border"><div className="site-shell py-12 sm:py-16">
+      <section className="site-intro border-b border-border"><div className="site-shell py-12 sm:py-16">
         <h1 className="site-title">{de ? "Open Inventory installieren" : "Install Open Inventory"}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-strong">{de ? "Starte lokal mit Docker oder richte einen Server für dein Team ein. Wähle unten die Plattform, die du verwendest." : "Start locally with Docker or set up a server for your team. Choose the platform you use below."}</p>
         <a href={technicalDocsHref()} className="site-link mt-6">
@@ -35,7 +35,7 @@ export default async function DocsPage() {
         </a>
       </div></section>
       <div className="site-shell grid gap-10 py-12 lg:grid-cols-[210px_minmax(0,815px)] lg:justify-between">
-        <aside><nav aria-label={de ? "Auf dieser Seite" : "On this page"} className="flex flex-wrap gap-2 lg:sticky lg:top-24 lg:grid">{[["hosting", de ? "Hosting wählen" : "Choose hosting"], ["docker", "Dokploy / Coolify"], ["docker-installer", "Docker"], ["railway", "Railway"], ["portainer", "Portainer"], ["first-steps", de ? "Erste Schritte" : "First steps"], ["help", de ? "Wenn etwas hakt" : "Troubleshooting"]].map(([id, text]) => <a key={id} href={`#${id}`} className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface hover:text-foreground">{text}</a>)}</nav></aside>
+        <aside><nav aria-label={de ? "Auf dieser Seite" : "On this page"} className="flex flex-wrap gap-2 lg:sticky lg:top-24 lg:grid">{[["hosting", de ? "Hosting wählen" : "Choose hosting"], ["docker", "Dokploy / Coolify"], ["docker-installer", "Docker"], ["railway", "Railway"], ["portainer", "Portainer"], ["first-steps", de ? "Erste Schritte" : "First steps"], ["help", de ? "Wenn etwas hakt" : "Troubleshooting"]].map(([id, text]) => <a key={id} href={`#${id}`} className="rounded-lg px-3 py-2 text-sm font-medium text-muted-strong hover:bg-brand-soft hover:text-brand">{text}</a>)}</nav></aside>
         <article className="min-w-0 space-y-14">
           <HostingChoices locale={locale} />
           <section id="before" className="scroll-mt-28"><h2 className="site-heading">{de ? "Für Dokploy und Coolify brauchst du" : "What you need for Dokploy and Coolify"}</h2>

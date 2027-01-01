@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Github, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Terminal } from "lucide-react";
 
 import { AppStoreBadges } from "@/components/marketing/app-store-badges";
 import { MarketingFooter, MarketingHeader } from "@/components/marketing/site-chrome";
 import { StockModuleLinks } from "@/components/marketing/stock-module-links";
+import { ProductCapture } from "@/components/marketing/product-capture";
 import { WorkshopTour } from "@/components/marketing/workshop-tour";
 import { marketingHref, marketingOgLocale, marketingPathAlternates } from "@/lib/marketing-i18n";
 import { getMarketingLocale } from "@/lib/marketing-locale";
 import { publicDemoUrl } from "@/lib/site-config";
 import styles from "./page.module.css";
 
-const githubUrl = "https://github.com/Utzel-Butzel/inventory";
-
 const content = {
   de: {
     title: "Open Inventory – Open-Source-Inventarverwaltung für Teams",
     description: "Erfasse Geräte und Material, finde den Lagerort und verfolge Ausleihen. Open Inventory läuft auf deinem Server, im Browser, auf dem iPhone und unter Android.",
-    headline: "Wo ist die Lötstation?",
-    intro: "In Open Inventory siehst du, wo eure Geräte stehen, wer sie ausgeliehen hat und wie viel Material noch da ist. Die Software läuft auf eurem Server.",
+    headline: "Dein Inventar im Blick",
+    intro: "Finde Geräte, verfolge Ausleihen und prüfe den Bestand. Open Inventory ist Open Source und läuft auf deinem Server.",
     demo: "Live-Demo öffnen",
     host: "Selbst hosten",
-    license: "Open Source auf GitHub · MIT-Lizenz",
-    photoAlt: "An der Werkbank wird eine Platine gelötet.",
+    webAlt: "Inventar der Werkstatt mit Multimeter, Akku-Bohrschrauber und Kabelbindern, jeweils mit Menge und Standort",
+    caption: "Werkstatt Nord · Das Multimeter ist in Wartung. In Fach K3 liegen noch 34 Kabelbinder.",
     screenAlt: "Die iPhone-App zeigt die verfügbare Lötstation Weller WE1010 mit Seriennummer, Standort und Bestand.",
-    location: "Elektroniklabor, Bank 3",
     labelsTitle: "Ein Scan am Regal",
     labelsCopy: "AA und AAA liegen bei uns direkt nebeneinander. Auf den Etiketten stehen Name und Bild. Wenn du eine Packung herausnimmst, scannst du den QR-Code und buchst die Menge am Handy.",
     labelsLink: "Eigene Etiketten drucken",
@@ -53,14 +51,13 @@ const content = {
   en: {
     title: "Open Inventory – Open-source inventory management for teams",
     description: "Catalogue equipment, locate supplies and track loans. Host Open Inventory on your server and use it in the browser, on iPhone and on Android.",
-    headline: "Where’s the soldering station?",
-    intro: "Find equipment, track loans and check what’s left on the shelf. Open Inventory is open source and runs on your own server.",
+    headline: "Your inventory at a glance",
+    intro: "Find equipment, track loans and see what’s left on the shelf. Open Inventory is open source and runs on your own server.",
     demo: "Open live demo",
-    host: "Host it yourself",
-    license: "Source on GitHub · MIT license",
-    photoAlt: "Soldering a circuit board at a workshop bench.",
+    host: "Self-host",
+    webAlt: "Workshop inventory showing a multimeter, cordless drill and cable ties with quantities and locations",
+    caption: "Workshop demo · The multimeter is in for service. There are 34 cable ties left in bin K3.",
     screenAlt: "The iPhone app in German shows an available Weller WE1010 soldering station, its serial number, location and stock.",
-    location: "Electronics lab, bench 3",
     labelsTitle: "Scan right at the shelf",
     labelsCopy: "We keep AA and AAA batteries side by side. The name and picture on each label tell you which is which. When you take a pack, scan the QR code and record the quantity on your phone.",
     labelsLink: "Print your own labels",
@@ -106,32 +103,31 @@ export default async function HomePage() {
       <MarketingHeader home />
       <main id="main-content">
         <section className={styles.hero}>
-          <div className={`site-shell ${styles.heroGrid}`}>
-            <div>
-              <h1 className={styles.heroTitle}>{c.headline}</h1>
-              <p className={styles.lead}>{c.intro}</p>
-              <div className={styles.actions}>
-                <a className="site-button site-button-primary" href={publicDemoUrl}>{c.demo}<ArrowUpRight aria-hidden="true" /></a>
-                <Link className="site-link" href={href("/docs#hosting")}>{c.host}</Link>
-              </div>
-              <a className={styles.githubLink} href={githubUrl} target="_blank" rel="noreferrer">
-                <Github size={16} aria-hidden="true" />{c.license}
-              </a>
+          <div className="site-shell">
+            <h1 className={styles.heroTitle}>{c.headline}</h1>
+            <p className={styles.lead}>{c.intro}</p>
+            <div className={styles.actions}>
+              <a className="site-button site-button-primary" href={publicDemoUrl}>{c.demo}<ArrowUpRight aria-hidden="true" /></a>
+              <Link className="site-button site-button-secondary" href={href("/docs#hosting")}><Terminal aria-hidden="true" />{c.host}</Link>
             </div>
-            <figure className={styles.heroFigure}>
-              <div className={styles.photoFrame}>
-                <Image src="/marketing/photography/electronics-soldering.webp" alt={c.photoAlt} fill
-                  sizes="(max-width: 899px) 90vw, (max-width: 1280px) 45vw, 550px"
-                  loading="eager" fetchPriority="high" className={styles.heroPhoto} />
+            <div className={styles.preview}>
+              <div className={styles.desktop}>
+                <ProductCapture locale={locale} src={`/marketing/screenshots/web-workshop-${locale}.png`}
+                  width={1280} height={870} alt={c.webAlt} caption={c.caption}
+                  sizes="(max-width: 1230px) 86vw, 1060px" desktopOnly eager />
               </div>
               <Link className={styles.phone} href={href("/app")} aria-label={c.appLink}>
-                <Image src="/marketing/screenshots/ios-item-detail.png" alt={c.screenAlt}
-                  width={1206} height={2622} sizes="(max-width: 600px) 36vw, 225px" loading="eager" />
-                <Image src="/marketing/devices/iphone-16-pro-max-frame.png" alt=""
-                  fill sizes="(max-width: 600px) 40vw, 240px" loading="eager" />
+                <picture>
+                  <source media="(min-width: 640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
+                  <Image src="/marketing/screenshots/ios-item-detail.png" alt={c.screenAlt}
+                    width={1206} height={2622} sizes="240px" loading="eager" />
+                </picture>
+                <picture>
+                  <source media="(min-width: 640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
+                  <Image src="/marketing/devices/iphone-16-pro-max-frame.png" alt="" fill sizes="260px" loading="eager" />
+                </picture>
               </Link>
-              <figcaption className={styles.location}><MapPin size={16} aria-hidden="true" />{c.location}</figcaption>
-            </figure>
+            </div>
           </div>
         </section>
 

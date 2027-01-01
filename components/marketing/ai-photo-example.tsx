@@ -28,7 +28,7 @@ export function AiPhotoExample({ locale, eager = false, animated = false }: { lo
           </div>
         </div>
       </div>}
-      <p className={styles.productNote}>{de ? "Produktfoto: mit KI gereinigt, neu ausgeleuchtet und freigestellt." : "Product photo: cleaned, relit and isolated with AI."}</p>
+      <p className={styles.productNote}>{de ? "Die drei Bilder und der Textentwurf sind ein KI-generiertes Beispiel." : "The three images and sample draft are an AI-generated illustration."}</p>
       <AiEntryDraft locale={locale} animated={animated} />
     </figure>
   );

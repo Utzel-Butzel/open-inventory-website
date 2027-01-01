@@ -2,7 +2,7 @@
 
 Unmodified SVG artwork downloaded on 2026-11-01. Keep the original colors,
 lettering, borders and aspect ratios. The shared component displays both badges
-at 56 px high, with the App Store first and at least 14 px clear space.
+at equal heights, 40 px on small screens and 48 px on larger screens, with the App Store first.
 
 ## Apple App Store
 
@@ -16,6 +16,5 @@ at 56 px high, with the App Store first and at least 14 px clear space.
 - `GetItOnGooglePlay_Badge_Web_color_German.svg` → `google-play-de.svg`
 - `GetItOnGooglePlay_Badge_Web_color_English.svg` → `google-play-en.svg`
 
-The App Store badge links to the published listing configured as `appStoreUrl`
-in `lib/site-config.ts`. The Google Play badge retains its disabled state and
-accessible “coming soon” label until its store URL is available.
+Both store badges link to their public listings, configured as `appStoreUrl`
+and `googlePlayUrl` in `lib/site-config.ts`, with localized accessible labels.

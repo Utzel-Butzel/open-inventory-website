@@ -13,25 +13,22 @@ import {
   MarketingFooter,
   MarketingHeader,
 } from "@/components/marketing/site-chrome";
-import { marketingHref, type MarketingLocale } from "@/lib/marketing-i18n";
+import { marketingHref, technicalDocsHref, type MarketingLocale } from "@/lib/marketing-i18n";
 import { stockModules, type StockModule } from "@/app/features/stock-modules";
 import { stockFeature } from "@/app/features/stock-module-content";
 import { StockModuleLinks } from "@/components/marketing/stock-module-links";
 import { publicDemoUrl } from "@/lib/site-config";
 import { AiPhotoExample } from "@/components/marketing/ai-photo-example";
-import { AiWorkflow } from "@/components/marketing/ai-workflow";
+import { FeatureExplorer } from "@/components/marketing/feature-explorer";
+import { ProductCapture } from "@/components/marketing/product-capture";
 import { BusinessFlow } from "@/components/marketing/business-flow";
 import { RealWorldLabels } from "@/components/marketing/real-world-labels";
-
-const githubUrl = "https://github.com/Utzel-Butzel/inventory";
-const licenseUrl = `${githubUrl}/blob/main/LICENSE`;
-const openApiUrl = `${githubUrl}/blob/main/public/openapi.yaml`;
 
 export type EnglishFeatureCopy = Omit<
   FeatureGroup,
   "slug" | "items" | "screenshot"
 > & {
-  items: Array<Omit<FeatureGroup["items"][number], "icon">>;
+  items: Array<Pick<FeatureGroup["items"][number], "title" | "copy">>;
   screenshot: Omit<FeatureGroup["screenshot"], "src"> & { src?: string };
 };
 
@@ -39,17 +36,13 @@ const englishFeatureCopy = {
   erfassen: {
     menuTitle: "Capture",
     eyebrow: "01 · Capture",
-    title: "From photos to inventory records",
-    intro:
-      "Take a photo. AI can remove its background and suggest a title, description and tags. Review the draft instead of filling in every field from scratch.",
-    description:
-      "Capture inventory with AI: background removal, suggested titles and descriptions, product research and batch photo capture.",
-    detailIntro:
-      "A shelf full of objects should not mean an afternoon of typing. Set a location for the batch, photograph the items and let optional AI prepare the images and descriptions. Then review and complete the records.",
+    title: "Capture inventory from photos",
+    intro: "Photograph an item and its model label. If you enable AI, it suggests a title, description and tags.",
+    description: "Capture a batch of items, scan documents with text recognition and review optional AI suggestions for model details and quantities.",
+    detailIntro: "Batch settings apply to all photos. Add quantities and serial numbers to each record individually.",
     outcomes: [
-      "Capture several objects without waiting for every upload and processing step",
-      "Review and correct generated fields before treating them as inventory data",
-      "Keep original media and structured fields on the same record",
+      "Set a location once for the whole batch",
+      "Review suggestions and keep the original photos",
     ],
     workflowTitle: "Photograph, review, save",
     workflowIntro:
@@ -75,7 +68,7 @@ const englishFeatureCopy = {
     example: {
       eyebrow: "Example · Workshop shelf",
       title: "Twelve objects with one shared location",
-      copy: "The batch sets Tool and Shelf B2 once. Each object then needs its own photos; serial number, condition and other exceptional fields are added only where required.",
+      copy: "Choose “Tool” and “Shelf B2” for all twelve items. Photograph each tool separately, then add serial numbers for the power tools.",
       facts: [
         { label: "Shared context", value: "Tool · Shelf B2" },
         { label: "Captures", value: "12 objects" },
@@ -83,79 +76,79 @@ const englishFeatureCopy = {
       ],
     },
     screenshot: {
-      alt: "Open Inventory batch capture with mock inventory records",
-      caption: "Photo capture with a workshop image · Demo data, German interface",
+      src: "/marketing/screenshots/web-workshop-en.png",
+      alt: "Inventory cards for the multimeter, cordless drill and cable ties in the workshop demo",
+      caption: "Once saved, each item shows its photo, location and availability.",
     },
     ios: {
-      title: "Capture at the shelf with the native client.",
-      copy: "Photograph objects at the shelf with the iPhone app. Photos and pending uploads stay available after an interruption. The app connects to your own Open Inventory instance.",
+      title: "Keep taking photos when reception drops",
+      copy: "The iPhone and Android apps queue pending uploads. When you reconnect, you can resume the transfer.",
       points: [
-        "Take or select up to twelve photos for one record",
-        "Resume uploads after an interrupted connection",
-        "Scan a code, open the matching record and verify it on site",
+        "Photograph the model label and other views",
+        "Add photos from your library",
+        "Open existing records by barcode",
       ],
     },
-    trustTitle: "Provider boundaries are visible in the code.",
-    trustCopy:
-      "Image analysis and cover generation are optional provider-backed operations. The repository shows when data leaves the instance. Original images, provider configuration and the final stored values remain under operator control.",
+    trustTitle: "Which images leave the server?",
+    trustCopy: "You can capture photos without AI. When you enable image analysis, the configured provider receives the photos needed for the task.",
     trustPoints: [
-      "MIT-licensed web application and native iOS client in one repository",
-      "Optional external processing rather than a requirement for basic capture",
-      "CSV export and a documented REST API for independent workflows",
+      "Record photos and documents without AI",
+      "Choose providers for image analysis and editing",
+      "Check usage and estimated AI costs in settings",
     ],
     items: [
       {
-        title: "Camera-first batch capture",
-        copy: "Capture several objects in sequence. Persistent jobs continue processing earlier records while the camera is available for the next object.",
+        title: "Batch photo capture",
+        copy: "Choose a location and type for the whole batch. Photograph the next device while the first images upload.",
       },
       {
-        title: "Titles and descriptions from photos",
-        copy: "AI reads visible features and labels in your photos and suggests a title, description, type and tags.",
+        title: "iPhone and Android",
+        copy: "Scan the barcode at the shelf or create a record from a photo. Both apps can resume interrupted uploads.",
       },
       {
-        title: "Remove photo backgrounds",
-        copy: "Turn a workshop snapshot into a clear cover image with a white or transparent background. The original photo remains available alongside it.",
+        title: "Document scanning with OCR",
+        copy: "Scan a multi-page manual. Text recognition runs on your device. Save the searchable PDF alongside photos and videos on the item record.",
       },
       {
-        title: "Research product details",
-        copy: "AI searches the web for missing product details, such as a model shown on the nameplate. You can add the findings to the record.",
+        title: "Item details from photos",
+        copy: "Photograph the device and its model label. Optional AI suggests a title, description, type and tags for you to review.",
       },
       {
-        title: "Count similar parts from a photo",
-        copy: "Optional photo counting marks detected instances and returns a confidence value. The quantity can be corrected before a stock movement is written.",
+        title: "Background removal",
+        copy: "Create a cover image with a white or transparent background. Keep the original photo on the record.",
       },
       {
-        title: "Photos and manuals with the item",
-        copy: "Keep additional photos, videos, manuals and 3D files with the record. Useful details stay with the object.",
+        title: "Photo matching and product research",
+        copy: "Compare a photo with existing records. If you need model details, ask AI to look them up online and choose which results to keep.",
       },
       {
-        title: "Native iPhone capture",
-        copy: "Take photos, scan codes and keep recording items on site. Uploads can resume after an interrupted connection.",
+        title: "Count parts in a photo",
+        copy: "Photo counting marks matching parts. Review the markers and adjust the quantity before confirming a receipt or withdrawal.",
       },
       {
         title: "Bin estimates · experimental",
-        copy: "Estimate quantities from several photos. The optional 3D mode adds a rotatable model with manual annotations and needs a dedicated GPU runtime. Accuracy is not validated; stock booking remains a separate confirmation.",
+        copy: "Several photos produce an estimate whose accuracy has yet to be verified. Optional 3D mode needs a dedicated GPU. Check the quantity before recording it separately.",
+      },
+      {
+        title: "3D object scanning on iPhone",
+        copy: "On a compatible iPhone Pro with LiDAR, use Apple Object Capture to build a 3D model. Attach the USDZ file to the item.",
       },
     ],
   },
   strukturieren: {
-    menuTitle: "Data model",
+    menuTitle: "Organise inventory",
     eyebrow: "02 · Structure",
-    title: "Model the inventory you actually have",
-    intro:
-      "Types, typed custom fields, directed relations and content languages let different inventories use one application without forcing one industry schema.",
-    description:
-      "Technical overview of inventory types, typed custom fields, variant families, options, relations, media, favorites, search and bulk editing.",
-    detailIntro:
-      "A household store and an equipment lab need different fields. Open Inventory combines stable inventory types, custom fields, relations, locations and media instead of hard-coding an industry model. The same structure is available through the UI and API.",
+    title: "Custom fields, variants and relationships",
+    intro: "Record which case holds a camera and which lenses fit it. Link the records to go directly from the camera to its accessories.",
+    description: "Define inventory types, manage variants, link accessories and save filtered views for your team.",
+    detailIntro: "For measuring instruments, record the next calibration date. For a case, a list of the equipment inside may be enough.",
     outcomes: [
-      "Add domain-specific types and fields without changing application code",
-      "Connect containers, rooms, devices, people and projects with explicit relations",
-      "Maintain larger datasets through search, filters and bulk updates",
+      "Record calibration dates and owners on each device",
+      "Link devices to their cases and accessories",
     ],
     workflowTitle: "Set up your own fields and storage locations",
     workflowIntro:
-      "An instrument might need a calibration date; a box might only need its contents and location. Add the fields you will actually use.",
+      "A measuring instrument needs a calibration date. For a carrying case, you mainly want to know which instruments are inside.",
     workflow: [
       {
         title: "Define inventory types",
@@ -166,7 +159,7 @@ const englishFeatureCopy = {
         copy: "Add only the required text, number, choice, date or reference fields for that type.",
       },
       {
-        title: "Create explicit relations",
+        title: "Link accessories",
         copy: "Record which box holds a device and which accessories belong to it.",
       },
       {
@@ -176,8 +169,8 @@ const englishFeatureCopy = {
     ],
     example: {
       eyebrow: "Example · Equipment catalog",
-      title: "A measuring device is more than its name",
-      copy: "The Measuring device type can add a serial number, calibration date and responsible person. Relations connect accessories and storage without flattening those facts into one notes field.",
+      title: "When is the multimeter due for calibration?",
+      copy: "Record the next calibration date and the person responsible. Link the case and test leads so your team can find the complete kit.",
       facts: [
         { label: "Type", value: "Measuring device" },
         { label: "Custom fields", value: "Calibration · Owner" },
@@ -185,79 +178,80 @@ const englishFeatureCopy = {
       ],
     },
     screenshot: {
-      alt: "Actual Open Inventory item detail with an object photo, structured fields, and demo data",
-      caption: "Photos and details on an inventory record · Demo data, German interface",
+      src: "/marketing/screenshots/web-drill-en.png",
+      width: 1280, height: 850,
+      alt: "Cordless drill with photo, product code and storage location",
+      caption: "Workshop demo · The drill belongs on shelf A2 and is currently in use.",
     },
     ios: {
-      title: "Look up an item and add details on site.",
-      copy: "The native client searches the same records as the web application. Location and other fields can be added while capturing the physical object.",
+      title: "Which device is this?",
+      copy: "Compare the photo and serial number on your phone with the device in front of you. Changes to its location also appear in the browser.",
       points: [
         "Search by name, SKU, tag or location",
-        "Open and edit an item’s photos and details",
-        "Look up its location on the map",
+        "Add photos and details on site",
+        "Check the location on the map",
       ],
     },
-    trustTitle: "The schema is inspectable and transferable.",
-    trustCopy:
-      "Types and fields are not hidden behind a proprietary vertical model. The MIT-licensed implementation, validated CSV paths and documented API provide several ways to inspect and reuse the data.",
+    trustTitle: "Reuse your inventory data",
+    trustCopy: "Read types and fields using the API. Before moving systems, check which fields the destination supports.",
     trustPoints: [
       "Stable API keys for custom inventory types",
-      "Validated UTF-8 CSV import and export",
-      "OpenAPI 3.1 contract checked into the repository",
+      "Preview CSV and Excel files before importing",
+      "Read and update inventory records through the API",
     ],
     items: [
       {
-        title: "Details about each item",
-        copy: "Keep serial number, condition, value and location on the record. Photos and notes help you tell similar devices apart.",
-      },
-      {
         title: "Custom inventory types",
-        copy: "Use bundled types for tools, objects, furniture, vehicles, locations, people, clothing and projects, or define custom types with stable API keys.",
+        copy: "Start with built-in types such as tools, furniture and vehicles. Add your own type for a group such as measuring instruments.",
       },
       {
-        title: "Add your own fields",
-        copy: "Add a purchase date, calibration date or a choice of conditions. Choose whether each field holds text, a number, a date or a selection.",
+        title: "Custom fields",
+        copy: "Add a calibration date or a choice of conditions alongside the serial number. Use a reference field to link to another record.",
       },
       {
-        title: "Link contents and accessories",
-        copy: "Link a box to its contents or a machine to its accessories. Follow the link from a device to its case or spare part.",
+        title: "Search, filters and favourites",
+        copy: "Search by name, SKU or location. Save frequently used items as favourites and use bulk editing to change fields or tags across several results.",
       },
       {
-        title: "Localized record content",
-        copy: "Keep titles and descriptions in several languages. Optional AI translates the source text; you can edit the translations.",
+        title: "Saved views",
+        copy: "Save filters, columns and sorting for yourself or your organisation. Your personal default view takes precedence over the shared one.",
       },
       {
-        title: "Search, filters and bulk editing",
-        copy: "Use the responsive grid or table, favorite frequently needed records, filter inventory, and update shared fields or tags across a selected set.",
+        title: "Contents and accessories",
+        copy: "Link a camera to its case and compatible lenses. Open an accessory directly from the camera record.",
       },
       {
-        title: "Variant families and options",
-        copy: "Connect existing records as variants or generate configurations from option groups. Every variant remains a complete record with its own SKU, barcode, and stock.",
+        title: "Variants and options",
+        copy: "Define options such as colour and size or group existing items into a variant family. Each variant has its own SKU, barcode and stock.",
       },
       {
-        title: "Relationship and cost structure",
-        copy: "Visualize families, bills of materials, containment, and other links across several levels. The optional cost view exposes material contributions through the structure.",
+        title: "Relationships and costs",
+        copy: "Follow a component through the diagram to see which assemblies use it. Show costs to compare each part’s contribution.",
+      },
+      {
+        title: "Contacts and comments",
+        copy: "Link equipment to contacts and leave comments on either record. A company can be both a customer and a supplier.",
+      },
+      {
+        title: "Multilingual records",
+        copy: "Keep titles and descriptions in several languages. Write translations yourself or edit optional AI suggestions.",
       },
     ],
   },
   "bestand-ausleihe": {
-    menuTitle: "Stock and operations",
-    eyebrow: "03 · Store and move",
-    title: "Stock with an append-only history",
+    menuTitle: "Stock and lending",
+    eyebrow: "03 · Stock and lending",
+    title: "Stock, loans and orders",
     intro:
       "Record deliveries, consumption and loans. The history shows when stock changed and what was issued or returned.",
-    description:
-      "Technical overview of bulk and serialized stock, movements, inventory counts, internal requests, purchasing, sales, lending, costs, and assemblies.",
-    detailIntro:
-      "Screws need a quantity; a laptop needs an identity. Open Inventory supports both tracking modes and writes each change as a dated movement. Current availability can therefore be reconciled with the events that produced it.",
+    description: "Track usage and deliveries, document loans with photos and plan purchases and assemblies.",
+    detailIntro: "Review dated receipts and withdrawals with quantities. For a serialised device, check who borrowed that particular unit.",
     outcomes: [
-      "Use bulk tracking for interchangeable parts and serialized units for identifiable devices",
-      "Record issues, returns, transfers and corrections without replacing their history",
-      "Connect requests, purchases, sales, loans, costs, and assembly consumption",
+      "Check usage by location and lot",
+      "Document equipment handovers with photos",
     ],
     workflowTitle: "Receive a delivery and take parts from stock",
-    workflowIntro:
-      "Take a box of screws as an example: record deliveries and withdrawals to keep the displayed quantity in line with what is on the shelf.",
+    workflowIntro: "A delivery of 200 screws arrives. The workshop takes 74 for assembly.",
     workflow: [
       {
         title: "Create the item",
@@ -269,7 +263,7 @@ const englishFeatureCopy = {
       },
       {
         title: "Record a withdrawal",
-        copy: "When someone takes screws, record the quantity as an issue. The history shows the date, quantity and storage location.",
+        copy: "Record a withdrawal of 74 screws. That leaves 126 in the bin. The history shows the date, quantity and location.",
       },
       {
         title: "Plan the reorder",
@@ -281,211 +275,217 @@ const englishFeatureCopy = {
       title: "Count screws, track oscilloscopes individually",
       copy: "M4 screws are stored as a quantity per shelf. Each oscilloscope has its own code, state and location and can be assigned to a person.",
       facts: [
-        { label: "Bulk stock", value: "240 screws" },
+        { label: "Bulk stock", value: "126 screws" },
         { label: "Serialized", value: "4 devices" },
         { label: "Current operation", value: "1 device issued" },
       ],
     },
     screenshot: {
-      alt: "Actual Open Inventory stock management with a booking form, locations, and movement history",
-      caption: "Stock booking and movement history · Demo data, German interface",
+      src: "/marketing/screenshots/web-forecast-en.png",
+      width: 1280, height: 830,
+      alt: "Stock history and 90-day forecast for screws and cable ties",
+      caption: "126 screws and 34 cable ties remain. The dashed lines project stock levels, with a step up for an expected delivery.",
     },
     ios: {
-      title: "Write stock movements at the shelf.",
-      copy: "The iPhone scans a code where a receipt, issue or return happens. The native app uses the same server-side movement history as the web application.",
+      title: "Record stock at the shelf",
+      copy: "Scan a label on iPhone or Android. Once you confirm the movement, it also appears in the web app’s history.",
       points: [
-        "Resolve the scanned record before selecting an operation",
-        "Prepare a receipt with a short on-device flow",
-        "Require explicit confirmation before executing an issue",
+        "Check the matching item",
+        "Choose a receipt or withdrawal",
+        "Verify quantity and location before confirming",
       ],
     },
-    trustTitle: "The ledger lives on the operator's instance.",
-    trustCopy:
-      "Movements, units, purchase orders and bills of materials are stored in PostgreSQL. The open implementation makes booking rules inspectable, while scoped API tokens support custom scanner, purchasing and reporting integrations.",
+    trustTitle: "Review stock changes",
+    trustCopy: "Open the item history to compare recorded quantities with the parts on the shelf.",
     trustPoints: [
-      "Append-only movements rather than silent quantity replacement",
-      "Docker Compose and PostgreSQL for the self-operated core",
-      "Scoped API tokens for narrowly defined integrations",
+      "Corrections stay visible in the history.",
+      "Each partial return in the web app has its own handover report.",
+      "Your organisation decides whether to allow negative stock.",
     ],
     items: [
       {
-        title: "Plan consumption and deliveries",
-        copy: "Compare stock history and forecasts. Consumption, lead times and outstanding receipts inform suggested reorder dates and quantities. You still decide when to place an order.",
+        title: "Quantities or individual units",
+        copy: "Track screws by quantity. Give each measuring instrument its own serial number, condition and location.",
       },
       {
-        title: "Bill-of-materials analysis",
-        copy: "Review production quantities, variants, component needs, costs and dependencies before building. Missing prices remain visibly unknown.",
+        title: "Stock by location",
+        copy: "There are 50 parts on the shelf and 10 in the van. When supplies move, record a transfer between the two locations.",
       },
       {
-        title: "Edit individual device codes",
-        copy: "Change a serialized unit’s code and print its own label. The unit ID and QR link stay the same.",
+        title: "Movement history",
+        copy: "Check when stock arrived, was used or moved. Corrections stay visible. Your organisation decides whether to allow negative stock.",
       },
       {
-        title: "Bulk or serialized tracking",
-        copy: "Count interchangeable parts such as screws as a quantity. Track devices with their own serial number individually, each with its condition and location.",
+        title: "Requests and reservations",
+        copy: "Review internal requests and check planned use in the calendar. Approve or decline a request and reserve the equipment until collection.",
       },
       {
-        title: "Append-only movements",
-        copy: "Receipts, issues, corrections, and transfers are dated and recorded. Organization policy decides whether negative stock is allowed; corrections remain visible in the history.",
+        title: "Lending and partial returns",
+        copy: "Lend a camera, tripod and microphone to one contact. If the tripod comes back first, you can still see which items are out and when they are due.",
       },
       {
-        title: "Quantity by stock location",
-        copy: "See an item’s total quantity and how it is distributed across rooms, cabinets or vehicles. Record a transfer when supplies move.",
+        title: "Handover reports as PDF",
+        copy: "Record condition, accessories and up to four photos at checkout in the browser. Compare the report at return and download both reports as a PDF.",
       },
       {
-        title: "Inventory count cycles",
-        copy: "Schedule recurring counts, process due checks and reconcile quantities by location. Serialized units retain individual traceability.",
+        title: "Stock forecasts and purchasing",
+        copy: "Set minimum stock and lead time. Review the suggested quantity based on usage and outstanding orders, then decide when to reorder.",
       },
       {
-        title: "Loans and multi-line operations",
-        copy: "Issue several devices or quantities to one contact. See when they are due back and which items have already been returned.",
+        title: "Orders and partial deliveries",
+        copy: "Record the supplier, prices and quantities. If 60 of 100 parts arrive, receive those 60 against the purchase order. The other 40 stay open.",
       },
       {
-        title: "Minimum stock and forecast inputs",
-        copy: "Set a minimum quantity and lead time. Stock, consumption and outstanding deliveries help estimate when parts will run out and when to reorder.",
-      },
-      {
-        title: "Purchasing and sales",
-        copy: "Record orders with items, quantities, prices and suppliers or customers. When part of an order arrives, book that quantity and see what is still outstanding.",
-      },
-      {
-        title: "Internal requests and calendar",
-        copy: "Plan future demand, approve or reject requests, and reserve stock until fulfilment. The calendar exposes upcoming allocations before approval.",
+        title: "Sales and shipping",
+        copy: "Record a sale against a customer. Split the issued items into parcels and record the carrier, tracking number and shipping date for each one.",
       },
       {
         title: "Costs and purchase units",
-        copy: "Store prices on movements, review inventory and material costs, and convert purchased rolls, boxes, or canisters into the corresponding base unit.",
+        copy: "Buy cable by the reel and record use by the metre. Set the unit conversion and record prices to track material costs.",
       },
       {
         title: "Bills of materials and assemblies",
-        copy: "List the parts needed for an assembly. Building it deducts all components together; if the transaction fails, stock remains unchanged.",
+        copy: "Check parts and costs for each variant before assembly. Missing prices stay marked as unknown. Building an assembly deducts all components together.",
+      },
+      {
+        title: "Device codes and labels",
+        copy: "Change an individual device’s code and print a new label. The original QR link still opens the same unit.",
       },
     ],
   },
   "labels-api": {
     menuTitle: "Labels, printing and API",
-    eyebrow: "04 · Resolve and integrate",
-    title: "From a printed code to an API operation",
-    intro:
-      "Design labels for items and individual devices. Print through the browser, a local P-touch or a shared Office printer, and connect other systems through the API.",
-    description:
-      "Design labels, save print lists and use browser printing, QZ Tray or a shared Office printer. QR scans, CSV and the REST API connect your workflows.",
+    eyebrow: "04 · Labels and integrations",
+    title: "Labels, imports and integrations",
+    intro: "A QR code on a case leads to its equipment record. Choose what appears on the label and which actions a scan prepares.",
+    description: "Design QR labels, share printers, connect WooCommerce or integrate your own systems through the REST API.",
     detailIntro:
       "Choose items or individual units, adjust a template and prepare a print series. Scan the label later to open the matching record. CSV and the API connect your inventory to other systems.",
     outcomes: [
-      "Label items and individual devices with their own QR codes",
-      "Print locally or on the shared Office printer and save personal print lists",
-      "Exchange data through CSV and a scoped REST API",
+      "Identify individual devices with persistent QR links",
+      "Save print lists and share printers with your team",
     ],
     workflowTitle: "From an item to a printed label",
     workflowIntro:
       "Print a single label or collect multiple items and templates into a series.",
     workflow: [
-      { title: "Choose an item or device", copy: "Select an item or serialized unit. Its QR link stays valid when the device code changes." },
+      { title: "Choose an item or device", copy: "Select an item or serialised unit. Its QR link stays valid when the device code changes." },
       { title: "Design the label", copy: "Combine QR codes, barcodes, images and text. Adjust print-only titles, subtitles and copies, then check the preview." },
-      { title: "Choose a destination", copy: "Use the browser dialog, QZ Tray on a local PT-P710BT or a shared Windows printer. Send prepared labels as a series." },
+      { title: "Choose a printer", copy: "Print through your browser or QZ Tray. For a shared printer, select the configured Print Agent or OpenGate." },
       { title: "Scan and continue", copy: "Open the record by scanning, review the operation and confirm the stock action." },
     ],
     example: {
       eyebrow: "Example · Tool issue",
-      title: "The scan opens context before the action",
-      copy: "A QR code on a tool case resolves the unique inventory record. The UI shows state and location before asking whether to write the issue movement.",
+      title: "Which case is going out?",
+      copy: "Scan the label on the tool case. Check that the code TOOL-0042 matches the order before confirming the issue.",
       facts: [
         { label: "Entry point", value: "Short QR link" },
-        { label: "Resolved record", value: "TOOL-0042" },
+        { label: "Item code", value: "TOOL-0042" },
         { label: "Operation", value: "Confirm issue" },
       ],
     },
     screenshot: {
-      alt: "Open Inventory label designer with QR and barcode preview",
-      caption: "QR and barcode label preview · Demo data, German interface",
+      src: "/marketing/screenshots/web-print-en.png",
+      width: 1280, height: 858,
+      alt: "Print preview of the cordless drill label with QR code, barcode and location",
+      caption: "The 62 × 35 mm label fits the name, both codes and the drill’s home on shelf A2.",
     },
     ios: {
-      title: "Scan labels with your iPhone.",
-      copy: "The native app recognizes QR, EAN-8/13, UPC-E, Code 128, Data Matrix, PDF417 and Aztec and calls the operator's own Open Inventory instance.",
+      title: "What does a scan open?",
+      copy: "The iPhone app reads QR, EAN-8, EAN-13, UPC-E, Code 128, Data Matrix, PDF417 and Aztec codes. The Android app also scans QR codes and barcodes.",
       points: [
-        "Resolve an inventory link, UUID, SKU or serial number",
-        "Display the matching record before a stock mutation",
-        "Inspect scanner and server implementations in the same repository",
+        "Look up an inventory link, SKU or serial number",
+        "Check the item before recording a movement",
+        "Run a saved scan workflow",
       ],
     },
-    trustTitle: "API access with scoped permissions",
-    trustCopy:
-      "The OpenAPI 3.1 specification is stored as YAML in the repository. Tokens are stored as hashes and can carry expiry dates and scopes. They can be revoked without changing the underlying user account.",
+    trustTitle: "REST API access",
+    trustCopy: "Choose what each integration can read and change. Set an expiry date for its token or revoke it at any time.",
     trustPoints: [
-      "Checked-in OpenAPI document and interactive reference",
-      "Hashed, revocable tokens with expiry and scopes",
-      "Validated CSV as a simple open exchange path",
+      "Inspect endpoints in the interactive OpenAPI reference",
+      "Set permissions and expiry dates per API token",
+      "Test webhook delivery and review failures",
     ],
     items: [
       {
-        title: "Three printing options",
-        copy: "Use the browser print dialog, direct USB printing on a Brother PT-P710BT through QZ Tray, or a shared Office printer with a Windows agent. Shared setup currently uses 24 mm tape.",
+        title: "Label templates",
+        copy: "Combine text, an item photo, a QR code or a barcode. Check the preview and save the layout for the next print run.",
       },
       {
         title: "Saved print lists",
-        copy: "Collect items, individual units, templates and copies. Your personal list is saved per organization. A P-touch series supports up to 100 labels using the same tape width.",
+        copy: "Collect items, individual units, templates and copy counts. Each organisation keeps a separate personal print list for you.",
       },
       {
-        title: "QR and barcode workflows",
-        copy: "Scan from a camera or image, resolve inventory links, UUIDs, SKUs and serial numbers, and design configurable action flows with previews, inputs, and confirmed execution.",
+        title: "Local and shared printing",
+        copy: "Print from your browser or connect a Brother PT-P710BT over USB with QZ Tray. Use the Print Agent to share printers on Windows, macOS and Linux.",
       },
       {
-        title: "Reusable label layouts",
-        copy: "Design labels with a name, code and other details in the browser. Save the template for the next print run.",
+        title: "OpenGate label printing",
+        copy: "Connect a Brother PT-P710BT to OpenGate over USB and pair it with a one-time code. OpenGate collects jobs over Wi-Fi without a dedicated computer.",
       },
       {
-        title: "CSV import and export",
-        copy: "Import existing lists as CSV and export your stock for other programs. If a value is invalid, the import identifies the affected row.",
+        title: "Scan workflows",
+        copy: "Scan a circuit board’s QR code, choose a frame colour and review the parts needed. Confirm the preview to record the assembly.",
       },
       {
-        title: "Transactional duplicate merging",
-        copy: "Find similar records and merge them together with their related data.",
+        title: "Public sharing",
+        copy: "Share one record or a filtered list through a link. Revoke access at any time.",
       },
       {
-        title: "Revocable public shares",
-        copy: "Expose selected records through a revocable read-only share without opening the complete workspace.",
+        title: "Stock tool for the storeroom",
+        copy: "Open a password-protected stock tool on a shared tablet. Tap or scan an approved item and record incoming or outgoing quantities.",
       },
       {
-        title: "Documented REST API",
-        copy: "Read and update inventory through the interactive OpenAPI reference. API tokens are revocable and scoped; print management requires a browser session.",
+        title: "CSV, Excel and PDF",
+        copy: "Import a CSV file or the first sheet of an Excel workbook (.xlsx). Preview errors by row. Export inventory as CSV, Excel or PDF.",
       },
       {
-        title: "WooCommerce stock sync",
-        copy: "Map store line items to bulk stock by exact SKU. Webhooks issue order quantities and reconcile refunds or cancellations with traceable reversal movements.",
+        title: "Migration from Homebox or Snipe-IT",
+        copy: "Select the source system and review column mappings before import. Export a matching CSV to move in the other direction. Transfers are file-based.",
+      },
+      {
+        title: "Merge duplicates",
+        copy: "Compare possible duplicates by item name and SKU. Choose which record to keep before merging.",
+      },
+      {
+        title: "REST API and webhooks",
+        copy: "Read and update records using a revocable API token with limited permissions. Subscribe to signed webhooks to receive events such as stock movements.",
+      },
+      {
+        title: "WooCommerce",
+        copy: "Review shop data in the preview. If you enable order imports, the SKU identifies the stock to deduct. Cancellations and refunds reverse deductions. For eligible simple products, compare quantities before manually updating stock in the shop.",
+      },
+      {
+        title: "AI assistants via MCP",
+        copy: "Ask your assistant which drills are available. The optional Model Context Protocol (MCP) interface limits access to the selected organisation and permitted actions. Changes require confirmation.",
       },
     ],
   },
   "orte-raeume": {
     menuTitle: "Locations, maps and rooms",
-    eyebrow: "05 · Spatial data",
-    title: "From a map point to a room model",
-    intro:
-      "Locations can be plain text, structured inventory records, map geometries or optional room captures. Each level is independent.",
-    description:
-      "Technical overview of points, polygons, derived spatial relations, RoomPlan scans and navigable room data in Open Inventory.",
-    detailIntro:
-      "A broad location such as Warehouse is often insufficient for retrieval. Open Inventory can combine text locations, structured containers, GeoJSON and optional room scans. Simple inventories can stop at text; spatial data is added only where it resolves a real navigation problem.",
+    eyebrow: "05 · Locations and rooms",
+    title: "Storage locations, maps and 3D rooms",
+    intro: "A location can be as simple as “Cabinet 3, shelf B”. On a larger site, maps and room plans can help you get there.",
+    description: "Mark storage areas on the map, assign devices to a room and edit room scans in 3D.",
+    detailIntro: "Name the storage location, draw an area on the map or add a room scan.",
     outcomes: [
-      "Connect inventory with map points, polygons and structured stock locations",
-      "Derive spatial relations from geometry while preserving manual overrides",
-      "Use supported iPhones for optional RoomPlan capture and placement",
+      "Find a cabinet within a building",
+      "Search for items in a scanned room",
     ],
-    workflowTitle: "Add spatial precision only where it is needed",
-    workflowIntro:
-      "Each layer is optional. A text location can be enough; map and room data extend it for larger sites and buildings.",
+    workflowTitle: "Record where an item belongs",
+    workflowIntro: "Start with a name for the storage location. For larger sites, add buildings and rooms.",
     workflow: [
       {
         title: "Create a location record",
         copy: "Represent a room, cabinet, vehicle or other structured container as an inventory record.",
       },
       {
-        title: "Add geometry",
-        copy: "Set a map point or draw a polygon and edit its geometry directly in the map interface.",
+        title: "Mark an area",
+        copy: "Trace the outline of the building on the map. Add a pin for the measuring instrument.",
       },
       {
-        title: "Derive containment",
-        copy: "A point inside a container polygon can produce a spatial relation. Explicit manual placement keeps precedence.",
+        title: "Check the location",
+        copy: "If the pin is inside the outline, the app can assign the instrument to that building. Manual placements take precedence.",
       },
       {
         title: "Capture a room when useful",
@@ -495,7 +495,7 @@ const englishFeatureCopy = {
     example: {
       eyebrow: "Example · Location chain",
       title: "Site, building, room, cabinet",
-      copy: "A measuring device is not merely in the lab. A map point identifies the building, relations identify the room, and the stock location narrows it to Cabinet 3, Shelf B.",
+      copy: "The map leads to the north building. The instrument record gives you the exact location in the electronics lab, down to cabinet 3 and shelf B.",
       facts: [
         { label: "Map", value: "North building" },
         { label: "Room", value: "Electronics lab" },
@@ -503,67 +503,67 @@ const englishFeatureCopy = {
       ],
     },
     screenshot: {
-      alt: "Actual Open Inventory stock-locations view with quantities distributed across three demo locations",
-      caption: "Quantities at three storage locations · Demo data, German interface",
+      src: "/marketing/screenshots/web-room-en.png",
+      width: 1590, height: 922,
+      alt: "3D room with the soldering station selected by the window and a second pin for the multimeter",
+      caption: "Workbench E1 · Selecting the soldering station in the list highlights its position by the window.",
     },
     ios: {
-      title: "Room capture is native and optional.",
-      copy: "On LiDAR-capable iPhones the SwiftUI client can use RoomPlan to capture rooms, floors and connected structures. Map and normal location features do not require Pro hardware.",
+      title: "Scan rooms with an iPhone",
+      copy: "Use Apple RoomPlan on a compatible iPhone with LiDAR to capture rooms and floors. You can also use maps and search for locations without scanning a room.",
       points: [
-        "Capture RoomPlan structures on compatible hardware",
-        "Add photos and codes to inventory at the physical location",
-        "Search and navigate captured rooms later in the web viewer",
+        "Walk through a room with the camera",
+        "Place devices in the room",
+        "Search saved rooms in a browser",
       ],
     },
-    trustTitle: "Spatial artifacts remain part of the open dataset.",
-    trustCopy:
-      "Coordinates, GeoJSON, relations and RoomPlan artifacts are managed by the operator's instance. The iOS and web implementations are inspectable; external map or derivative providers remain explicit configuration choices.",
+    trustTitle: "Devices for room capture",
+    trustCopy: "Apple RoomPlan scans require a compatible iPhone with LiDAR. View existing scans in your browser and on Android.",
     trustPoints: [
-      "Web viewer and native capture implementation in the repository",
-      "Explicit separation of manual and derived placement",
-      "Configure additional map or 3D services when needed",
+      "Use location names and maps without LiDAR",
+      "Manual placements take precedence over map suggestions.",
+      "Set up external map or 3D services as needed",
     ],
     items: [
       {
-        title: "Interactive map editing",
-        copy: "Edit points and polygons, drag geometry handles, change layers or satellite imagery and assign multiple records from the map.",
+        title: "Maps and storage areas",
+        copy: "Drop a pin at the entrance and draw an area around the warehouse. Switch to satellite imagery to align its edges with the building.",
       },
       {
-        title: "Derived spatial containment",
-        copy: "Draw an area on the map. Items with a map point inside it can be assigned to that area automatically. A manually set placement takes precedence.",
+        title: "Automatic location assignment",
+        copy: "When a device’s map pin falls within a marked area, the app can assign it to that location. Manual assignments take priority.",
       },
       {
-        title: "Optional RoomPlan scans",
-        copy: "A LiDAR-capable iPhone can capture rooms, floors and connected structures. This is an extension for supported hardware, not a requirement for the rest of the app.",
+        title: "LiDAR room scans",
+        copy: "Capture rooms and floors with Apple RoomPlan on a compatible iPhone. View existing scans on Android too.",
       },
       {
-        title: "Navigable 3D room data",
-        copy: "Open a scanned room in the browser and search for inventory records within it. Optionally display photorealistic views of the room.",
+        title: "Find items in a 3D room",
+        copy: "Open a scanned room in your browser and search for a device placed in it. Change the viewing angle to check its position.",
       },
       {
-        title: "Room photos and estimated placement",
-        copy: "Select specific room photos for optional analysis. Recognized objects and estimated positions remain reviewable suggestions before they are added to the room structure.",
+        title: "Edit 3D rooms",
+        copy: "Adjust wall dimensions and materials. Doors and windows move with their wall. Choose furniture models and colours.",
+      },
+      {
+        title: "Identify items in room photos",
+        copy: "Choose photos for optional analysis. Check the suggested objects and their estimated positions before adding them to the room.",
       },
     ],
   },
   "betrieb-sicherheit": {
-    menuTitle: "Operations and security",
-    eyebrow: "06 · Operate and secure",
-    title: "Open source still needs operational discipline",
-    intro:
-      "Roles, scoped tokens, persistent data and explicit provider boundaries turn inspectable code into a service that can be operated deliberately.",
-    description:
-      "Technical overview of organizations, roles, OIDC, controlled offline copies, AI cost limits, Docker Compose, PostgreSQL, and the MIT-licensed codebase.",
-    detailIntro:
-      "Self-hosting moves control and responsibility to the operator. Open Inventory provides Compose files, migrations, a health endpoint, PostgreSQL and persistent upload storage as a documented base. Backups, restore tests, TLS, network exposure and updates remain operational tasks.",
+    menuTitle: "Hosting and access",
+    eyebrow: "06 · Hosting and access",
+    title: "Hosting, teams and access controls",
+    intro: "Run Open Inventory on your server. Decide who can record stock movements, see prices and manage access in each organisation.",
+    description: "Set up the server with Docker Compose, manage roles and single sign-on, choose notifications and limit AI spending.",
+    detailIntro: "Use persistent storage for the database and uploaded files. Plan backups and updates, then test that you can restore your data.",
     outcomes: [
-      "Run and inspect the web app, API and iOS client on infrastructure you control",
-      "Define roles, granular permissions and content-dependent access rules",
-      "Manage the database, files, secrets, backups and optional providers explicitly",
+      "Run multiple organisations on one server",
+      "Set separate permissions for prices and locations",
     ],
     workflowTitle: "Set up the server, access and backups",
-    workflowIntro:
-      "Starting Compose is the first step. Identity, persistence, recovery and controlled upgrades are required for a durable service.",
+    workflowIntro: "Once the app is running, create accounts and check that you can restore the database and files together.",
     workflow: [
       {
         title: "Start the instance",
@@ -585,7 +585,7 @@ const englishFeatureCopy = {
     example: {
       eyebrow: "Example · Self-hosted instance",
       title: "What is stored on your server",
-      copy: "The web app and API run in a container, structured data lives in PostgreSQL and uploads live on persistent storage. External identity, AI or storage providers are present only when configured.",
+      copy: "The web app and API run in a container. PostgreSQL stores the records and a separate volume holds uploads. You can connect external sign-in, AI and storage services as needed.",
       facts: [
         { label: "Application", value: "Web · API · jobs" },
         { label: "Persistent data", value: "PostgreSQL · uploads" },
@@ -597,50 +597,57 @@ const englishFeatureCopy = {
       caption: "Roles and workspace members · Demo data, German interface",
     },
     ios: {
-      title: "The iOS client connects to the operator's instance.",
-      copy: "The native SwiftUI app is built from the same repository and uses a configured server origin. Reachability, TLS and certificate validity are therefore part of the deployment model.",
+      title: "Connect the apps to your server",
+      copy: "Enter the HTTPS address of your installation on iPhone or Android. Sign in with your account and select your organisation.",
       points: [
-        "Configure the server origin for the target instance",
-        "Inspect web, API and iOS code in one repository",
-        "Use HTTPS for connections outside a trusted local network",
+        "Use local credentials or configured single sign-on",
+        "Switch between organisations",
+        "Review your permissions in the app",
       ],
     },
-    trustTitle: "Open source enables review; it does not secure deployment by itself.",
-    trustCopy:
-      "The MIT license permits inspection, modification, operation and redistribution. It does not replace upgrades, backups or secure network configuration. Those responsibilities remain with the operator.",
+    trustTitle: "Maintain your installation",
+    trustCopy: "Your team handles updates and backups. The installation guide describes the services and storage locations involved.",
     trustPoints: [
-      "MIT license and complete source code for web, API and iOS",
-      "Docker Compose, migrations, health endpoint and persistent volumes",
-      "Report bugs and propose changes on GitHub",
+      "MIT-licensed source for the web app, API, iPhone and Android",
+      "Persistent storage for the database and uploads",
+      "Test updates and recovery on your infrastructure",
     ],
     items: [
       {
-        title: "Roles and conditional rules",
-        copy: "Manage local accounts, custom roles, granular permissions and content-dependent access rules. Auth0 or a standards-based OpenID Connect provider can be added for sign-in.",
+        title: "Multiple organisations",
+        copy: "Run multiple workspaces on one server. Each organisation manages its own inventory, members and permissions.",
+      },
+      {
+        title: "Roles and permissions",
+        copy: "Control who can view and edit records. Grant separate access to prices and locations, and add rules for specific groups of items.",
+      },
+      {
+        title: "Sign-in and single sign-on",
+        copy: "Use local accounts or connect Auth0, Supabase or an OpenID Connect provider. The iPhone and Android apps support browser-based SSO.",
+      },
+      {
+        title: "Notifications",
+        copy: "Choose alerts for low stock, expiry dates, maintenance and returns. Add email, web push, Slack, Microsoft Teams or webhooks alongside the in-app inbox.",
+      },
+      {
+        title: "Offline access",
+        copy: "Save recently visited views for offline reading on a trusted device. Signing out or turning off offline access clears the local copies.",
+      },
+      {
+        title: "AI templates and monthly budget",
+        copy: "Save instructions for photo analysis. Review estimated costs by action and provider, and set a monthly limit for your organisation.",
       },
       {
         title: "Docker Compose and PostgreSQL",
-        copy: "Containers, migrations, a health endpoint and persistent volumes for PostgreSQL and local uploads are checked in. Configuration and secrets remain deployment concerns.",
+        copy: "Start the web app and database with Docker Compose. Persistent volumes keep data available when you replace the containers.",
       },
       {
-        title: "Selectable file storage",
-        copy: "Store uploads in a persistent local volume by default or configure Openinary. Database and file storage must be backed up as one recoverable dataset.",
+        title: "File storage and backups",
+        copy: "Store uploads locally or connect Openinary. Back up the database and files together and check that you can restore both.",
       },
       {
-        title: "Multiple organizations",
-        copy: "Separate workspaces, data, and memberships within one deployment. Roles and permissions are evaluated in the currently selected organization.",
-      },
-      {
-        title: "AI usage and monthly limit",
-        copy: "Review estimated cost by action, provider, and status. An organization limit is checked before every paid AI call and can stop paid AI completely.",
-      },
-      {
-        title: "Controlled offline copies",
-        copy: "Keep selected views available offline on a trusted device. Disabling offline access or signing out removes the locally stored copies.",
-      },
-      {
-        title: "MIT-licensed source",
-        copy: "The web app, API and native iOS client are published in one repository. The MIT license permits inspection, modification, operation and redistribution.",
+        title: "MIT-licensed open source",
+        copy: "The web app, API and native iPhone and Android apps share one GitHub repository. You can inspect, modify and redistribute the code.",
       },
     ],
   },
@@ -660,18 +667,54 @@ const englishFeatureCopy = {
       caption: "Paperless Paper room overview with German demo data. The timestamp at the bottom right shows when the schedule was retrieved.",
     },
     items: [
-      { title: "Find a suitable space", copy: "Search rooms, desks, parking spaces and equipment by time, capacity, amenities, building and floor. Results distinguish available, occupied, unavailable, policy-restricted and read-only resources, as well as calendars with unknown availability." },
-      { title: "Book from the floor plan", copy: "Select a linked room on the map or a result in the room finder. Check its daily schedule. Start a 15-, 30- or 60-minute meeting on the spot, or choose a start and end time for a future booking." },
-      { title: "Schedule recurring meetings", copy: "Book up to 52 daily, weekly or monthly meetings. For monthly bookings, choose a date such as the 12th or a weekday such as the second Tuesday. Set the number of meetings or an end date. Open Inventory checks the whole series for conflicts before reserving it." },
-      { title: "Edit meetings and change rooms", copy: "Change the title, time, room, attendees or reminder for one meeting or for that meeting and those that follow. Shorten a series, adjust its recurrence or cancel upcoming meetings. During a calendar transfer, both rooms stay reserved until the move completes. You can cancel or roll back a pending move." },
-      { title: "Invite people and track replies", copy: "Invite attendees by email and choose when to send a reminder. For local meetings, each attendee gets a personal link to accept, decline or reply tentatively without an account. Google and Microsoft collect replies in their calendars. Responses appear alongside the booking." },
-      { title: "Check in and release the room", copy: "Check in on arrival, extend by 15 minutes or finish early. If nobody checks in, the room can become available again after a configurable grace period. You can enable this separately for writable external meetings." },
-      { title: "Set booking rules", copy: "Set advance booking limits, maximum duration, guest access and check-in deadlines for the organisation. Buildings and individual resources can have their own rules. Open Inventory checks capacity, inventory status, permissions and existing reservations before confirming a booking." },
-      { title: "Connect Google, Microsoft and iCalendar", copy: "Select Google calendars, Microsoft 365 calendars or rooms from the company directory. Import them as rooms or link them to existing ones. Writable calendars sync changes, and room mailboxes report whether they accepted the invitation. HTTPS iCalendar feeds show read-only schedules." },
-      { title: "Let guests book by QR code", copy: "Enable guest booking for the organisation, display and room. Guests can book a single meeting without an account. In the same browser they can check in, extend, finish early or cancel. Print a permanent QR code or rotate it daily on screen. You can revoke links at any time." },
-      { title: "Design a sign or a building directory", copy: "Show one room, or list up to 20 rooms in a list or grid in a browser kiosk or on Paperless Paper. Set the logo, light or dark theme, time zone and clock format. Choose whether to show the QR code, agenda, meeting titles and organiser names." },
-      { title: "Review room usage", copy: "Compare bookings, reserved minutes, occupancy, check-ins, no-shows, cancellations and spontaneous bookings per resource. Pending operations appear separately. Select a reporting period and export the figures as CSV. Occupancy uses all hours in the selected period." },
-      { title: "Monitor sync and delivery", copy: "Browser schedules update automatically. The booking API exposes schedules, reservations and reports for your own applications. Settings show failed calendar, email and display jobs with the reason and let you retry each one individually." },
+      {
+        title: "Find a space",
+        copy: "Filter rooms, desks, parking spaces or equipment by time, capacity, amenities, building and floor. The finder flags blocked slots and unknown availability.",
+      },
+      {
+        title: "Book from the floor plan",
+        copy: "Open the day’s schedule from the map. Start a 15-, 30- or 60-minute meeting now or choose a start and end time for later.",
+      },
+      {
+        title: "Recurring meetings",
+        copy: "Schedule up to 52 daily, weekly or monthly meetings, such as the second Tuesday of each month. The app checks the whole series for conflicts before booking.",
+      },
+      {
+        title: "Change a meeting or room",
+        copy: "Edit a single meeting or all following meetings in the series. Both rooms stay reserved during a calendar transfer. You can cancel a pending move.",
+      },
+      {
+        title: "Invitations and replies",
+        copy: "Invite people by email and schedule reminders. For local meetings, guests reply via a personal link without an account. Google and Microsoft calendars collect their own responses.",
+      },
+      {
+        title: "Check in and release the room",
+        copy: "Check in, extend by 15 minutes or finish early. Set a check-in deadline to release unused rooms automatically.",
+      },
+      {
+        title: "Booking rules",
+        copy: "Set advance booking limits, duration, guest access and check-in deadlines. Override organisation defaults for individual buildings and rooms.",
+      },
+      {
+        title: "Google, Microsoft and iCalendar",
+        copy: "Connect rooms to Google Calendar or Microsoft 365. Writable calendars sync changes. HTTPS iCalendar feeds display read-only schedules.",
+      },
+      {
+        title: "Guest booking by QR code",
+        copy: "Enable guest bookings for the organisation, display and room. Visitors can scan the QR code to book without an account, then check in, extend or cancel in the same browser.",
+      },
+      {
+        title: "Room signs and directories",
+        copy: "Display one room or a directory of up to 20 rooms in a browser or on Paperless Paper. Choose whether to show the QR code, agenda, meeting titles and names.",
+      },
+      {
+        title: "Room usage reports",
+        copy: "Compare occupancy, check-ins, no-shows and cancellations by room. Occupancy uses all hours in the selected period. Export the results as CSV.",
+      },
+      {
+        title: "Booking API and delivery status",
+        copy: "Retrieve schedules, bookings and reports through the API. Review failed calendar, email or display jobs in settings and retry each one individually.",
+      },
     ],
     workflowTitle: "Set up a Paperless Paper room sign",
     workflowIntro: "A sign at the door shows the next meeting. A shared display at reception helps visitors find a free room.",
@@ -707,73 +750,31 @@ export function getEnglishFeatureCopy(
     : undefined;
 }
 
-const presentationCopy: Record<MarketingLocale, Partial<Record<FeatureSlug, { title: string; intro: string }>>> = {
-  de: {
-    erfassen: { title: "Vom Foto zum Inventareintrag", intro: "Bilder freistellen, Titel und Beschreibungen vorbereiten: Die KI übernimmt die Vorarbeit. Du prüfst den Vorschlag und ergänzt, was nur du weißt." },
-    strukturieren: { title: "Ein Platz für alle Angaben", intro: "Fotos, Seriennummern, Dokumente und eigene Felder gehören zum selben Eintrag. Suche und Filter helfen dir, ihn wiederzufinden." },
-    "bestand-ausleihe": { title: "Bestände und Ausleihen verfolgen", intro: "Verfolge Ausleihen, Verbrauch und Lieferungen. Bestandsprognosen helfen beim Nachbestellen; die Stücklistenanalyse zeigt Materialbedarf und Kosten vor der Fertigung." },
-    "labels-api": { title: "Etiketten und gemeinsame Drucker", intro: "Kennzeichne Artikel und einzelne Geräte mit QR-Etiketten. Drucke lokal oder am gemeinsamen Bürodrucker und speichere vorbereitete Drucklisten für später." },
-    "orte-raeume": { title: "Vom Standort zum richtigen Regal", intro: "Ordne Gegenstände Räumen, Schränken und Lagerorten zu. Karten und Raumansichten ergänzen den Standort, wenn du sie brauchst." },
-    "betrieb-sicherheit": { title: "Eigener Server und Zugriffsrechte", intro: "Betreibe Open Inventory auf deiner Infrastruktur, verwalte Rollen und sichere deine Daten. Quellcode und Dokumentation sind öffentlich." },
-  },
-  en: {
-    erfassen: { title: "From a photo to an inventory record", intro: "Remove backgrounds and prepare titles and descriptions: AI does the groundwork. You review the draft and add the details only you know." },
-    strukturieren: { title: "One place for every detail", intro: "Keep photos, serial numbers, documents and custom fields on the same record. Search and filters help you find it again." },
-    "bestand-ausleihe": { title: "Keep track of stock and loans", intro: "Track loans, consumption and deliveries. Stock forecasts inform replenishment; bill-of-materials analysis shows component needs and costs before production." },
-    "labels-api": { title: "Labels and shared printers", intro: "Label items and individual devices with QR codes. Print locally or on the shared Office printer and save prepared lists for later." },
-    "orte-raeume": { title: "Find the location. Find the shelf.", intro: "Assign objects to rooms, cabinets and storage locations. Add maps and room views when you need more spatial context." },
-    "betrieb-sicherheit": { title: "Your server and access controls", intro: "Run Open Inventory on your infrastructure, manage roles and back up your data. The source and documentation are public." },
-  },
-};
-
-function featureCopy(locale: MarketingLocale, group: FeatureGroup): EnglishFeatureCopy {
-  return locale === "en" ? getEnglishFeatureCopy(group.slug)! : group;
-}
-
-function featurePresentation(locale: MarketingLocale, group: FeatureGroup) {
-  return presentationCopy[locale][group.slug] ?? featureCopy(locale, group);
-}
-
-function ProductScreenshot({
-  locale,
-  group,
-  copy,
-  eager = false,
-}: {
-  locale: MarketingLocale;
-  group: FeatureGroup;
-  copy: EnglishFeatureCopy;
-  eager?: boolean;
-}) {
-  const src = copy.screenshot.src ?? group.screenshot.src;
-  const enlarge = locale === "de" ? "Originalgröße" : "Full size";
-  return (
-    <figure className="min-w-0">
-      <a href={src} className="site-product-frame block cursor-zoom-in" aria-label={`${enlarge} · ${copy.screenshot.alt}`}>
-        <Image
-          src={src}
-          alt={copy.screenshot.alt}
-          width={group.screenshot.width ?? 1440}
-          height={group.screenshot.height ?? 960}
-          loading={eager ? "eager" : "lazy"}
-          sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 58vw, 700px"
-          className="h-auto w-full"
-        />
-      </a>
-      <figcaption className="mt-3 flex items-start justify-between gap-4 text-xs leading-5 text-muted">
-        {copy.screenshot.caption}
-        <a href={src} className="inline-flex shrink-0 items-center gap-1 text-brand hover:underline">
-          {enlarge}<ArrowUpRight aria-hidden="true" className="size-3.5" />
-        </a>
-      </figcaption>
-    </figure>
-  );
+export function localizedFeature(locale: MarketingLocale, group: FeatureGroup) {
+  const copy = locale === "en" ? getEnglishFeatureCopy(group.slug)! : group;
+  const { slug, items, screenshot } = group;
+  return {
+    ...copy,
+    slug,
+    screenshot: { ...screenshot, ...copy.screenshot },
+    items: items.map(({ id }, index) => {
+      const { title, copy: body } = copy.items[index];
+      return { id, title, copy: body };
+    }),
+  };
 }
 
 function FeatureActions({ locale, slug }: { locale: MarketingLocale; slug?: FeatureSlug }) {
   const stockModule = stockModules.find((item) => item.slug === slug);
   const demo = new URL(publicDemoUrl);
-  if (stockModule) demo.searchParams.set("callbackUrl", `/demo/stock/${stockModule.area}`);
+  const areas: Partial<Record<FeatureSlug, string>> = {
+    "strukturieren": "inventory",
+    "bestand-ausleihe": "stock/forecast",
+    "labels-api": "labels",
+    "orte-raeume": "spaces",
+  };
+  const area = stockModule ? `stock/${stockModule.area}` : slug && areas[slug];
+  if (area) demo.searchParams.set("callbackUrl", `/demo/${area}`);
   return (
     <div className="mt-8 flex flex-wrap gap-3">
       <a href={demo.href} className="site-button site-button-primary">
@@ -795,85 +796,30 @@ export function FeatureOverviewPage({ locale }: { locale: MarketingLocale }) {
     <div className="min-h-dvh bg-background text-foreground">
       <MarketingHeader />
       <main id="main-content">
-        <section className="site-section border-b border-border">
-          <div className="site-shell grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <p className="site-eyebrow">{de ? "Die Funktionen" : "The features"}</p>
-              <h1 className="site-title mt-5">{de ? "Inventar erfassen, finden und verwalten" : "Record, find and manage inventory"}</h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-                {de ? "Erfasse Geräte und Material, finde ihren Standort und behalte Ausleihen und Bestände im Blick. Vom ersten Gegenstand bis zum gemeinsamen Lager." : "Capture equipment and supplies, find their location and keep track of loans and stock. From your first item to a shared storeroom."}
-              </p>
-              <FeatureActions locale={locale} />
-              <p className="mt-6 text-sm text-muted">{de ? "MIT-Lizenz · Selbst gehostet · Web, iPhone und Android" : "MIT license · Self-hosted · Web, iPhone and Android"}</p>
-            </div>
-            <figure className="min-w-0">
-              <div className="site-product-frame">
-                <Image src="/marketing/screenshots/web-inventory.png" alt={de ? "Inventarübersicht mit Objektfotos, Namen und Standorten in Open Inventory" : "Open Inventory records with object photos, names and locations"} width={1440} height={960} loading="eager" sizes="(max-width: 1024px) 100vw, 58vw" className="h-auto w-full" />
-              </div>
-              <figcaption className="mt-3 text-xs leading-5 text-muted">{de ? "Inventarübersicht mit Beispieldaten." : "Inventory overview with demo data in German."}</figcaption>
-            </figure>
+        <div className="site-shell pt-12 pb-10 sm:pt-16 sm:pb-16">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
+            <h1 className="site-title">{de ? "Alle Funktionen" : "All features"}</h1>
+            <Link href={href("/app")} className="site-link pb-1">
+              {de ? "Apps für iPhone und Android" : "iPhone and Android apps"}<ArrowRight aria-hidden="true" />
+            </Link>
           </div>
-        </section>
-
-        <nav aria-label={de ? "Funktionsbereiche" : "Feature areas"} className="border-b border-border bg-surface">
-          <div className="site-shell grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featureGroups.map((group, index) => (
-              <a key={group.slug} href={`#${group.slug}`} className="flex min-h-16 items-center gap-3 py-4 text-sm font-medium transition-colors hover:text-brand">
-                <span className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</span>
-                {featureCopy(locale, group).menuTitle}
-                <ArrowRight className="ml-auto size-4 text-muted" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </nav>
-
-        <StockModuleLinks locale={locale} />
-
-        <div className="site-shell">
-          {featureGroups.map((group, index) => {
-            const copy = featureCopy(locale, group);
-            const presentation = featurePresentation(locale, group);
-            return (
-              <section id={group.slug} key={group.slug} className="site-section scroll-mt-28 border-b border-border last:border-b-0">
-                <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                  <div>
-                    <p className="site-eyebrow">{String(index + 1).padStart(2, "0")} / {copy.menuTitle}</p>
-                    <h2 className="site-heading mt-4">{presentation.title}</h2>
-                    <p className="mt-5 text-base leading-7 text-muted">{presentation.intro}</p>
-                    <ul className="mt-6 space-y-3">
-                      {copy.outcomes.slice(0, 2).map((outcome) => (
-                        <li key={outcome} className="flex gap-3 text-sm leading-6">
-                          <Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />
-                          {outcome}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href={href(`/features/${group.slug}`)} className="site-link mt-7 inline-flex items-center gap-2">
-                      {de ? "Funktionen und Ablauf ansehen" : "Explore features and workflow"}
-                      <ArrowRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                  {group.slug === "erfassen" ? <AiPhotoExample locale={locale} /> : <ProductScreenshot locale={locale} group={group} copy={copy} />}
-                </div>
-              </section>
-            );
-          })}
+          <FeatureExplorer locale={locale} chapters={featureGroups.map(group => {
+            const { slug, menuTitle, description, items, screenshot } = localizedFeature(locale, group);
+            return { slug, menuTitle, description, items, screenshot };
+          })} />
         </div>
 
         <section className="site-section border-y border-border bg-surface">
           <div className="site-shell">
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 pr-1 [&::-webkit-details-marker]:hidden">
                 <span>
-                  <span className="site-eyebrow">{de ? "Für größere Abläufe" : "For more involved workflows"}</span>
-                  <span className="site-heading mt-4 block">{de ? "Wie die Bereiche zusammenarbeiten" : "How the pieces work together"}</span>
-                  <span className="mt-4 block max-w-2xl text-base leading-7 text-muted">{de ? "Einkauf, Lager, Ausleihe und Verkauf nutzen dieselben Daten. Öffne die interaktive Übersicht, um einen Ablauf zu verfolgen." : "Purchasing, stock, lending and sales use the same records. Open the interactive overview to follow a workflow."}</span>
+                  <span className="site-heading block">{de ? "Wie Einkauf, Lager und Verkauf zusammenhängen" : "How purchasing, stock and sales connect"}</span>
+                  <span className="mt-4 block max-w-2xl text-base leading-7 text-muted">{de ? "Was passiert im Lager, wenn eine Teillieferung ankommt oder ein Gerät zurückgegeben wird?" : "What changes in stock when a partial delivery arrives or someone returns a tool?"}</span>
                 </span>
                 <ChevronDown className="mt-3 size-6 shrink-0 text-brand transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <div className="mt-8 border-t border-border">
-                <BusinessFlow locale={locale} />
-              </div>
+              <BusinessFlow locale={locale} />
             </details>
           </div>
         </section>
@@ -881,9 +827,8 @@ export function FeatureOverviewPage({ locale }: { locale: MarketingLocale }) {
         <section className="site-section">
           <div className="site-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-2xl">
-              <p className="site-eyebrow">{de ? "Offen für deinen Betrieb" : "Open for your setup"}</p>
-              <h2 className="site-heading mt-4">{de ? "Open Inventory selbst betreiben" : "Try it first. Then make it yours."}</h2>
-              <p className="mt-5 text-base leading-7 text-muted">{de ? "Web-App, mobile Apps und API sind MIT-lizenziert. Für den eigenen Betrieb findest du die Installation, Konfiguration und Hinweise zu Backups in der Dokumentation." : "The web app, iOS app and API are MIT-licensed. The documentation covers installation, configuration and backups for your own instance."}</p>
+              <h2 className="site-heading mt-4">{de ? "Open Inventory selbst betreiben" : "Host Open Inventory on your server"}</h2>
+              <p className="mt-5 text-base leading-7 text-muted">{de ? "Web-App, mobile Apps und API sind MIT-lizenziert. Für den eigenen Betrieb findest du die Installation, Konfiguration und Hinweise zu Backups in der Dokumentation." : "The web app, mobile apps and API are MIT-licensed. The documentation covers installation, configuration and backups for your own instance."}</p>
               <Link href={href("/open-source")} className="site-link mt-6 inline-flex items-center gap-2">{de ? "Mehr zum offenen Projekt" : "About the open-source project"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
             </div>
             <FeatureActions locale={locale} />
@@ -901,11 +846,10 @@ export function EnglishFeaturesPage() {
 
 export function FeatureDetailContent({ locale, group }: { locale: MarketingLocale; group: FeatureGroup }) {
   const de = locale === "de";
-  const copy = featureCopy(locale, group);
-  const presentation = featurePresentation(locale, group);
+  const copy = localizedFeature(locale, group);
   const href = (path: string) => marketingHref(locale, path);
   const nextGroup = featureGroups[(featureGroups.findIndex((item) => item.slug === group.slug) + 1) % featureGroups.length];
-  const nextCopy = featureCopy(locale, nextGroup);
+  const nextCopy = localizedFeature(locale, nextGroup);
   const iosCapture = featureIOSCaptures[group.slug];
 
   return (
@@ -914,42 +858,38 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
       <main id="main-content">
         <section className="border-b border-border pb-16 pt-8 sm:pb-24 sm:pt-10">
           <div className="site-shell">
-            <Link href={href("/features")} className="site-link inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" aria-hidden="true" />{de ? "Alle Funktionen" : "All features"}</Link>
+            <Link href={href(`/features#${group.slug}`)} className="site-link inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" aria-hidden="true" />{de ? "Alle Funktionen" : "All features"}</Link>
             <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
                 <p className="site-eyebrow">{copy.eyebrow}</p>
-                <h1 className="site-title mt-5">{presentation.title}</h1>
-                <p className="mt-6 text-lg leading-8 text-muted">{presentation.intro}</p>
+                <h1 className="site-title mt-5 hyphens-auto [overflow-wrap:anywhere] lg:!text-[clamp(44px,4vw,58px)]">{copy.title}</h1>
+                <p className="mt-6 text-lg leading-8 text-muted">{copy.intro}</p>
                 <FeatureActions locale={locale} slug={group.slug} />
               </div>
-              {group.slug === "erfassen" ? <AiPhotoExample locale={locale} eager /> : <ProductScreenshot locale={locale} group={group} copy={copy} eager />}
+              <ProductCapture locale={locale} width={1440} height={960} {...copy.screenshot} eager />
             </div>
           </div>
         </section>
 
         {group.slug === "bestand-ausleihe" && <StockModuleLinks locale={locale} previews />}
-        {group.slug === "erfassen" && <AiWorkflow locale={locale} />}
-        {group.slug === "labels-api" && <RealWorldLabels locale={locale} printingLink />}
-        {group.slug === "labels-api" && (
-          <section className="site-section border-b border-border bg-surface" id="mcp">
-            <div className="site-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
-              <div><p className="site-eyebrow">{de ? "Inventar für deine KI-Werkzeuge" : "Inventory for your AI tools"}</p><h2 className="site-heading mt-4">{de ? "Frag deinen Assistenten, was da ist." : "Ask your assistant what is in stock."}</h2></div>
-              <div><p className="text-base leading-8 text-muted">{de ? "Über die optionale MCP-Schnittstelle können kompatible KI-Assistenten Gegenstände suchen, Details lesen und Bestände abfragen. Zum Beispiel: Welche Akkuschrauber sind verfügbar?" : "Through the optional MCP interface, compatible AI assistants can search for items, read details and check stock. For example: Which cordless drills are available?"}</p><p className="mt-4 text-sm leading-7 text-muted">{de ? "Mit passenden Berechtigungen und deiner Bestätigung können sie auch Einträge anlegen oder ändern und Bestandsbewegungen buchen. Du legst fest, auf welche Organisation und Funktionen ein Assistent zugreifen darf." : "With the appropriate permissions and your confirmation, they can also create or update records and record stock movements. You choose which organisation and functions an assistant can access."}</p><a href="https://github.com/Utzel-Butzel/inventory#model-context-protocol-mcp" className="site-link mt-6">{de ? "MCP einrichten →" : "Set up MCP →"}</a></div>
-            </div>
-          </section>
-        )}
 
+        {group.slug === "labels-api" && <RealWorldLabels locale={locale} printingLink />}
         <section className="site-section border-y border-border bg-surface">
           <div className="site-shell">
             <p className="site-eyebrow">{de ? "Funktionen im Detail" : "Features in detail"}</p>
             <h2 className="site-heading mt-4">{copy.menuTitle}</h2>
-            <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
               {copy.items.map((item, index) => {
                 const Icon = group.items[index]?.icon;
-                return <article key={item.title} className="border-t border-border pt-6">
+                return <article key={item.id} id={item.id} className="scroll-mt-28 border-t border-border pt-5 target:border-brand target:bg-brand-soft target:shadow-[0_0_0_12px_var(--color-brand-soft)]">
                   {Icon && <Icon className="size-6 text-brand" strokeWidth={1.6} aria-hidden="true" />}
                   <h3 className="mt-4 text-xl font-semibold leading-7">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted">{item.copy}</p>
+                  <p className="mt-2 text-[15px] leading-6 text-muted-strong">{item.copy}</p>
+                  {item.id === "mcp" && (
+                    <a href={technicalDocsHref("mcp")} className="site-link mt-4">
+                      {de ? "MCP einrichten" : "Set up MCP"}<ArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
                 </article>;
               })}
             </div>
@@ -979,6 +919,20 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
           </div>
         </section>
 
+        {group.slug === "erfassen" && (
+          <section className="site-section bg-surface" id="ki-werkzeuge">
+            <div className="site-shell grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr]">
+              <div>
+                <h2 className="site-heading">{de ? "Original und Titelbild vergleichen" : "Compare the original and the cover image"}</h2>
+                <p className="mt-5 text-base leading-7 text-muted">
+                  {de ? "Beim Freistellen bleibt der abgenutzte Griff sichtbar. Ein neu erzeugtes Produktbild kann solche Gebrauchsspuren verdecken. Bewahre für die Übergabe deshalb Fotos vom tatsächlichen Zustand auf." : "Removing the background leaves wear on the handle visible. A new AI-generated product image can hide it. Keep photos of the actual condition for handovers."}
+                </p>
+              </div>
+              <AiPhotoExample locale={locale} />
+            </div>
+          </section>
+        )}
+
         {group.slug === "raumbuchung" ? (
           <section className="site-section border-y border-border bg-surface">
             <div className="site-shell grid items-center gap-12 lg:grid-cols-2">
@@ -1002,14 +956,14 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
               <div className="overflow-hidden rounded-[36px] border-[6px] border-[#242722] bg-[#242722]">
                 <Image src={iosCapture} width={1206} height={2622} sizes="248px" alt={de ? `Open Inventory auf dem iPhone: ${copy.menuTitle}` : `Open Inventory on iPhone: ${copy.menuTitle}`} className="h-auto w-full" />
               </div>
-              <figcaption className="mt-4 text-center text-xs leading-5 text-muted">{de ? "Native iOS-App · Beispieldaten" : "Native iOS app · German demo data"}</figcaption>
+              <figcaption className="mt-4 text-center text-xs leading-5 text-muted">{de ? "Native iOS-App · Beispieldaten" : "iPhone · German interface with demo data"}</figcaption>
             </figure>
             <div>
               <p className="site-eyebrow">{de ? "Auch vor Ort" : "On site, too"}</p>
               <h2 className="site-heading mt-4">{copy.ios.title}</h2>
               <p className="mt-5 text-base leading-7 text-muted">{copy.ios.copy}</p>
               <ul className="mt-6 space-y-3">{copy.ios.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-6"><Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />{point}</li>)}</ul>
-              <Link href={href("/app")} className="site-link mt-7 inline-flex items-center gap-2">{de ? "Die iOS-App kennenlernen" : "Explore the iOS app"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <Link href={href("/app")} className="site-link mt-7 inline-flex items-center gap-2">{de ? "Apps für iPhone und Android" : "Explore the mobile apps"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </section>
@@ -1017,14 +971,16 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
 
         <section className="site-section">
           <div className="site-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
-            <div><p className="site-eyebrow">{de ? "Einrichtung und Details" : "Setup and details"}</p><h2 className="mt-4 text-2xl font-semibold">{de ? "So richtest du es ein" : "Set it up"}</h2><Link href={href(group.slug === "labels-api" ? "/docs#printing" : group.slug === "bestand-ausleihe" ? "/docs#planning" : "/docs")} className="site-link mt-5 inline-block">{de ? "Zur Anleitung →" : "Read the guide →"}</Link></div>
-            <div><ul className="space-y-5">{copy.trustPoints.map((point) => <li key={point} className="flex gap-3 text-sm leading-7"><Check className="mt-1.5 size-4 shrink-0 text-brand" aria-hidden="true" />{point}</li>)}</ul>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm">
-                <a href={licenseUrl} className="site-link inline-flex items-center gap-2">{de ? "MIT-Lizenz" : "MIT license"}<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-                <a href={openApiUrl} className="site-link inline-flex items-center gap-2">OpenAPI 3.1<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-                <Link href={href("/open-source")} className="site-link">Open Source</Link>
-              </div>
+            <div>
+              <h2 className="text-2xl font-semibold">{copy.trustTitle}</h2>
+              <p className="mt-4 text-base leading-7 text-muted">{copy.trustCopy}</p>
+              {group.slug === "labels-api" && <a className="site-link mt-5" href={technicalDocsHref("api-reference")}>API<ArrowUpRight aria-hidden="true" /></a>}
+              {group.slug === "bestand-ausleihe" && <a className="site-link mt-5" href={technicalDocsHref("planning")}>{de ? "Bestandsplanung" : "Stock planning"}<ArrowUpRight aria-hidden="true" /></a>}
+              {group.slug === "betrieb-sicherheit" && <a className="site-link mt-5" href={technicalDocsHref("operations")}>{de ? "Betrieb und Backups" : "Operations and backups"}<ArrowUpRight aria-hidden="true" /></a>}
             </div>
+            <ul className="space-y-5">
+              {copy.trustPoints.map(point => <li key={point} className="flex gap-3 text-sm leading-7"><Check className="mt-1.5 size-4 shrink-0 text-brand" aria-hidden="true" />{point}</li>)}
+            </ul>
           </div>
         </section>
 
@@ -1033,9 +989,9 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
             <Link href={href(`/features/${nextGroup.slug}`)} className="group block min-w-0">
               <p className="site-eyebrow">{de ? "Nächster Funktionsbereich" : "Next feature area"}</p>
               <h2 className="mt-4 flex items-center gap-3 text-2xl font-semibold leading-tight sm:text-3xl">{nextCopy.menuTitle}<ArrowRight className="size-6 shrink-0 text-brand transition-transform group-hover:translate-x-1" aria-hidden="true" /></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">{featurePresentation(locale, nextGroup).intro}</p>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">{nextCopy.description}</p>
             </Link>
-            <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><p className="site-eyebrow">{de ? "Selbst ausprobieren" : "Try it yourself"}</p><h2 className="mt-4 text-3xl font-semibold leading-tight">{de ? "Ein erster Blick in dein neues Inventar." : "Take a look at your next inventory."}</h2><FeatureActions locale={locale} slug={group.slug} /></div>
+            <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><FeatureActions locale={locale} slug={group.slug} /></div>
           </div>
         </section>
       </main>

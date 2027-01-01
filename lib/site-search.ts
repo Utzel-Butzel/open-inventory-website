@@ -79,7 +79,7 @@ export function searchFallbackImage(url: string) {
 }
 
 export function searchDocuments(documents: SearchDocument[], query: string): SearchResult[] {
-  const words = normalizeSearch(query).match(/[\p{L}\p{N}_-]+/gu) ?? [];
+  const words = normalizeSearch(query).match(/[\p{L}\p{N}_]+/gu) ?? [];
   if (!words.length) return [];
   return documents.map((document) => {
     const title = normalizeSearch(document.title);

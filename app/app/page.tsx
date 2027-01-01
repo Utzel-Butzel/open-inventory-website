@@ -5,14 +5,10 @@ import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
   Barcode,
-  Box,
   Camera,
   Link2,
   LogIn,
-  Map,
-  MapPin,
   PackagePlus,
-  RefreshCw,
   ScanLine,
   Search,
   Smartphone,
@@ -20,12 +16,14 @@ import {
 } from "lucide-react";
 
 import { AppPhonePreview } from "@/components/marketing/app-phone-preview";
+import { ProductCapture } from "@/components/marketing/product-capture";
 import { AppDownloads } from "@/components/marketing/app-downloads";
 import {
   MarketingFooter,
   MarketingHeader,
 } from "@/components/marketing/site-chrome";
 import {
+  marketingHref,
   marketingOgLocale,
   marketingPathAlternates,
 } from "@/lib/marketing-i18n";
@@ -35,8 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getMarketingLocale();
   const title = locale === "de" ? "Open Inventory Apps" : "Open Inventory apps";
   const description = locale === "de"
-    ? "Mobile Apps für Open Inventory: Android-Vorabversion herunterladen, App-Funktionen ansehen und Verfügbarkeit prüfen."
-    : "Mobile apps for Open Inventory: download the Android preview, explore mobile app features and check availability.";
+    ? "Mobile Apps für Open Inventory: Android-App bei Google Play und iPhone-App im App Store herunterladen und App-Funktionen entdecken."
+    : "Mobile apps for Open Inventory: download the Android app on Google Play and the iPhone app on the App Store and explore mobile app features.";
   return {
     title: { absolute: title },
     description,
@@ -123,45 +121,25 @@ const everydayFeaturesEn: AppFeature[] = [
   },
 ];
 
-function IPhoneCaptures({ locale }: { locale: "de" | "en" }) {
-  const isEnglish = locale === "en";
-  const captures = [
-    {
-      src: "/marketing/devices/iphone-inventory-cutout-v1.webp",
-      name: "inventory",
-      screenshot: "/marketing/screenshots/ios-inventory.png",
-      label: isEnglish ? "Inventory" : "Inventarliste",
-      alt: isEnglish
-        ? "Photorealistic iPhone mockup showing the Open Inventory list"
-        : "Freigestelltes, fotorealistisches iPhone mit der Open-Inventory-Inventarliste",
-    },
-    {
-      src: "/marketing/devices/iphone-detail-cutout-v1.webp",
-      name: "detail",
-      screenshot: "/marketing/screenshots/ios-item-detail.png",
-      label: isEnglish ? "Item detail" : "Eintragsdetail",
-      alt: isEnglish
-        ? "Photorealistic iPhone mockup showing an item in Open Inventory"
-        : "Freigestelltes, fotorealistisches iPhone mit der Open-Inventory-Eintragsansicht",
-    },
-  ];
-
+function AppCaptures({ locale }: { locale: "de" | "en" }) {
+  const de = locale === "de";
   return (
-    <figure className="mx-auto w-full max-w-[570px]">
-      <div className="grid grid-cols-2 items-end gap-3 sm:gap-5">
-        {captures.map((capture, index) => (
-          <div
-            key={capture.src}
-            className={index === 1 ? "translate-y-6 sm:translate-y-10" : undefined}
-          >
-            <AppPhonePreview name={capture.name} artwork={capture.src} screenshot={capture.screenshot} alt={capture.alt} locale={locale} eager />
-            <p className="mt-3 text-center text-[9px] font-semibold uppercase tracking-[0.14em] text-white/65 sm:text-[10px]">
-              {capture.label}
-            </p>
-          </div>
-        ))}
-      </div>
-    </figure>
+    <div className="mx-auto grid w-full max-w-[500px] grid-cols-2 items-end gap-5">
+      <figure>
+        <AppPhonePreview name="inventory" locale={locale} eager
+          screenshot="/marketing/videos/app/inventory.webp"
+          alt={de ? "Inventarliste auf dem iPhone" : "Inventory list on iPhone, German interface"} />
+        <figcaption className="mt-4 text-center text-xs text-white/75">iPhone</figcaption>
+      </figure>
+      <figure>
+        <Image src="/marketing/screenshots/android-drill.png" alt={de
+          ? "Android zeigt den Bohrschrauber WERK-0042 mit Lagerort und Aktionen zur Ausleihe"
+          : "Android drill record with location and loan actions, German interface"}
+          width={1080} height={2400} loading="eager" sizes="(max-width: 550px) 42vw, 220px"
+          className="mx-auto h-auto w-[91%] rounded-[12%/5.4%] border-[5px] border-zinc-900 ring-1 ring-zinc-600" />
+        <figcaption className="mt-4 text-center text-xs text-white/75">Android</figcaption>
+      </figure>
+    </div>
   );
 }
 
@@ -261,13 +239,13 @@ export default async function AppPage() {
           icon: LogIn,
           number: "03",
           title: "Sign in",
-          copy: "Use your local account and choose the workspace you want to capture into.",
+          copy: "Sign in using your account or configured single sign-on, then select your organisation.",
         },
         {
           icon: Camera,
           number: "04",
           title: "Start capturing",
-          copy: "Walk through the workshop, take photos, and let the background workflow do the rest.",
+          copy: "Photograph your first item, add its location and check the record in your browser.",
         },
       ]
     : [
@@ -287,13 +265,13 @@ export default async function AppPage() {
           icon: LogIn,
           number: "03",
           title: "Anmelden",
-          copy: "Melde dich mit deinem lokalen Konto an und wähle den passenden Arbeitsbereich.",
+          copy: "Nutze dein Konto oder das eingerichtete Single Sign-on und wähle deine Organisation.",
         },
         {
           icon: Camera,
           number: "04",
           title: "Erfassen",
-          copy: "Geh durch die Werkstatt, fotografiere deine Dinge und lass den Ablauf im Hintergrund weiterarbeiten.",
+          copy: "Fotografiere den ersten Gegenstand, ergänze den Lagerort und öffne den Eintrag im Browser.",
         },
       ];
 
@@ -303,8 +281,7 @@ export default async function AppPage() {
 
       <main id="main-content">
         <section className="relative overflow-hidden bg-[#111216] text-white">
-
-          <div className="site-shell relative grid items-center gap-16 py-20 sm:py-28 lg:grid-cols-[1fr_0.78fr] lg:gap-10">
+          <div className="site-shell relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_0.78fr] lg:gap-10">
             <div className="max-w-[650px]">
               <div className="flex items-center gap-5 sm:gap-6">
                 <Image
@@ -317,85 +294,42 @@ export default async function AppPage() {
                   width={120}
                   height={120}
                   preload
-                  className="size-[96px] rounded-[23px] shadow-[0_20px_55px_rgba(0,0,0,0.42)] ring-1 ring-white/15 sm:size-[120px] sm:rounded-[28px]"
+                  className="size-16 rounded-2xl shadow-[0_20px_55px_rgba(0,0,0,0.42)] ring-1 ring-white/15 sm:size-20 sm:rounded-[19px]"
                 />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-inverse">
                     {isEnglish ? "Open Inventory apps" : "Open Inventory Apps"}
                   </p>
                   <p className="mt-2 text-sm text-white/65">
-                    {isEnglish ? "iOS and Android" : "iOS und Android"}
+                    {isEnglish ? "iPhone and Android · German demo screens" : "iPhone und Android"}
                   </p>
                 </div>
               </div>
 
-              <h1 className="site-title mt-8">{isEnglish ? "Inventory at the shelf" : "Inventar direkt am Regal"}</h1>
-              <p className="mt-7 max-w-[600px] text-[17px] leading-8 text-white/65 sm:text-[19px]">
+              <h1 className="site-title mt-6">{isEnglish ? "Inventory at the shelf" : "Inventar direkt am Regal"}</h1>
+              <p className="mt-5 max-w-[600px] text-[17px] leading-8 text-white/65 sm:text-[19px]">
                 {isEnglish
-                  ? "Take a photo, scan a code, or record stock right at the shelf. Open Inventory connects to your own instance, while uploads and optional AI processing continue reliably in the background."
-                  : "Fotografiere einen Gegenstand, scanne sein Etikett oder buche Material direkt am Regal. Die mobilen Apps verbinden sich mit deiner eigenen Open-Inventory-Installation."}
+                  ? "Photograph new tools, scan a label or record how many parts you took. Both apps connect to your own Open Inventory server."
+                  : "Fotografiere neue Werkzeuge, scanne ein Etikett oder buche die entnommene Menge. Beide Apps verbinden sich mit deinem eigenen Open-Inventory-Server."}
               </p>
 
               <div id="app-downloads" className="scroll-mt-24">
-                <AppDownloads locale={locale} dark />
+                <AppDownloads locale={locale} />
               </div>
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="#app-workflows"
-                  className="site-button site-button-primary"
-                >
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <Link href="#app-workflows" className="site-link !text-brand-inverse">
                   {isEnglish ? "Explore the workflows" : "Abläufe ansehen"}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight aria-hidden="true" />
                 </Link>
-                <Link
-                  href="#getting-started"
-                  className="site-button site-button-secondary"
-                >
-                  {isEnglish ? "See how to get started" : "So startest du"}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                <Link href="#getting-started" className="site-link !text-brand-inverse">
+                  {isEnglish ? "Connect your app" : "App verbinden"}
+                  <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
-
             </div>
 
-            <IPhoneCaptures locale={locale} />
-          </div>
-        </section>
-
-        <section className="border-b border-border bg-surface py-16 sm:py-20">
-          <div className="site-shell">
-            <div className="grid gap-8 lg:grid-cols-3">
-              {[
-                {
-                  icon: Smartphone,
-                  title: isEnglish ? "Made for your phone" : "Für das Telefon gemacht",
-                  copy: isEnglish
-                    ? "Use your phone camera to photograph equipment and scan labels directly in the app."
-                    : "Nutze die Kamera deines Telefons, um Geräte aufzunehmen und Etiketten direkt in der App zu scannen.",
-                },
-                {
-                  icon: Link2,
-                  title: isEnglish ? "One shared inventory" : "Ein gemeinsames Inventar",
-                  copy: isEnglish
-                    ? "The mobile app and web application use the same records, images, permissions, and stock history."
-                    : "App auf dem Telefon und Webanwendung nutzen dieselben Einträge, Bilder, Berechtigungen und Bestandsverläufe.",
-                },
-                {
-                  icon: RefreshCw,
-                  title: isEnglish ? "Resume interrupted uploads" : "Uploads fortsetzen",
-                  copy: isEnglish
-                    ? "If a connection drops, saved uploads can resume without creating duplicate records."
-                    : "Wenn die Verbindung abbricht, können gespeicherte Uploads fortgesetzt werden, ohne doppelte Einträge anzulegen.",
-                },
-              ].map(({ icon: Icon, title, copy }) => (
-                <article key={title} className="border-t border-border py-6">
-                  <Icon className="size-6 text-muted" strokeWidth={1.7} aria-hidden="true" />
-                  <h2 className="mt-4 text-xl font-semibold tracking-[-0.035em]">{title}</h2>
-                  <p className="mt-3 text-sm leading-6 text-muted">{copy}</p>
-                </article>
-              ))}
-            </div>
+            <AppCaptures locale={locale} />
           </div>
         </section>
 
@@ -407,13 +341,13 @@ export default async function AppPage() {
               </p>
               <h2 className="mt-4 text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[60px]">
                 {isEnglish
-                  ? "What you can do on the phone"
-                  : "Was du auf dem Telefon erledigen kannst"}
+                  ? "Capture, scan and check stock"
+                  : "Erfassen, scannen und buchen"}
               </h2>
               <p className="mt-6 text-[17px] leading-8 text-muted">
                 {isEnglish
-                  ? "The mobile app uses the same records, permissions, and stock rules as the web application."
-                  : "Die App auf dem Telefon nutzt dieselben Einträge, Berechtigungen und Bestandsregeln wie die Webanwendung."}
+                  ? "Both apps use your web inventory and permissions. If you lose your connection, you can resume saved uploads."
+                  : "Beide Apps nutzen dieselben Einträge und Berechtigungen wie die Webanwendung. Bei einem Verbindungsabbruch kannst du gespeicherte Uploads fortsetzen."}
               </p>
             </div>
 
@@ -443,80 +377,25 @@ export default async function AppPage() {
               </h2>
               <p className="mt-6 text-[16px] leading-7 text-white/65">
                 {isEnglish
-                  ? "RoomPlan, depth sensing, and precise indoor placement are optional features for compatible LiDAR iPhones, usually recent Pro models. Taking photos, scanning, searching, and recording stock work on supported iPhones without LiDAR."
-                  : "RoomPlan, Tiefenmessung und präzise Innenraum-Platzierung sind Zusatzfunktionen für kompatible LiDAR-iPhones, typischerweise aktuelle Pro-Modelle. Fotografieren, Scannen, Suchen und Buchen funktionieren unabhängig davon auf unterstützten iPhones."}
+                  ? "Use RoomPlan on a compatible iPhone with LiDAR to scan a room. Mark the soldering station by the window, then open its pin in the 3D view in your browser."
+                  : "Mit RoomPlan erfasst du auf einem kompatiblen LiDAR-iPhone den Raum. Markiere die Lötstation am Fenster. Im Browser kannst du ihren Eintrag dann direkt aus dem 3D-Modell öffnen."}
               </p>
+              <Link className="site-link mt-6 !text-brand-inverse" href={marketingHref(locale, "/features/orte-raeume")}>
+                {isEnglish ? "Explore locations and rooms" : "Mehr zu Orten und Räumen"}<ArrowRight aria-hidden="true" />
+              </Link>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {(isEnglish
-                ? [
-                    [Map, "Rooms and floors", "Combine room scans to document connected rooms and floors."],
-                    [MapPin, "Measured item position", "Use a measured position to mark where an item is located in the room."],
-                    [Camera, "Room reference photos", "Saved room photos can help locate an item again."],
-                    [Box, "Reuse 3D data on the web", "Measured scenes, USDZ files, and inventory markers appear in the browser under 3D Rooms."],
-                  ]
-                : [
-                    [Map, "Räume und Etagen", "Verbinde Raumaufnahmen, um zusammenhängende Räume und Etagen zu dokumentieren."],
-                    [MapPin, "Gemessene Objektposition", "Markiere anhand einer gemessenen Position, wo sich ein Gegenstand im Raum befindet."],
-                    [Camera, "Raumfotos zur Orientierung", "Gespeicherte Raumfotos können helfen, die Position eines Gegenstands wiederzufinden."],
-                    [Box, "3D im Web weiterverwenden", "Gemessene Szenen, USDZ-Dateien und Inventarmarker erscheinen im Browser unter Räume 3D."],
-                  ]
-              ).map(([Icon, title, copy]) => {
-                const FeatureIcon = Icon as LucideIcon;
-                return (
-                  <article
-                    key={title as string}
-                    className="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6"
-                  >
-                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-inverse/12 text-brand-inverse">
-                      <FeatureIcon className="size-7" strokeWidth={1.65} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="text-[16px] font-semibold">{title as string}</h3>
-                      <p className="mt-2 text-[13px] leading-6 text-white/65">{copy as string}</p>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="[&_figcaption]:text-white/75">
+              <ProductCapture locale={locale} src={`/marketing/screenshots/web-room-${locale}.png`} width={1590} height={922}
+                alt={isEnglish ? "Soldering station selected in the 3D room" : "Im 3D-Raum ausgewählte Lötstation"}
+                caption={isEnglish ? "Workshop demo · 3D view in the browser" : "Werkstatt-Demo · 3D-Ansicht im Browser"} />
             </div>
           </div>
         </section>
 
-        <section id="getting-started" className="scroll-mt-24 py-20 sm:py-28">
+        <section id="getting-started" className="site-section scroll-mt-24">
           <div className="site-shell">
-            <div className="grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-end">
-              <div className="max-w-3xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                  {isEnglish ? "Connect your installation" : "Installation verbinden"}
-                </p>
-                <h2 className="mt-4 text-[40px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[56px]">
-                  {isEnglish
-                    ? "Connect the app on your phone to your server"
-                    : "Die App auf deinem Telefon mit deinem Server verbinden"}
-                </h2>
-                <p className="mt-6 max-w-2xl text-[16px] leading-7 text-muted">
-                  {isEnglish
-                    ? "On first launch, enter the HTTPS address of your Open Inventory instance and sign in. Photos, scanning, search, stock, and rooms are then ready on your phone."
-                    : "Beim ersten Start trägst du einmalig die HTTPS-Adresse deiner Open-Inventory-Instanz ein und meldest dich an. Danach stehen Fotos, Scanner, Suche, Bestände und Räume direkt auf dem Telefon bereit."}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-brand-border bg-brand-soft p-6 sm:p-7">
-                <Link2 className="size-9 text-brand" strokeWidth={1.6} aria-hidden="true" />
-                <p className="mt-5 text-[16px] font-semibold tracking-[-0.025em]">
-                  {isEnglish
-                    ? "Your existing account"
-                    : "Dein vorhandenes Konto"}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  {isEnglish
-                    ? "The phone connects directly to the HTTPS address of your Open Inventory server and uses the same accounts and permissions."
-                    : "Das Telefon verbindet sich direkt mit der HTTPS-Adresse deines Open-Inventory-Servers und nutzt dieselben Konten und Berechtigungen."}
-                </p>
-              </div>
-            </div>
-
-            <ol className="mt-14 grid overflow-hidden rounded-2xl bg-[#17181d] text-white md:grid-cols-2 lg:grid-cols-4">
+            <h2 className="site-heading">{isEnglish ? "Connect the app to your server" : "Die App mit deinem Server verbinden"}</h2>
+            <ol className="mt-10 grid overflow-hidden rounded-2xl bg-[#17181d] text-white md:grid-cols-2 lg:grid-cols-4">
               {startSteps.map(({ icon: StepIcon, number, title, copy }, index) => (
                 <li
                   key={number}
@@ -546,7 +425,7 @@ export default async function AppPage() {
 
         <section className="border-t border-border py-10">
           <div className="site-shell flex flex-wrap gap-6">
-            <Link href="#app-downloads" className="site-link">{isEnglish ? "Back to app availability" : "Zur App-Verfügbarkeit"}<ArrowRight aria-hidden="true" /></Link>
+            <Link href="#app-downloads" className="site-link">{isEnglish ? "Download the apps" : "Zu den App-Downloads"}<ArrowRight aria-hidden="true" /></Link>
             <Link href={isEnglish ? "/docs#docker" : "/de/docs#docker"} className="site-link">{isEnglish ? "Set up your server" : "Eigenen Server einrichten"}<ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>

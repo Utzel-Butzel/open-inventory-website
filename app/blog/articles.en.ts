@@ -307,16 +307,16 @@ export const englishArticles: BlogArticle[] = [
       {
         id: "scan-workflows",
         eyebrow: "Two scan paths",
-        title: "Resource links and scan execution are separate",
+        title: "What happens when you scan?",
         paragraphs: [
-          "A resource label only opens an existing record. Configurable scan workflows are a separate path: they read external codes, extract a relevant value, and can update a serialized unit after showing a preview.",
-          "Before mutation, the server returns the target and a diff. Execution uses an idempotency key and runs in one transaction with the stock movement and audit entry. A stale preview must be reloaded. For a simple checkout, opening the record may still be the shorter path.",
+          "A QR label opens the item record. For a loan, check the serial number and record the handover.",
+          "For repeated tasks, configure a workflow. When assembling a picture frame, for example, scan the circuit board ID and choose a frame colour. The preview shows which parts the build will consume. Confirm to post the assembly.",
         ],
         bullets: [
-          "The visual browser scanner requires HTTPS or localhost plus camera permission.",
-          "Alternatively, upload a QR photo or paste the decoded content.",
-          "A scan workflow currently operates on serialized inventory because it identifies one concrete unit.",
-          "Test external codes with physical examples first; not every printed code contains a stable unique identifier.",
+          "The browser camera requires HTTPS or localhost and camera permission.",
+          "Alternatively, upload a QR photo or paste the decoded value.",
+          "A workflow can update individual devices, adjust quantities and send a webhook after successful completion.",
+          "Test external codes on several units. All units of a particular model may share a barcode.",
         ],
       },
       {

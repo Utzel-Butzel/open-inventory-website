@@ -73,3 +73,14 @@ test("documentation excerpts prefer the matching section and translated terms", 
   assert.match(result.description, /printer/);
   assert.equal(searchFallbackImage(result.url), "/marketing/screenshots/web-label-designer.png");
 });
+
+test("finds German and English topics by hyphenated queries and preserves their deep links", () => {
+  const pages = [
+    { title: "KI-Assistenten über MCP", description: "Inventar suchen", body: "", url: "/de/features/labels-api#mcp" },
+    { title: "Loan handover", description: "PDF handover report", body: "", url: "/features/bestand-ausleihe#uebergabe" },
+    { title: "Umzug", description: "Spalten aus Snipe-IT", body: "", url: "/de/features/labels-api#umzug" },
+  ];
+  assert.equal(searchDocuments(pages, "KI-Assistenten MCP")[0].url, pages[0].url);
+  assert.equal(searchDocuments(pages, "handover-report")[0].url, pages[1].url);
+  assert.equal(searchDocuments(pages, "snipe it")[0].url, pages[2].url);
+});

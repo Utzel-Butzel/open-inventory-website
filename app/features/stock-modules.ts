@@ -6,7 +6,7 @@ export const stockModules = [
     slug: "inventur",
     area: "stocktakes",
     icon: ClipboardCheck,
-    title: { de: "Professionelle Inventur", en: "Team stocktaking" },
+    title: { de: "Inventur im Team", en: "Team stocktaking" },
     description: {
       de: "Gemeinsam zählen und Abweichungen vor der Buchung prüfen.",
       en: "Count together and review discrepancies before posting changes.",

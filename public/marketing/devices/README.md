@@ -11,8 +11,8 @@ Used as a device overlay with Open Inventory's own application screenshot on the
 ## App-page cutouts
 
 `iphone-inventory-cutout-v1.webp` and `iphone-detail-cutout-v1.webp` are generated,
-photorealistic iPhone cutouts with actual alpha transparency, used in the app-page
-hero. They were created with built-in Imagegen from Open Inventory screen references
+photorealistic iPhone cutouts with actual alpha transparency, previously used in the app-page
+hero. The app page now shows the native iOS and Android interfaces. They were created with built-in Imagegen from Open Inventory screen references
 and the homepage device photo. No hands, stands or scenery surround the devices.
 The full prompts and provenance are in `iphone-app-cutouts.prompt.txt`.
 

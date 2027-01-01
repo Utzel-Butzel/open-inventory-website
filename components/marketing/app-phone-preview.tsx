@@ -14,11 +14,10 @@ const desktopSnapshot = () => window.matchMedia(desktopQuery).matches;
 const serverSnapshot = () => false;
 
 export function AppPhonePreview({
-  name, screenshot, artwork, alt, locale, eager = false,
+  name, screenshot, alt, locale, eager = false,
 }: {
   name: string;
   screenshot: string;
-  artwork?: string;
   alt: string;
   locale: "de" | "en";
   eager?: boolean;
@@ -52,30 +51,24 @@ export function AppPhonePreview({
 
   return (
     <div ref={container} className="group/phone relative aspect-[388/800] drop-shadow-[0_18px_24px_rgba(28,25,45,0.22)]">
-      {artwork && !showVideo ? (
-        <Image src={artwork} alt={alt} fill sizes="(max-width: 639px) 45vw, 260px" loading={eager ? "eager" : "lazy"} className="object-contain" />
-      ) : (
-        <>
-          <Image src="/marketing/devices/iphone-16-pro-max-frame.png" alt="" aria-hidden="true" fill sizes="260px" loading={eager ? "eager" : "lazy"} className="pointer-events-none z-10 object-contain" />
-          {/* Source frame: 388×800; screen inset 16×13 px and radius 59 px. */}
-          <div className="absolute inset-x-[4.1237%] inset-y-[1.625%] overflow-hidden rounded-[16.573%/7.623%] bg-white">
-            <Image src={screenshot} alt={alt} fill sizes="244px" loading={eager ? "eager" : "lazy"} className="object-fill" />
-            {showVideo && (
-              <video
-                ref={video}
-                src={`/marketing/videos/app/${name}.mp4`}
-                poster={`/marketing/videos/app/${name}.webp`}
-                aria-label={alt}
-                muted loop playsInline preload="none"
-                onPlay={() => setPlaying(true)}
-                onPause={() => setPlaying(false)}
-                onError={() => setFailed(true)}
-                className="absolute inset-0 h-full w-full object-fill"
-              />
-            )}
-          </div>
-        </>
-      )}
+      <Image src="/marketing/devices/iphone-16-pro-max-frame.png" alt="" aria-hidden="true" fill sizes="260px" loading={eager ? "eager" : "lazy"} className="pointer-events-none z-10 object-contain" />
+      {/* Source frame: 388×800; screen inset 16×13 px and radius 59 px. */}
+      <div className="absolute inset-x-[4.1237%] inset-y-[1.625%] overflow-hidden rounded-[16.573%/7.623%] bg-white">
+        <Image src={screenshot} alt={alt} fill sizes="244px" loading={eager ? "eager" : "lazy"} className="object-fill" />
+        {showVideo && (
+          <video
+            ref={video}
+            src={`/marketing/videos/app/${name}.mp4`}
+            poster={`/marketing/videos/app/${name}.webp`}
+            aria-label={alt}
+            muted loop playsInline preload="none"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+            className="absolute inset-0 h-full w-full object-fill"
+          />
+        )}
+      </div>
       {showVideo && (
         <button
           type="button"

@@ -14,7 +14,7 @@ import {
 type DropdownKey = "features" | "use-cases";
 
 const desktopNavigationItemClassName =
-  "site-control inline-flex items-center whitespace-nowrap rounded-md px-1 text-base font-medium transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "site-control inline-flex items-center whitespace-nowrap rounded-md px-1 text-[15px] font-medium transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const mobileNavigationItemClassName =
   "flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-base font-medium text-muted-strong transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border";
@@ -47,7 +47,7 @@ const featureItemsDe: DropdownItem[] = [
     description: "Typen, Varianten, Optionen und Beziehungen abbilden.",
   },
   {
-    label: "Bestand & Vorgänge",
+    label: "Bestand & Ausleihe",
     href: "/features/bestand-ausleihe", icon: PackageCheck,
     description: "Bestand und Ausleihe verfolgen, Nachbestellung und Fertigung planen.",
   },
@@ -73,7 +73,7 @@ const featureItemsDe: DropdownItem[] = [
 const featureItemsEn: DropdownItem[] = [
   { label: "Photo & AI capture", href: "/features/erfassen", icon: Camera, description: "Remove backgrounds and draft titles and descriptions." },
   { label: "Structure inventory", href: "/features/strukturieren", icon: Shapes, description: "Model types, variants, options and relations." },
-  { label: "Stock & operations", href: "/features/bestand-ausleihe", icon: PackageCheck, description: "Track stock and loans, plan replenishment and production." },
+  { label: "Stock & lending", href: "/features/bestand-ausleihe", icon: PackageCheck, description: "Track stock and loans, plan replenishment and production." },
   ...stockNavigation("en"),
   { label: "Labels, printing & API", href: "/features/labels-api", icon: Printer, description: "Design labels, print locally or share a printer, and connect the API." },
   { label: "Locations & 3D spaces", href: "/features/orte-raeume", icon: MapPin, description: "Connect maps, rooms and storage locations." },
@@ -310,7 +310,7 @@ export function DesktopMarketingNavigation({
   const copy = locale === "de"
     ? {
         navigation: "Hauptnavigation",
-        features: "Funktion",
+        features: "Funktionen",
         allFeatures: "Alle Funktionen",
         featuresDescription: "Erfassen, wiederfinden und gemeinsam nutzen.",
         useCases: "Einsatzbereiche",
@@ -332,7 +332,7 @@ export function DesktopMarketingNavigation({
   return (
     <nav
       ref={navigationRef}
-      className="hidden items-center gap-3 xl:flex 2xl:gap-5"
+      className="hidden items-center gap-3 xl:flex 2xl:gap-4"
       aria-label={copy.navigation}
     >
       <DesktopDropdown
@@ -473,7 +473,7 @@ export function MobileMarketingNavigation({
         close: "Navigation schließen",
         open: "Navigation öffnen",
         mobile: "Mobile Navigation",
-        features: "Funktion",
+        features: "Funktionen",
         allFeatures: "Alle Funktionen",
         useCases: "Einsatzbereiche",
         allUseCases: "Alle Einsatzbereiche",

@@ -8,8 +8,8 @@ export function StockModuleLinks({ locale, previews = false }: { locale: Marketi
   return (
     <section className="border-b border-border py-12">
       <div className="site-shell">
-        <h2 className="site-eyebrow">{locale === "de" ? "Neu in Open Inventory" : "New in Open Inventory"}</h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-3">
+        <h2 className="sr-only">{locale === "de" ? "Inventur, Chargen und Wartung" : "Stocktaking, lots and maintenance"}</h2>
+        <div className="grid gap-8 md:grid-cols-3">
           {stockModules.map(({ slug, area, title, description, icon: Icon }) => (
             <Link key={slug} href={marketingHref(locale, `/features/${slug}`)} className="group min-w-0">
               {previews && (

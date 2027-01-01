@@ -92,3 +92,21 @@ device artwork.
 The source PNG files are kept at their original capture dimensions. Apart from
 the documented homepage crops, CSS supplies only the surrounding browser or
 device frame where a page design needs one.
+
+### Workshop and native app examples, 2027-01-01
+
+These unedited Playwright captures are from the read-only Werkstatt Nord
+[demo](https://demo.openinventory.polyxo.de/login?demo=1). The German (-de)
+and English (-en) interfaces use the same German sample data. The product
+images inside the records are the demo's existing AI illustrations.
+
+| File stem | Demo view | Viewport |
+| --- | --- | --- |
+| web-workshop | Inventory grid scrolled to show the first three complete cards | 1280 × 870 |
+| web-drill | Cordless drill, item overview | 1280 × 850 |
+| web-print | Print destinations and preview for the drill's 62 × 35 mm label | 1280 × 858 |
+| web-room | Workshop in 3D with the soldering station selected | 1590 × 922 |
+| web-forecast | Screws and cable ties in the stock forecast | 1280 × 850 (de), 1280 × 830 (en) |
+
+The Android app's original release screenshot, android-drill.png
+(1080 × 2400), shows the sample drill WERK-0042 in a separate demo dataset.

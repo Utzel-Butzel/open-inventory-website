@@ -50,6 +50,10 @@ export function MarketingLanguageSwitcher({
         <a
           key={item}
           href={localizedPath(pathname, item)}
+          onClick={event => {
+            // The same topic IDs are used in both languages.
+            if (pathname.includes("/features")) event.currentTarget.hash = window.location.hash;
+          }}
           hrefLang={item}
           aria-label={item === "de" ? "Deutsch" : "English"}
           title={item === "de" ? "Deutsch" : "English"}

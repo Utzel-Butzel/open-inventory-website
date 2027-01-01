@@ -16,7 +16,7 @@ import {
   marketingHref,
 } from "@/lib/marketing-i18n";
 import { getMarketingLocale } from "@/lib/marketing-locale";
-import { appHref, appStoreUrl, publicDemoUrl } from "@/lib/site-config";
+import { appHref, appStoreUrl, googlePlayUrl, publicDemoUrl } from "@/lib/site-config";
 
 const githubUrl = "https://github.com/Utzel-Butzel/inventory";
 
@@ -114,7 +114,7 @@ export async function MarketingFooter() {
     ? {
         home: "Open Inventory Startseite",
         intro: "Geräte, Material und gemeinsame Ausrüstung an einem Ort. Open Source, auf deinem eigenen Server.",
-        product: "Funktion",
+        product: "Produkt",
         features: "Funktionen",
         docs: "Dokumentation",
         api: "API-Referenz",
@@ -176,6 +176,7 @@ export async function MarketingFooter() {
               <Link href={href("/app")} className="w-fit transition-colors hover:text-foreground">Apps</Link>
               <Link href={href("/app#app-downloads")} className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "App-Downloads" : "App downloads"}</Link>
               <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "iPhone-App im App Store" : "iPhone app on the App Store"}</a>
+              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "Android-App bei Google Play" : "Android app on Google Play"}</a>
               <Link href={href("/open-source")} className="w-fit transition-colors hover:text-foreground">Open Source</Link>
               <Link href={href("/docs")} className="w-fit transition-colors hover:text-foreground">{copy.docs}</Link>
               <Link href={href("/api-docs")} className="w-fit transition-colors hover:text-foreground">{copy.api}</Link>

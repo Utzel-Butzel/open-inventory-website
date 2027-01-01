@@ -14,8 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const metadataBase = new URL(host ? `${protocol}://${host}` : fallback);
   const locale = requestHeaders.get(UI_LANGUAGE_HEADER) === "de" ? "de" : "en";
   const description = locale === "de"
-    ? "Open Inventory verbindet Gegenstände mit Standorten, Bestand, Einkauf, Verkauf, Ausleihe und Integrationen. Selbst hostbar, MIT-lizenziert und mit nativer iOS-App."
-    : "Open Inventory connects objects with locations, stock, purchasing, sales, lending, and integrations. Self-hostable, MIT licensed, and available with a native iOS app.";
+    ? "Open Inventory verbindet Gegenstände mit Standorten, Bestand, Einkauf, Verkauf, Ausleihe und Integrationen. Selbst hostbar, MIT-lizenziert und mit Apps für iPhone und Android."
+    : "Open Inventory connects objects with locations, stock, purchasing, sales, lending, and integrations. Self-hostable, MIT licensed, and available on iPhone and Android.";
   const title = locale === "de"
     ? "Open Inventory – Inventar für Werkstatt und Technik"
     : "Open Inventory – Inventory for workshops and technical teams";
@@ -86,7 +86,7 @@ export default async function RootLayout({
     : "en";
 
   return (
-    <html lang={language} suppressHydrationWarning>
+    <html lang={language} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

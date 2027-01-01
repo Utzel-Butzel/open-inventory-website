@@ -353,16 +353,16 @@ export const articles: BlogArticle[] = [
       {
         id: "scan-workflows",
         eyebrow: "Zwei Arten von Scan",
-        title: "Ressourcenlink und Scan-Ausführung sind getrennt",
+        title: "Was passiert beim Scannen?",
         paragraphs: [
-          "Ein Ressourcenetikett öffnet nur einen vorhandenen Datensatz. Konfigurierbare Scan-Workflows sind ein eigener Pfad: Sie lesen fremde Codes, extrahieren den relevanten Wert und können eine serialisierte Einheit nach einer Vorschau ändern.",
-          "Vor der Mutation zeigt der Server Ziel und Diff. Die Ausführung läuft mit Idempotency-Key in einer Transaktion zusammen mit Bestandsbewegung und Audit-Eintrag. Ist die Vorschau veraltet, muss sie neu geladen werden. Für einfache Ausleihe kann das Öffnen des Datensatzes trotzdem der kürzere Weg sein.",
+          "Der QR-Code auf dem Geräteetikett öffnet den Eintrag. Für eine Ausleihe prüfst du, ob die Seriennummer stimmt, und erfasst die Übergabe.",
+          "Für wiederkehrende Aufgaben kannst du einen Aktionsablauf einrichten. Beim Zusammenbau eines Bilderrahmens liest der Scanner etwa die Kennung der Platine. Du wählst die Rahmenfarbe und prüfst in der Vorschau, welche Teile verbraucht werden. Erst deine Bestätigung bucht die Montage.",
         ],
         bullets: [
-          "Der visuelle Browser-Scanner benötigt HTTPS oder localhost und eine Kamerafreigabe.",
-          "Alternativ kann ein QR-Foto hochgeladen oder der decodierte Inhalt eingefügt werden.",
-          "Ein Scan-Workflow arbeitet derzeit mit serialisiertem Inventar, weil er eine konkrete Einheit identifiziert.",
-          "Externe Codes sollten zunächst mit realen Exemplaren getestet werden; nicht jeder aufgedruckte Code enthält eine stabile, eindeutige Kennung.",
+          "Die Kamera im Browser braucht HTTPS oder localhost und eine Kamerafreigabe.",
+          "Alternativ kannst du ein QR-Foto hochladen oder den gelesenen Code einfügen.",
+          "Ein Ablauf kann einzelne Geräte ändern, Materialmengen buchen und nach erfolgreichem Abschluss einen Webhook senden.",
+          "Teste fremde Codes an mehreren Exemplaren. Manchmal tragen alle Geräte eines Modells denselben Barcode.",
         ],
       },
       {

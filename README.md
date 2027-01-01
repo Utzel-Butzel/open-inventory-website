@@ -64,13 +64,10 @@ npm run sync:openapi
 ## App downloads
 
 `components/marketing/app-downloads.tsx` provides the download block on `/app`.
-The homepage App Store badge, iPhone download and footer link use `appStoreUrl`
-in `lib/site-config.ts`. Only the Google Play badge remains disabled until its
-product page is available. The Android link points to the installable
-[Android preview](https://github.com/Utzel-Butzel/inventory/releases/tag/android-preview-2026-10-31)
-hosted as a GitHub release asset, keeping the APK out of the website repository.
-Replace that URL when publishing a new preview. The release includes a SHA-256
-checksum and build provenance; this initial APK is a debug-signed development build.
+The store badges, app downloads and footer links use `appStoreUrl` and
+`googlePlayUrl` in `lib/site-config.ts`. Both apps are available through their
+respective stores; Android requires Android 8.0 or later and iPhone requires iOS 17
+or later.
 
 ## Validation
 

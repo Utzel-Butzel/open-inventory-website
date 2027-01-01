@@ -3,6 +3,9 @@ const fallbackAppUrl = "http://localhost:3001";
 export const appStoreUrl =
   "https://apps.apple.com/us/app/open-inventory-by-polyxo/id6830115776";
 
+export const googlePlayUrl =
+  "https://play.google.com/store/apps/details?id=de.polyxo.openinventory";
+
 export const publicDemoUrl =
   "https://demo.openinventory.polyxo.de/login?demo=1";
 

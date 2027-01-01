@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : {
         title: "Alle Funktionen — Open Inventory",
         description:
-          "Entdecke professionelle Inventur, Chargenverwaltung, Wartung und Prüfungen sowie Ausleihe, Raumbuchung und Etikettendruck in Open Inventory.",
+          "Durchsuche die Funktionen von Open Inventory, von Fotoerfassung und Etikettendruck bis zu Ausleihe, Chargen, Wartung und Raumbuchung.",
         openGraphDescription:
           "Bestände zählen, Chargen verfolgen und Geräteprüfungen planen. Im Browser, auf dem iPhone und unter Android.",
       };

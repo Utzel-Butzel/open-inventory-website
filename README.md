@@ -92,9 +92,10 @@ reference uses `APP_URL` as its API server so requests target the application.
 ## Website design
 
 Shared colours and layout primitives live in `app/globals.css`: `site-shell`,
-`site-section`, `site-title`, `site-heading`, `site-eyebrow`, `site-button`,
+`site-section`, `site-title`, `site-heading`, `site-button`,
 `site-link` and `site-product-frame`. Use semantic colour tokens for surfaces
 that change with the theme; use `brand-inverse` for accents on fixed dark panels.
+Use single-colour headings, descriptive captions and plain lists for instructions. Reserve buttons for actions and keep informational links in the text.
 Homepage-specific composition lives in `app/page.module.css`.
 
 Product screenshots show the actual applications with demo data. Contextual

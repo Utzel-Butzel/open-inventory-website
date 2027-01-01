@@ -44,7 +44,7 @@ export function AiEntryDraft({ locale, animated = false }: { locale: MarketingLo
   return (
     <div ref={root} className={`${styles.draft} ${animated ? styles.animatedDraft : ""}`}>
       <div className={styles.draftHeading}>
-        <p className={styles.photoLabel}>{de ? "04 · Vorschlag für deinen Eintrag" : "04 · A draft for your record"}</p>
+        <p className={styles.photoLabel}>{de ? "Vorschlag für deinen Eintrag" : "A draft for your record"}</p>
         {animated && <button type="button" className={styles.replayDraft} onClick={() => setCount(0)} aria-label={de ? "Schreibanimation wiederholen" : "Replay typing animation"} title={de ? "Noch einmal schreiben" : "Type again"}><RotateCcw size={14} aria-hidden="true" /></button>}
       </div>
       <dl>

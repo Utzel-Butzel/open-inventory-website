@@ -294,17 +294,8 @@ button:not(:disabled),
 }
 
 .site-section {
-  padding-block: clamp(64px, 8vw, 112px);
+  padding-block: clamp(44px, 6vw, 84px);
   border-bottom: 1px solid var(--color-border);
-}
-
-.site-eyebrow {
-  color: var(--color-brand);
-  font-size: 11px;
-  line-height: 1.5;
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .site-title,
@@ -314,8 +305,8 @@ button:not(:disabled),
   text-wrap: balance;
 }
 
-.site-title { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.06; }
-.site-heading { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.12; }
+.site-title { font-size: clamp(36px, 4.7vw, 62px); line-height: 1.06; }
+.site-heading { font-size: clamp(28px, 3.1vw, 42px); line-height: 1.12; }
 
 .site-button {
   display: inline-flex;
@@ -360,13 +351,31 @@ button:not(:disabled),
 .site-product-frame {
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--color-surface);
-  box-shadow: 0 8px 32px rgb(20 24 20 / 0.05);
 }
 
 main[id] { scroll-margin-top: 88px; }
-main h1, main h2, main h3 { text-wrap: balance; }
+main :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+main :is(p, dd, dt, li) { overflow-wrap: break-word; }
+main :is(p, dd) { text-wrap: pretty; }
+.site-rows > * {
+  display: grid;
+  gap: 6px 40px;
+  padding-block: 20px;
+  border-top: 1px solid var(--color-border);
+}
+.site-rows :is(h3, dt) { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.site-rows :is(p, dd) { max-width: 68ch; color: var(--color-muted-strong); line-height: 1.7; }
+.site-steps { list-style: decimal; padding-left: 1.35rem; }
+.site-steps li { padding-left: 8px; }
+.site-steps li + li { margin-top: 24px; }
+.site-steps li::marker { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.site-steps h3 { font-weight: 600; }
+.site-steps p { margin-top: 6px; color: var(--color-muted-strong); line-height: 1.7; }
+@media (min-width: 768px) {
+  .site-rows > * { grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); }
+}
 summary { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {

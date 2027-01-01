@@ -282,9 +282,8 @@ export function BusinessFlow({ locale }: { locale: MarketingLocale }) {
         {current[locale][1]}
       </p>
       <div className="mt-8 hidden grid-cols-5 gap-6 xl:grid" aria-hidden="true">
-        {labels.map((phase, index) => (
+        {labels.map(phase => (
           <div key={phase} className="flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold">
-            <span className="font-mono text-xs font-normal text-brand">{String(index + 1).padStart(2, "0")}</span>
             {phase}
           </div>
         ))}

@@ -231,7 +231,7 @@ function DesktopDropdown({
                 onClick={onClose}
                 className="group flex min-h-[86px] items-start gap-3 rounded-md p-3 transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-border"
               >
-                <item.icon className="mt-1 size-5 shrink-0 text-brand" strokeWidth={1.7} aria-hidden="true" />
+                <item.icon className="mt-1 size-5 shrink-0 text-muted" strokeWidth={1.7} aria-hidden="true" />
                 <span className="min-w-0 pt-0.5">
                   <span className="block text-[13px] font-semibold text-foreground">
                     {item.label}
@@ -573,9 +573,9 @@ export function MobileMarketingNavigation({
           target="_blank"
           rel="noreferrer"
           onClick={closeNavigation}
-          className="site-button site-button-secondary mb-3 w-full"
+          className="mb-3 flex w-full items-center gap-3 px-3 py-2 text-sm hover:text-brand"
         >
-          <Github aria-hidden="true" />GitHub
+          <Github size={16} aria-hidden="true" />GitHub
           <ArrowUpRight className="ml-auto size-4" aria-hidden="true" />
         </a>
         <MobileAccordion

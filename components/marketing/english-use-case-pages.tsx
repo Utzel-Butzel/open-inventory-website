@@ -1,30 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
-import {
-  ArrowRight,
-  Boxes,
-  Camera,
-  Check,
-  Container,
-  Github,
-  ScanLine,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
-
-import {
-  MarketingFooter,
-  MarketingHeader,
-} from "@/components/marketing/site-chrome";
-import { marketingHref } from "@/lib/marketing-i18n";
 import {
   useCases as germanUseCases,
   type UseCase,
 } from "@/app/use-cases/use-cases";
-
-const githubUrl = "https://github.com/Utzel-Butzel/inventory";
-const enHref = (path: string) => marketingHref("en", path);
 
 export type EnglishUseCaseSlug =
   | "makerspace"
@@ -39,7 +16,6 @@ export type EnglishUseCaseSlug =
 type EnglishUseCaseCopy = Pick<
   UseCase,
   | "name"
-  | "eyebrow"
   | "title"
   | "cardCopy"
   | "description"
@@ -60,10 +36,9 @@ type EnglishUseCaseCopy = Pick<
 const englishCopyBySlug = {
   makerspace: {
     name: "Makerspace",
-    eyebrow: "Makerspace · Konglomerat e.V.",
     title: "What’s in the Rosenwerk?",
     cardCopy:
-      "Konglomerat e.V.: finding tools and equipment across shared workshops.",
+      "How members of Konglomerat e.V. find tools across the different workshops in their makerspace.",
     description:
       "At Konglomerat e.V.’s Rosenwerk in Dresden, people work with wood, textiles and electronics, among other things. New arrivals don’t know every machine or where it belongs. That problem helped inspire Open Inventory.",
     imageAlt:
@@ -147,10 +122,9 @@ const englishCopyBySlug = {
   },
   familie: {
     name: "Family",
-    eyebrow: "Household and shared belongings",
     title: "Know what you own and which box it is in.",
     cardCopy:
-      "Document boxes, rooms, manuals, and warranties without turning a household inventory into permanent spreadsheet work.",
+      "Label each box so everyone in the family can find the camping gear in the basement.",
     description:
       "Photograph what you pack and add the box and storage location. Later, search for the camping stove without opening every box. You can also keep track of things you lend out.",
     imageAlt:
@@ -249,10 +223,9 @@ const englishCopyBySlug = {
   },
   startup: {
     name: "Startup",
-    eyebrow: "Hardware startup · paperlesspaper",
     title: "Enough parts for the next batch of picture frames?",
     cardCopy:
-      "paperlesspaper: tracking parts for E-Paper picture frames and knowing when to reorder.",
+      "At paperlesspaper, the number of displays and circuit boards in stock determines how many frames we can build next.",
     description:
       "At paperlesspaper, we build E-Paper picture frames using displays, circuit boards and enclosure parts. We needed to know how many parts were left and when to reorder. That need also helped shape Open Inventory.",
     imageAlt:
@@ -320,10 +293,9 @@ const englishCopyBySlug = {
   },
   verein: {
     name: "Club and lending group",
-    eyebrow: "Shared material and volunteers",
     title: "Make lending understandable when responsibilities rotate.",
     cardCopy:
-      "Catalogue shared equipment, document issues and returns, and split permissions between members and maintainers.",
+      "Who borrowed the wireless microphone, and will it be back in time for the next event?",
     description:
       "For the next event you need a gazebo, cables and microphones. Check what is in club storage, reserve the equipment and record who takes it.",
     imageAlt:
@@ -411,10 +383,9 @@ const englishCopyBySlug = {
   },
   sammlung: {
     name: "Collection",
-    eyebrow: "Objects and documented provenance",
     title: "Keep images, provenance, and physical location connected.",
     cardCopy:
-      "Document objects with ordered media, custom fields, relationships, locations, translations, and portable data access.",
+      "Record the origin, condition and location of each piece alongside photos and documents.",
     description:
       "A collection piece needs more than a name and a photo. Keep its provenance, purchase date, condition and location together, even when it moves to another display case.",
     imageAlt:
@@ -517,7 +488,6 @@ const englishCopyBySlug = {
   },
   schule: {
     name: "School",
-    eyebrow: "Loan devices and specialist rooms",
     title: "Manage shared devices without slowing down a lesson.",
     cardCopy:
       "Capture tablets, experiment kits, and room equipment, then record lending and recurring inventory checks.",
@@ -608,7 +578,6 @@ const englishCopyBySlug = {
   },
   handwerk: {
     name: "Trades",
-    eyebrow: "Vehicles and job sites",
     title: "Record tools where they are actually being used.",
     cardCopy:
       "Find tools in the van, record parts used and plan replenishment for storage.",
@@ -693,7 +662,6 @@ const englishCopyBySlug = {
   },
   labor: {
     name: "Lab",
-    eyebrow: "Test equipment and prototyping",
     title: "Find test equipment, parts, and experimental assemblies again.",
     cardCopy:
       "Organise instruments, components, and prototype parts with serial data, locations, relationships, and an open API.",
@@ -815,411 +783,4 @@ export const englishUseCases: UseCase[] = germanUseCases.map((useCase) => {
 
 export function getEnglishUseCase(slug: string) {
   return englishUseCases.find((useCase) => useCase.slug === slug);
-}
-
-const cardSpans = [
-  "md:col-span-2 lg:col-span-7",
-  "md:col-span-1 lg:col-span-5",
-  "md:col-span-1 lg:col-span-4",
-  "md:col-span-1 lg:col-span-4",
-  "md:col-span-1 lg:col-span-4",
-  "md:col-span-1 lg:col-span-4",
-  "md:col-span-1 lg:col-span-4",
-  "md:col-span-2 lg:col-span-4",
-];
-
-type EnglishOverviewPhoto = {
-  src: string;
-  alt: string;
-  objectPosition?: string;
-};
-
-type EnglishOverviewGalleryItem = EnglishOverviewPhoto & {
-  caption: string;
-  kind: "photo" | "capture";
-  layout: string;
-  sizes: string;
-};
-
-const englishOverviewPhotographyBySlug: Record<string, EnglishOverviewPhoto> = {
-  makerspace: {
-    src: "/marketing/photography/workshop-team.webp",
-    alt: "A team working together at a real workshop bench",
-  },
-  familie: {
-    src: "/marketing/photography/home-labels.webp",
-    alt: "A man checking printed labels on moving boxes",
-  },
-  startup: {
-    src: "/marketing/photography/office-device-audit.webp",
-    alt: "A laptop, smartphone, payment terminal, calculator, and documents on a real office desk",
-  },
-  verein: {
-    src: "/marketing/photography/parts-storage-bins.webp",
-    alt: "Sorted small-parts containers in a real workshop",
-  },
-  sammlung: {
-    src: "/marketing/photography/camera-collection.webp",
-    alt: "Several cameras arranged on a real collection shelf",
-    objectPosition: "50% 42%",
-  },
-  schule: {
-    src: "/marketing/photography/school-tablet-cart.webp",
-    alt: "Several tablets on desks in a real classroom",
-    objectPosition: "50% 35%",
-  },
-  handwerk: {
-    src: "/marketing/photography/trades-tool-case.webp",
-    alt: "A person opening or closing a robust tool case",
-  },
-  labor: {
-    src: "/marketing/photography/lab-pipette.webp",
-    alt: "A person using a pipette at a real laboratory bench",
-  },
-};
-
-const englishOverviewGallery: EnglishOverviewGalleryItem[] = [
-  {
-    src: "/marketing/photography/electronics-soldering.webp",
-    alt: "A real electronics workbench with a soldering iron and circuit board",
-    caption: "Electronics workbench",
-    kind: "photo",
-    layout:
-      "min-h-[420px] sm:col-span-2 lg:col-span-7 lg:row-span-2 lg:min-h-0",
-    sizes: "(max-width: 1024px) 100vw, 58vw",
-  },
-  {
-    src: "/marketing/screenshots/web-batch.png",
-    alt: "Direct capture of batch entry in the Open Inventory web application with demo content",
-    caption: "Batch entry in the web application",
-    kind: "capture",
-    layout:
-      "min-h-[300px] sm:col-span-2 lg:col-span-5 lg:min-h-0",
-    sizes: "(max-width: 1024px) 100vw, 42vw",
-  },
-  {
-    src: "/marketing/photography/parcel-inspection.webp",
-    alt: "A person checking parcels in a real warehouse setting",
-    caption: "Parcel inspection in a warehouse",
-    kind: "photo",
-    layout: "min-h-[280px] lg:col-span-5 lg:min-h-0",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw",
-  },
-  {
-    src: "/marketing/screenshots/web-item-detail.png",
-    alt: "Direct capture of an inventory detail page in the Open Inventory web application with demo content",
-    caption: "Inventory detail with stock and location",
-    kind: "capture",
-    layout:
-      "min-h-[360px] sm:col-span-2 lg:col-span-8 lg:row-span-2 lg:min-h-0",
-    sizes: "(max-width: 1024px) 100vw, 67vw",
-  },
-  {
-    src: "/marketing/photography/service-van-tools.webp",
-    alt: "Tools arranged inside a real service vehicle",
-    caption: "Tools in a service vehicle",
-    kind: "photo",
-    layout: "min-h-[280px] lg:col-span-4 lg:min-h-0",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw",
-    objectPosition: "50% 52%",
-  },
-  {
-    src: "/marketing/photography/parts-storage-bins.webp",
-    alt: "Sorting boxes containing screws, nails, and wall plugs in a real workshop",
-    caption: "Organised parts storage",
-    kind: "photo",
-    layout: "min-h-[280px] lg:col-span-4 lg:min-h-0",
-    sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 34vw",
-  },
-];
-
-function EnglishOverviewVisual({ useCase }: { useCase: UseCase }) {
-  const photo = englishOverviewPhotographyBySlug[useCase.slug];
-
-  return (
-    <>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 700px"
-        className="object-cover transition duration-700 group-hover:scale-[1.025]"
-        style={
-          photo.objectPosition
-            ? { objectPosition: photo.objectPosition }
-            : undefined
-        }
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
-    </>
-  );
-}
-
-export function EnglishUseCasesPage() {
-  return (
-    <div className="min-h-dvh bg-background text-foreground">
-      <MarketingHeader />
-
-      <main id="main-content">
-        <section className="relative overflow-hidden border-b border-border">
-
-          <div className="site-shell relative pb-20 pt-16 sm:pb-28 sm:pt-24">
-            <div className="grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:items-end">
-              <div className="max-w-4xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                  For physical inventory that is actually used
-                </p>
-                <h1 className="site-title mt-5">
-                  Capture quickly.
-                  <span className="block text-brand">Keep the model explicit.</span>
-                </h1>
-                <p className="mt-7 max-w-[760px] text-[17px] leading-7 text-muted sm:text-[20px] sm:leading-8">
-                  Eight examples of how the same open inventory system can model
-                  tools, household objects, company assets, lending equipment,
-                  collections, school devices, vehicle stock, and lab hardware.
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-border bg-surface/90 p-5 shadow-[var(--shadow-md)] backdrop-blur sm:p-6">
-                <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-4">
-                  {[
-                    [Camera, "Capture at the object", "photos and codes reduce later transcription"],
-                    [Boxes, "Choose the stock model", "quantity and serial tracking stay distinct"],
-                    [ShieldCheck, "Operate it yourself", "MIT-licensed code, Docker, PostgreSQL, and OpenAPI"],
-                  ].map(([Icon, title, copy]) => {
-                    const ItemIcon = Icon as typeof Camera;
-                    return (
-                      <div key={title as string} className="contents">
-                        <span className="grid size-10 place-items-center rounded-2xl bg-brand-soft text-brand">
-                          <ItemIcon className="size-[18px]" aria-hidden="true" />
-                        </span>
-                        <div className="pt-0.5">
-                          <p className="text-sm font-semibold">{title as string}</p>
-                          <p className="mt-0.5 text-xs leading-5 text-muted">{copy as string}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="overflow-hidden bg-[#121318] py-20 text-white sm:py-28">
-          <div className="site-shell">
-            <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-inverse">
-                  Real-world views
-                </p>
-                <h2 className="mt-4 text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[60px]">
-                  Physical context. Actual interface.
-                </h2>
-              </div>
-              <div className="lg:justify-self-end">
-                <p className="max-w-xl text-[16px] leading-7 text-white/60 sm:text-[18px]">
-                  The photographs show real working environments. The interface
-                  images are direct captures from the running web application
-                  with purpose-made demo content — no generated scenes and no
-                  recreated mockups.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/70">
-                    Real photography
-                  </span>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/70">
-                    Real capture · demo content
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-12 grid grid-flow-dense gap-4 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-12">
-              {englishOverviewGallery.map((item) => (
-                <figure
-                  key={item.src}
-                  className={`group relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[#1b1c22] shadow-[var(--shadow-md)] ${item.layout}`}
-                >
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes={item.sizes}
-                    className={`transition duration-700 group-hover:scale-[1.015] ${
-                      item.kind === "photo"
-                        ? "object-cover"
-                        : "bg-[#eef0f3] object-contain p-2 sm:p-3"
-                    }`}
-                    style={
-                      item.objectPosition
-                        ? { objectPosition: item.objectPosition }
-                        : undefined
-                    }
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/10" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                    {item.kind === "photo"
-                      ? "Real photography"
-                      : "Real capture · demo content"}
-                  </span>
-                  <figcaption className="absolute inset-x-5 bottom-5 text-sm font-semibold text-white">
-                    {item.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 sm:py-28">
-          <div className="site-shell">
-            <div className="max-w-3xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                Eight concrete operating contexts
-              </p>
-              <h2 className="mt-4 text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[60px]">
-                One codebase, different inventory rules.
-              </h2>
-              <p className="mt-5 text-[16px] leading-7 text-muted sm:text-[18px]">
-                Each page describes data choices, a capture workflow, relevant
-                features, iPhone use, and the limits of the use case. The
-                examples use mock data and do not imply a separate industry edition.
-              </p>
-            </div>
-
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
-              {englishUseCases.map((useCase, index) => (
-                <Link
-                  key={useCase.slug}
-                  href={enHref(`/use-cases/${useCase.slug}`)}
-                  className={`group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition duration-300 hover:border-border-strong hover:shadow-[var(--shadow-md)] ${cardSpans[index]}`}
-                >
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <EnglishOverviewVisual useCase={useCase} />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-                      Real photography
-                    </span>
-                    <span className="absolute bottom-4 left-4 right-4 text-[9px] font-semibold uppercase tracking-[0.15em] text-white/85">
-                      {useCase.eyebrow}
-                    </span>
-                  </div>
-                  <div className="p-6 sm:p-7">
-                    <div className="flex items-center justify-between gap-4">
-                      <h3 className="text-[28px] font-semibold tracking-[-0.035em]">
-                        {useCase.name}
-                      </h3>
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-muted transition group-hover:border-brand-border group-hover:bg-brand-soft group-hover:text-brand">
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                      </span>
-                    </div>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
-                      {useCase.cardCopy}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-y border-border bg-surface-subtle py-20 sm:py-28">
-          <div className="site-shell">
-            <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-                  Shared technical basis
-                </p>
-                <h2 className="mt-4 text-[40px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[54px]">
-                  Start with capture. Add structure when it earns its place.
-                </h2>
-                <p className="mt-5 text-[16px] leading-7 text-muted">
-                  Camera capture lowers the cost of the first record. Typed
-                  fields, stock transactions, assignments, labels, and APIs are
-                  available when the workflow needs more precision.
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  {
-                    icon: Sparkles,
-                    title: "Reviewable assistance",
-                    copy: "Image analysis can propose titles, descriptions, types, and tags. A user reviews the result before relying on it.",
-                  },
-                  {
-                    icon: ScanLine,
-                    title: "Codes and transaction history",
-                    copy: "QR, barcodes, quantity stock, serialised units, and dated movements resolve to the same inventory model.",
-                  },
-                  {
-                    icon: Smartphone,
-                    title: "Native iOS client",
-                    copy: "The SwiftUI app covers camera capture, lookup, scanning, stock operations, and optional RoomPlan workflows.",
-                  },
-                  {
-                    icon: Github,
-                    title: "MIT Open Source",
-                    copy: "Application code, iOS source, migrations, and OpenAPI live in the repository. Docker runs them on infrastructure you control.",
-                  },
-                ].map((feature) => {
-                  const Icon = feature.icon;
-                  return (
-                    <article key={feature.title} className="rounded-2xl border border-border bg-surface p-6">
-                      <span className="grid size-11 place-items-center rounded-2xl bg-brand-soft text-brand">
-                        <Icon className="size-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="mt-8 text-xl font-semibold tracking-[-0.035em]">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-6 text-muted">{feature.copy}</p>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="overflow-hidden bg-[#121318] py-20 text-white sm:py-28">
-          <div className="site-shell">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
-              <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-                <div className="max-w-3xl">
-                  <div className="flex flex-wrap gap-2">
-                    {["MIT licensed", "Self-hosted", "No industry-specific black box"].map((item) => (
-                      <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-semibold text-white/65">
-                        <Check className="size-3 text-brand-inverse" aria-hidden="true" />
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                  <h2 className="mt-6 text-[42px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[62px]">
-                    Your records, your server, and inspectable code.
-                  </h2>
-                  <p className="mt-5 max-w-2xl text-[16px] leading-7 text-white/65">
-                    Clone the repository, run the Docker stack, inspect the API
-                    contract, and decide which optional external services are
-                    appropriate for your installation.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                  <Link href={enHref("/docs#docker")} className="site-button site-button-primary">
-                    <Container className="size-4" aria-hidden="true" />
-                    Start with Docker
-                  </Link>
-                  <a href={githubUrl} target="_blank" rel="noreferrer" className="site-button site-button-secondary">
-                    <Github className="size-4" aria-hidden="true" />
-                    Browse the code
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <MarketingFooter />
-    </div>
-  );
 }

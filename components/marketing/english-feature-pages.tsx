@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 import {
   featureIOSCaptures,
@@ -35,7 +35,6 @@ export type EnglishFeatureCopy = Omit<
 const englishFeatureCopy = {
   erfassen: {
     menuTitle: "Capture",
-    eyebrow: "01 · Capture",
     title: "Capture inventory from photos",
     intro: "Photograph an item and its model label. If you enable AI, it suggests a title, description and tags.",
     description: "Capture a batch of items, scan documents with text recognition and review optional AI suggestions for model details and quantities.",
@@ -66,7 +65,6 @@ const englishFeatureCopy = {
       },
     ],
     example: {
-      eyebrow: "Example · Workshop shelf",
       title: "Twelve objects with one shared location",
       copy: "Choose “Tool” and “Shelf B2” for all twelve items. Photograph each tool separately, then add serial numbers for the power tools.",
       facts: [
@@ -137,7 +135,6 @@ const englishFeatureCopy = {
   },
   strukturieren: {
     menuTitle: "Organise inventory",
-    eyebrow: "02 · Structure",
     title: "Custom fields, variants and relationships",
     intro: "Record which case holds a camera and which lenses fit it. Link the records to go directly from the camera to its accessories.",
     description: "Define inventory types, manage variants, link accessories and save filtered views for your team.",
@@ -168,7 +165,6 @@ const englishFeatureCopy = {
       },
     ],
     example: {
-      eyebrow: "Example · Equipment catalog",
       title: "When is the multimeter due for calibration?",
       copy: "Record the next calibration date and the person responsible. Link the case and test leads so your team can find the complete kit.",
       facts: [
@@ -240,7 +236,6 @@ const englishFeatureCopy = {
   },
   "bestand-ausleihe": {
     menuTitle: "Stock and lending",
-    eyebrow: "03 · Stock and lending",
     title: "Stock, loans and orders",
     intro:
       "Record deliveries, consumption and loans. The history shows when stock changed and what was issued or returned.",
@@ -271,7 +266,6 @@ const englishFeatureCopy = {
       },
     ],
     example: {
-      eyebrow: "Example · Makerspace",
       title: "Count screws, track oscilloscopes individually",
       copy: "M4 screws are stored as a quantity per shelf. Each oscilloscope has its own code, state and location and can be assigned to a person.",
       facts: [
@@ -355,7 +349,6 @@ const englishFeatureCopy = {
   },
   "labels-api": {
     menuTitle: "Labels, printing and API",
-    eyebrow: "04 · Labels and integrations",
     title: "Labels, imports and integrations",
     intro: "A QR code on a case leads to its equipment record. Choose what appears on the label and which actions a scan prepares.",
     description: "Design QR labels, share printers, connect WooCommerce or integrate your own systems through the REST API.",
@@ -375,7 +368,6 @@ const englishFeatureCopy = {
       { title: "Scan and continue", copy: "Open the record by scanning, review the operation and confirm the stock action." },
     ],
     example: {
-      eyebrow: "Example · Tool issue",
       title: "Which case is going out?",
       copy: "Scan the label on the tool case. Check that the code TOOL-0042 matches the order before confirming the issue.",
       facts: [
@@ -463,7 +455,6 @@ const englishFeatureCopy = {
   },
   "orte-raeume": {
     menuTitle: "Locations, maps and rooms",
-    eyebrow: "05 · Locations and rooms",
     title: "Storage locations, maps and 3D rooms",
     intro: "A location can be as simple as “Cabinet 3, shelf B”. On a larger site, maps and room plans can help you get there.",
     description: "Mark storage areas on the map, assign devices to a room and edit room scans in 3D.",
@@ -493,7 +484,6 @@ const englishFeatureCopy = {
       },
     ],
     example: {
-      eyebrow: "Example · Location chain",
       title: "Site, building, room, cabinet",
       copy: "The map leads to the north building. The instrument record gives you the exact location in the electronics lab, down to cabinet 3 and shelf B.",
       facts: [
@@ -553,7 +543,6 @@ const englishFeatureCopy = {
   },
   "betrieb-sicherheit": {
     menuTitle: "Hosting and access",
-    eyebrow: "06 · Hosting and access",
     title: "Hosting, teams and access controls",
     intro: "Run Open Inventory on your server. Decide who can record stock movements, see prices and manage access in each organisation.",
     description: "Set up the server with Docker Compose, manage roles and single sign-on, choose notifications and limit AI spending.",
@@ -583,7 +572,6 @@ const englishFeatureCopy = {
       },
     ],
     example: {
-      eyebrow: "Example · Self-hosted instance",
       title: "What is stored on your server",
       copy: "The web app and API run in a container. PostgreSQL stores the records and a separate volume holds uploads. You can connect external sign-in, AI and storage services as needed.",
       facts: [
@@ -653,7 +641,6 @@ const englishFeatureCopy = {
   },
   raumbuchung: {
     menuTitle: "Room booking",
-    eyebrow: "07 · Room booking",
     title: "Book rooms and workspaces",
     intro: "Find a free room with the equipment you need. Book it now, schedule it for later or reserve a recurring slot. A Paperless Paper e-paper sign at the door shows when the room will be free again.",
     description: "Room booking with availability search, floor plans, recurring meetings, check-in, Google and Microsoft calendars, usage reports and Paperless Paper room signs.",
@@ -725,7 +712,6 @@ const englishFeatureCopy = {
       { title: "Set the refresh behaviour", copy: "Optionally pair the display with a one-time code for content push. A booking change then requests a new image. A sleeping frame retrieves it on its next refresh. Settings show delivery status for each frame." },
     ],
     example: {
-      eyebrow: "Example · Meeting room",
       title: "Studio time on the second Tuesday of each month",
       copy: "The design team needs six seats and a screen, so it books a monthly slot in the studio. When extra guests join for a workshop, the organiser moves just that meeting to a larger room.",
       facts: [{ label: "Search", value: "6 seats · Screen" }, { label: "Repeat", value: "Second Tuesday" }, { label: "Room change", value: "One meeting" }],
@@ -764,7 +750,7 @@ export function localizedFeature(locale: MarketingLocale, group: FeatureGroup) {
   };
 }
 
-function FeatureActions({ locale, slug }: { locale: MarketingLocale; slug?: FeatureSlug }) {
+function FeatureDemo({ locale, slug }: { locale: MarketingLocale; slug: FeatureSlug }) {
   const stockModule = stockModules.find((item) => item.slug === slug);
   const demo = new URL(publicDemoUrl);
   const areas: Partial<Record<FeatureSlug, string>> = {
@@ -773,18 +759,14 @@ function FeatureActions({ locale, slug }: { locale: MarketingLocale; slug?: Feat
     "labels-api": "labels",
     "orte-raeume": "spaces",
   };
-  const area = stockModule ? `stock/${stockModule.area}` : slug && areas[slug];
+  const area = stockModule ? `stock/${stockModule.area}` : areas[slug];
   if (area) demo.searchParams.set("callbackUrl", `/demo/${area}`);
+  if (!area) return null;
   return (
-    <div className="mt-8 flex flex-wrap gap-3">
-      <a href={demo.href} className="site-button site-button-primary">
-        {locale === "de" ? "Live-Demo öffnen" : "Open live demo"}
-        <ArrowUpRight className="size-4" aria-hidden="true" />
-      </a>
-      <Link href={marketingHref(locale, "/docs#docker")} className="site-button site-button-secondary">
-        {locale === "de" ? "Selbst hosten" : "Self-host"}
-      </Link>
-    </div>
+    <a href={demo.href} className="site-link mt-6">
+      {locale === "de" ? "In der Demo ansehen" : "View in the demo"}
+      <ArrowUpRight aria-hidden="true" />
+    </a>
   );
 }
 
@@ -809,7 +791,7 @@ export function FeatureOverviewPage({ locale }: { locale: MarketingLocale }) {
           })} />
         </div>
 
-        <section className="site-section border-y border-border bg-surface">
+        <section className="site-section bg-surface">
           <div className="site-shell">
             <details className="group">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 pr-1 [&::-webkit-details-marker]:hidden">
@@ -824,16 +806,6 @@ export function FeatureOverviewPage({ locale }: { locale: MarketingLocale }) {
           </div>
         </section>
 
-        <section className="site-section">
-          <div className="site-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-2xl">
-              <h2 className="site-heading mt-4">{de ? "Open Inventory selbst betreiben" : "Host Open Inventory on your server"}</h2>
-              <p className="mt-5 text-base leading-7 text-muted">{de ? "Web-App, mobile Apps und API sind MIT-lizenziert. Für den eigenen Betrieb findest du die Installation, Konfiguration und Hinweise zu Backups in der Dokumentation." : "The web app, mobile apps and API are MIT-licensed. The documentation covers installation, configuration and backups for your own instance."}</p>
-              <Link href={href("/open-source")} className="site-link mt-6 inline-flex items-center gap-2">{de ? "Mehr zum offenen Projekt" : "About the open-source project"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
-            </div>
-            <FeatureActions locale={locale} />
-          </div>
-        </section>
       </main>
       <MarketingFooter />
     </div>
@@ -848,8 +820,6 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
   const de = locale === "de";
   const copy = localizedFeature(locale, group);
   const href = (path: string) => marketingHref(locale, path);
-  const nextGroup = featureGroups[(featureGroups.findIndex((item) => item.slug === group.slug) + 1) % featureGroups.length];
-  const nextCopy = localizedFeature(locale, nextGroup);
   const iosCapture = featureIOSCaptures[group.slug];
 
   return (
@@ -859,66 +829,18 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
         <section className="border-b border-border pb-16 pt-8 sm:pb-24 sm:pt-10">
           <div className="site-shell">
             <Link href={href(`/features#${group.slug}`)} className="site-link inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" aria-hidden="true" />{de ? "Alle Funktionen" : "All features"}</Link>
-            <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.78fr_1.22fr]">
               <div>
-                <p className="site-eyebrow">{copy.eyebrow}</p>
-                <h1 className="site-title mt-5 hyphens-auto [overflow-wrap:anywhere] lg:!text-[clamp(44px,4vw,58px)]">{copy.title}</h1>
+                <h1 className="site-title hyphens-auto [overflow-wrap:anywhere] lg:!text-[clamp(44px,4vw,58px)]">{copy.title}</h1>
                 <p className="mt-6 text-lg leading-8 text-muted">{copy.intro}</p>
-                <FeatureActions locale={locale} slug={group.slug} />
+                <FeatureDemo locale={locale} slug={group.slug} />
               </div>
               <ProductCapture locale={locale} width={1440} height={960} {...copy.screenshot} eager />
             </div>
           </div>
         </section>
 
-        {group.slug === "bestand-ausleihe" && <StockModuleLinks locale={locale} previews />}
-
         {group.slug === "labels-api" && <RealWorldLabels locale={locale} printingLink />}
-        <section className="site-section border-y border-border bg-surface">
-          <div className="site-shell">
-            <p className="site-eyebrow">{de ? "Funktionen im Detail" : "Features in detail"}</p>
-            <h2 className="site-heading mt-4">{copy.menuTitle}</h2>
-            <div className="mt-10 grid gap-x-10 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
-              {copy.items.map((item, index) => {
-                const Icon = group.items[index]?.icon;
-                return <article key={item.id} id={item.id} className="scroll-mt-28 border-t border-border pt-5 target:border-brand target:bg-brand-soft target:shadow-[0_0_0_12px_var(--color-brand-soft)]">
-                  {Icon && <Icon className="size-6 text-brand" strokeWidth={1.6} aria-hidden="true" />}
-                  <h3 className="mt-4 text-xl font-semibold leading-7">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-6 text-muted-strong">{item.copy}</p>
-                  {item.id === "mcp" && (
-                    <a href={technicalDocsHref("mcp")} className="site-link mt-4">
-                      {de ? "MCP einrichten" : "Set up MCP"}<ArrowUpRight aria-hidden="true" />
-                    </a>
-                  )}
-                </article>;
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="site-section">
-          <div className="site-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <p className="site-eyebrow">{de ? "Schritt für Schritt" : "Step by step"}</p>
-              <h2 className="site-heading mt-4">{copy.workflowTitle}</h2>
-              <p className="mt-5 text-base leading-7 text-muted">{copy.workflowIntro}</p>
-              {group.slug === "labels-api" && <Link href={href("/docs#printing")} className="site-link mt-5 inline-block">{de ? "Drucker einrichten und erste Etiketten drucken →" : "Set up a printer and print your first labels →"}</Link>}
-            </div>
-            <ol className="divide-y divide-border border-y border-border">
-              {copy.workflow.map((step, index) => <li key={step.title} className="flex gap-5 py-6"><span className="pt-1 font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</span><div><h3 className="text-lg font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-7 text-muted">{step.copy}</p></div></li>)}
-            </ol>
-          </div>
-          <div className="site-shell mt-14">
-            <aside className="rounded-xl border border-border bg-surface-muted p-6 sm:p-10">
-              <p className="site-eyebrow">{copy.example.eyebrow}</p>
-              <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:gap-14">
-                <div><h3 className="text-2xl font-semibold leading-8">{copy.example.title}</h3><p className="mt-3 text-base leading-7 text-muted">{copy.example.copy}</p></div>
-                <dl className="grid content-start gap-5 sm:grid-cols-3">{copy.example.facts.map((fact) => <div key={fact.label} className="border-t border-border-strong pt-4"><dt className="text-xs leading-5 text-muted">{fact.label}</dt><dd className="mt-2 text-sm font-semibold leading-6">{fact.value}</dd></div>)}</dl>
-              </div>
-            </aside>
-          </div>
-        </section>
-
         {group.slug === "erfassen" && (
           <section className="site-section bg-surface" id="ki-werkzeuge">
             <div className="site-shell grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr]">
@@ -933,8 +855,23 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
           </section>
         )}
 
+        <section className="site-section">
+          <div className="site-shell grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+            <div>
+              <h2 className="site-heading">{copy.workflowTitle}</h2>
+              <p className="mt-5 max-w-xl leading-7 text-muted-strong">{copy.workflowIntro}</p>
+              {group.slug === "betrieb-sicherheit" && <Link href={href("/docs#hosting")} className="site-link mt-5">{de ? "Zur Installation" : "Installation guide"}</Link>}
+            </div>
+            <ol className="site-steps">
+              {copy.workflow.map(step => (
+                <li key={step.title}><h3>{step.title}</h3><p>{step.copy}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {group.slug === "raumbuchung" ? (
-          <section className="site-section border-y border-border bg-surface">
+          <section className="site-section bg-surface">
             <div className="site-shell grid items-center gap-12 lg:grid-cols-2">
               <figure>
                 <div className="site-product-frame">
@@ -950,7 +887,7 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
             </div>
           </section>
         ) : copy.ios && iosCapture && (
-        <section className="site-section border-y border-border bg-surface">
+        <section className="site-section bg-surface">
           <div className="site-shell grid items-center gap-12 lg:grid-cols-[0.65fr_1fr] lg:gap-20">
             <figure className="mx-auto w-full max-w-[248px]">
               <div className="overflow-hidden rounded-[36px] border-[6px] border-[#242722] bg-[#242722]">
@@ -959,10 +896,9 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
               <figcaption className="mt-4 text-center text-xs leading-5 text-muted">{de ? "Native iOS-App · Beispieldaten" : "iPhone · German interface with demo data"}</figcaption>
             </figure>
             <div>
-              <p className="site-eyebrow">{de ? "Auch vor Ort" : "On site, too"}</p>
-              <h2 className="site-heading mt-4">{copy.ios.title}</h2>
+              <h2 className="site-heading">{copy.ios.title}</h2>
               <p className="mt-5 text-base leading-7 text-muted">{copy.ios.copy}</p>
-              <ul className="mt-6 space-y-3">{copy.ios.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-6"><Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />{point}</li>)}</ul>
+              <ul className="mt-6 list-disc space-y-3 pl-5 leading-7 text-muted-strong">{copy.ios.points.map((point) => <li key={point}>{point}</li>)}</ul>
               <Link href={href("/app")} className="site-link mt-7 inline-flex items-center gap-2">{de ? "Apps für iPhone und Android" : "Explore the mobile apps"}<ArrowRight className="size-4" aria-hidden="true" /></Link>
             </div>
           </div>
@@ -970,6 +906,39 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
         )}
 
         <section className="site-section">
+          <div className="site-shell grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+            <aside className="self-start lg:sticky lg:top-28">
+              <h2 className="text-2xl font-semibold leading-tight tracking-tight">{copy.example.title}</h2>
+              <p className="mt-3 leading-7 text-muted-strong">{copy.example.copy}</p>
+              <dl className="mt-5 divide-y divide-border border-y border-border">
+                {copy.example.facts.map(fact => (
+                  <div key={fact.label} className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-3 text-sm">
+                    <dt className="text-muted">{fact.label}</dt>
+                    <dd className="font-medium tabular-nums">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+            <div>
+              <h2 className="sr-only">{copy.menuTitle}</h2>
+              {copy.items.map(item => (
+                <section key={item.id} id={item.id} className="scroll-mt-28 border-b border-border py-5 first-of-type:pt-0 last:border-0 last:pb-0 target:border-brand">
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <p className="mt-1 max-w-[68ch] leading-7 text-muted-strong">{item.copy}</p>
+                  {item.id === "mcp" && (
+                    <a href={technicalDocsHref("mcp")} className="site-link mt-4">
+                      {de ? "MCP einrichten" : "Set up MCP"}<ArrowUpRight aria-hidden="true" />
+                    </a>
+                  )}
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {group.slug === "bestand-ausleihe" && <StockModuleLinks locale={locale} previews />}
+
+        <section className="site-section bg-surface-subtle">
           <div className="site-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
               <h2 className="text-2xl font-semibold">{copy.trustTitle}</h2>
@@ -978,22 +947,12 @@ export function FeatureDetailContent({ locale, group }: { locale: MarketingLocal
               {group.slug === "bestand-ausleihe" && <a className="site-link mt-5" href={technicalDocsHref("planning")}>{de ? "Bestandsplanung" : "Stock planning"}<ArrowUpRight aria-hidden="true" /></a>}
               {group.slug === "betrieb-sicherheit" && <a className="site-link mt-5" href={technicalDocsHref("operations")}>{de ? "Betrieb und Backups" : "Operations and backups"}<ArrowUpRight aria-hidden="true" /></a>}
             </div>
-            <ul className="space-y-5">
-              {copy.trustPoints.map(point => <li key={point} className="flex gap-3 text-sm leading-7"><Check className="mt-1.5 size-4 shrink-0 text-brand" aria-hidden="true" />{point}</li>)}
+            <ul className="list-disc space-y-3 pl-5 leading-7 text-muted-strong">
+              {copy.trustPoints.map(point => <li key={point}>{point}</li>)}
             </ul>
           </div>
         </section>
 
-        <section className="site-section border-t border-border bg-surface">
-          <div className="site-shell grid gap-10 lg:grid-cols-2 lg:gap-20">
-            <Link href={href(`/features/${nextGroup.slug}`)} className="group block min-w-0">
-              <p className="site-eyebrow">{de ? "Nächster Funktionsbereich" : "Next feature area"}</p>
-              <h2 className="mt-4 flex items-center gap-3 text-2xl font-semibold leading-tight sm:text-3xl">{nextCopy.menuTitle}<ArrowRight className="size-6 shrink-0 text-brand transition-transform group-hover:translate-x-1" aria-hidden="true" /></h2>
-              <p className="mt-4 max-w-lg text-sm leading-7 text-muted">{nextCopy.description}</p>
-            </Link>
-            <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><FeatureActions locale={locale} slug={group.slug} /></div>
-          </div>
-        </section>
       </main>
       <MarketingFooter />
     </div>

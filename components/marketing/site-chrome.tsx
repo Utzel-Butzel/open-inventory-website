@@ -47,7 +47,7 @@ export function OpenInventoryBrand({
   );
 }
 
-export async function MarketingHeader() {
+export async function MarketingHeader({ home = false }: { home?: boolean } = {}) {
   const locale = await getMarketingLocale();
   const copy = locale === "de"
     ? {
@@ -90,14 +90,14 @@ export async function MarketingHeader() {
             darkLabel={copy.darkTheme}
             pendingLabel={copy.toggleTheme}
           />
-          <div className="hidden items-center gap-2 xl:flex">
+          {!home && <div className="hidden items-center gap-2 xl:flex">
             <a href={publicDemoUrl} className="site-button site-button-primary site-control !px-3 !text-sm">
               {copy.openApp}<ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-            <a href={githubUrl} target="_blank" rel="noreferrer" className="site-button site-button-secondary site-control !px-3 !text-sm">
-              <Github aria-hidden="true" />GitHub
+            <a href={githubUrl} target="_blank" rel="noreferrer" className="site-control inline-flex items-center gap-2 pl-3 text-sm font-medium hover:text-brand">
+              <Github size={17} aria-hidden="true" />GitHub
             </a>
-          </div>
+          </div>}
           <div className="xl:hidden">
             <MobileMarketingNavigation appUrl={publicDemoUrl} githubUrl={githubUrl} locale={locale} />
           </div>
@@ -113,7 +113,7 @@ export async function MarketingFooter() {
   const copy = locale === "de"
     ? {
         home: "Open Inventory Startseite",
-        intro: "Geräte, Material und gemeinsame Ausrüstung an einem Ort. Open Source, auf deinem eigenen Server.",
+        intro: "Open-Source-Inventarverwaltung für den eigenen Server.",
         product: "Produkt",
         features: "Funktionen",
         docs: "Dokumentation",
@@ -128,12 +128,11 @@ export async function MarketingFooter() {
         license: "MIT-Lizenz",
         openApp: "Web-App öffnen",
         imprint: "Impressum",
-        tagline: "Wissen, was da ist. Finden, was du brauchst.",
       }
     : {
         home: "Open Inventory home",
-        intro: "Equipment, materials and shared tools in one place. Open source, on your own server.",
-        product: "Features",
+        intro: "Open-source inventory management for your own server.",
+        product: "Product",
         features: "Features",
         docs: "Documentation",
         api: "API reference",
@@ -147,7 +146,6 @@ export async function MarketingFooter() {
         license: "MIT license",
         openApp: "Open web app",
         imprint: "Legal notice",
-        tagline: "Know what you have. Find what you need.",
       };
 
   return (
@@ -159,13 +157,6 @@ export async function MarketingFooter() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
               {copy.intro}
             </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-muted">
-              <span>MIT Open Source</span>
-              <span aria-hidden="true">·</span>
-              <span>Web + iOS + Android</span>
-              <span aria-hidden="true">·</span>
-              <span>Self-hosted</span>
-            </div>
             <div className="mt-6"><OpenSourceBadge locale={locale} compact /></div>
           </div>
 
@@ -174,7 +165,6 @@ export async function MarketingFooter() {
             <div className="mt-4 grid gap-3 text-sm text-muted">
               <Link href={href("/features")} className="w-fit transition-colors hover:text-foreground">{copy.features}</Link>
               <Link href={href("/app")} className="w-fit transition-colors hover:text-foreground">Apps</Link>
-              <Link href={href("/app#app-downloads")} className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "App-Downloads" : "App downloads"}</Link>
               <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "iPhone-App im App Store" : "iPhone app on the App Store"}</a>
               <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-foreground">{locale === "de" ? "Android-App bei Google Play" : "Android app on Google Play"}</a>
               <Link href={href("/open-source")} className="w-fit transition-colors hover:text-foreground">Open Source</Link>
@@ -213,17 +203,11 @@ export async function MarketingFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>Open Inventory · {copy.license}</p>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <MarketingLanguageSwitcher locale={locale} />
-            <p>{copy.tagline}</p>
-          </div>
-        </div>
-        <p className="mt-5 max-w-3xl text-[10px] leading-5 text-muted">
-          {locale === "de"
+          <p>{locale === "de"
             ? "Das OSI-Logo ist eine Marke der Open Source Initiative."
-            : "The OSI logo trademark is the trademark of Open Source Initiative."}
-        </p>
+            : "The OSI logo is a trademark of the Open Source Initiative."}</p>
+          <MarketingLanguageSwitcher locale={locale} />
+        </div>
       </div>
     </footer>
   );

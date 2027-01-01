@@ -77,7 +77,7 @@ export function FeatureExplorer({ locale, chapters }: { locale: MarketingLocale;
           const links = matches.map(item => (
             <li key={item.id}>
               <a href={`${path}#${item.id}`}>
-                <span>{item.title}<ArrowRight size={15} aria-hidden="true" /></span>
+                <span>{item.title}</span>
                 {searching && <p>{item.copy}</p>}
               </a>
             </li>

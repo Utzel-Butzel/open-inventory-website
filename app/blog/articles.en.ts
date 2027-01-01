@@ -6,17 +6,15 @@ export const englishArticles: BlogArticle[] = [
   {
     slug: "serienerfassung-in-sekunden",
     category: "Workflow",
-    title: "Batch capture: where the workflow saves time",
+    title: "How batch capture processes photos",
     shortTitle: "Capture inventory as a batch",
     excerpt:
-      "Set location and type once. Each capture becomes a queued job; upload, analysis, and cover stages continue while you photograph the next object.",
+      "Set the location and type once for the whole batch. While you photograph the next item, the app uploads and processes the earlier photos.",
     description:
       "A technical overview of batch capture, queue stages, and idempotency in the web client and native iOS app.",
     publishedAt: "2026-08-13",
     publishedLabel: "August 13, 2026",
     readingTime: "7 min read",
-    accent: "from-[#665cff] to-[#9088ff]",
-    accentSoft: "bg-brand-soft text-brand",
     cover: {
       src: "/marketing/photography/workshop-team.webp",
       alt: "Three people wearing safety glasses work together on a machine in a workshop.",
@@ -33,7 +31,6 @@ export const englishArticles: BlogArticle[] = [
     sections: [
       {
         id: "why-batch-capture",
-        eyebrow: "The actual bottleneck",
         title: "Which inputs can be reused across a batch",
         paragraphs: [
           "During a capture run, repeated context switches cost more time than entering one text field. Type and location often stay unchanged within a shelf or room. The batch workflow therefore lets you set those values once and carry them into subsequent captures.",
@@ -43,7 +40,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "workflow",
-        eyebrow: "Execution",
         title: "The queue in five stages",
         steps: [
           {
@@ -75,7 +71,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "browser-or-ios",
-        eyebrow: "Browser and iPhone",
         title: "Comparing the web client and iOS app",
         paragraphs: [
           "The web client combines the browser camera with existing files, which works well on a laptop or tablet at a workbench. The native SwiftUI app uses AVFoundation directly and adds code scanning and RoomPlan paths.",
@@ -90,7 +85,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "after-processing",
-        eyebrow: "After capture",
         title: "Review fields and images after processing",
         paragraphs: [
           "The queue first produces an editable record. You still need to verify that location, tracking mode, quantity, and images match the physical object. Serial numbers and safety-relevant information should never be accepted from a model proposal without review.",
@@ -125,17 +119,15 @@ export const englishArticles: BlogArticle[] = [
   {
     slug: "mengenbestand-oder-serialisiert",
     category: "Data model",
-    title: "Bulk stock or serialized units: differences in the data model",
+    title: "When does a device need its own record?",
     shortTitle: "Bulk and serialized tracking",
     excerpt:
-      "Bulk mode records quantities. In serialized mode, every unit has its own code, state, and location. Changing modes has technical preconditions.",
+      "For screws, a count per bin is enough. For a cordless drill, you need to know which one is on loan. How does Open Inventory store that distinction?",
     description:
       "A technical comparison of bulk and serialized tracking in Open Inventory, including movements and mode conversion.",
     publishedAt: "2026-08-10",
     publishedLabel: "August 10, 2026",
     readingTime: "8 min read",
-    accent: "from-[#1eaf82] to-[#8ff0cc]",
-    accentSoft: "bg-success-soft text-success",
     cover: {
       src: "/marketing/photography/warehouse-scan.webp",
       alt: "A warehouse worker scans a packaged product on a shelf while holding a tablet.",
@@ -152,7 +144,6 @@ export const englishArticles: BlogArticle[] = [
     sections: [
       {
         id: "difference",
-        eyebrow: "Two models",
         title: "trackingMode selects the booking model",
         paragraphs: [
           "The API calls the switch `trackingMode`; PostgreSQL stores it as `stock_settings.tracking_mode`. `bulk` permits quantity movements and balances per location. It fits bolts, cable ties, or interchangeable spare parts.",
@@ -162,7 +153,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "decision",
-        eyebrow: "Decision guide",
         title: "Questions to answer before choosing a mode",
         steps: [
           {
@@ -189,7 +179,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "examples",
-        eyebrow: "Examples",
         title: "Where both modes fit",
         bullets: [
           "Makerspace: M4 bolts as bulk stock; cordless drills with inventory labels as serialized units.",
@@ -206,7 +195,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "conversion",
-        eyebrow: "Constraints",
         title: "What a mode conversion validates",
         paragraphs: [
           "When converting bulk stock to serialized tracking, Open Inventory creates one unit for each item in the current quantity. Variant balances must be zero, active assignments and reservations must have ended, and the bulk balance must sit at the “Unassigned” location. A single conversion is also limited to 5,000 units.",
@@ -242,17 +230,15 @@ export const englishArticles: BlogArticle[] = [
   {
     slug: "qr-etiketten-im-makerspace",
     category: "Makerspace",
-    title: "QR labels in a makerspace: links, layout, and scan workflows",
+    title: "QR labels for lending tools",
     shortTitle: "QR labels in a makerspace",
     excerpt:
-      "A resource label contains a compact link under /r/{code}. Layout, material, and the scan workflow determine whether it works in a workshop.",
+      "Scanning a tool case opens its record. Learn how to test the label in workshop lighting and record who takes the tool.",
     description:
       "A technical overview of compact resource links, label layout, printing, and transactional scan workflows.",
     publishedAt: "2026-08-07",
     publishedLabel: "August 7, 2026",
     readingTime: "9 min read",
-    accent: "from-[#f09b32] to-[#f7c84d]",
-    accentSoft: "bg-warning-soft text-warning",
     cover: {
       src: "/marketing/photography/qr-package-scan.webp",
       alt: "A person holds a smartphone above a QR label on a cardboard box.",
@@ -269,7 +255,6 @@ export const englishArticles: BlogArticle[] = [
     sections: [
       {
         id: "inside-the-code",
-        eyebrow: "Before printing",
         title: "What the resource QR code contains",
         paragraphs: [
           "`lib/resource-short-link.ts` derives a short code from the resource UUID. The label encodes a URL under `/r/{code}`. That route resolves the code back to the UUID on the server and redirects to the record.",
@@ -279,7 +264,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "workflow",
-        eyebrow: "Workshop workflow",
         title: "Run a pilot with real tools",
         steps: [
           {
@@ -306,7 +290,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "scan-workflows",
-        eyebrow: "Two scan paths",
         title: "What happens when you scan?",
         paragraphs: [
           "A QR label opens the item record. For a loan, check the serial number and record the handover.",
@@ -321,7 +304,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "material",
-        eyebrow: "Physical constraints",
         title: "Printer and label material are part of the system",
         paragraphs: [
           "Dust, oil, abrasion, curved surfaces, and metal affect label lifetime. Clean the surface, choose material that matches it, and place the code away from normal grip areas. A tag may work better than an adhesive label on small, hot, or heavily used tools.",
@@ -357,17 +339,15 @@ export const englishArticles: BlogArticle[] = [
   {
     slug: "warum-inventar-selbst-hosten",
     category: "Open source",
-    title: "Self-hosting inventory: components and operational work",
+    title: "What runs on your inventory server",
     shortTitle: "Operating a self-hosted instance",
     excerpt:
-      "Next.js, PostgreSQL, and upload storage can run on your infrastructure. Backups, TLS, upgrades, and external data paths still need explicit configuration.",
+      "Where does Open Inventory store photos? What belongs in a backup? A look at the services in the Docker setup and the work of running them.",
     description:
       "A technical overview of the self-hosted Open Inventory stack, external services, and recurring operational work.",
     publishedAt: "2026-08-04",
     publishedLabel: "August 4, 2026",
     readingTime: "8 min read",
-    accent: "from-[#272936] to-[#665cff]",
-    accentSoft: "bg-surface-muted text-foreground",
     cover: {
       src: "/marketing/photography/server-rack.webp",
       alt: "Close-up of cabled rack hardware with orange patch cables.",
@@ -384,7 +364,6 @@ export const englishArticles: BlogArticle[] = [
     sections: [
       {
         id: "what-self-hosting-means",
-        eyebrow: "Define the boundary",
         title: "Which components run on your infrastructure",
         paragraphs: [
           "The checked-in Compose stack starts PostgreSQL, runs migrations, and starts the Next.js application. Persistent volumes keep the database and local uploads outside container filesystems.",
@@ -394,7 +373,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "open-source",
-        eyebrow: "Open source under MIT",
         title: "MIT license, source code, and API",
         paragraphs: [
           "Open Inventory is published under the MIT license. Server, web client, database schema, and iOS app live in the same public repository and can be inspected, modified, and distributed internally under the license terms.",
@@ -404,7 +382,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "start",
-        eyebrow: "Practical start",
         title: "Start locally with Docker Compose",
         steps: [
           {
@@ -431,7 +408,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "operations",
-        eyebrow: "Operations",
         title: "Backups, upgrades, TLS, and monitoring",
         bullets: [
           "Backups: protect PostgreSQL and uploads together; restore them regularly to a separate target.",
@@ -447,7 +423,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "fit",
-        eyebrow: "When it fits",
         title: "When self-hosting is a reasonable choice",
         paragraphs: [
           "Self-hosting fits teams that already operate Docker applications, need internal API integrations, or must document data flows themselves. A small home server can run a test instance; production still needs backups and upgrades.",
@@ -482,24 +457,21 @@ export const englishArticles: BlogArticle[] = [
   {
     slug: "iphone-lidar-inventarisierung",
     category: "iOS app",
-    title: "iOS app: camera, outbox, RoomPlan, and LiDAR",
+    title: "How the iPhone app captures photos and rooms",
     shortTitle: "iOS, RoomPlan, and LiDAR",
     excerpt:
-      "The SwiftUI app uses AVFoundation for photos and codes, a persistent outbox for uploads, and RoomPlan for parametric room geometry.",
+      "How the camera reads barcodes, what happens when an upload is interrupted, and how RoomPlan turns a room scan into a model.",
     description:
       "A technical overview of AVFoundation, persistent upload stages, RoomPlan, and ARKit in the open-source iOS app.",
     publishedAt: "2026-08-01",
     publishedLabel: "August 1, 2026",
     readingTime: "9 min read",
-    accent: "from-[#409cff] to-[#8ff0cc]",
-    accentSoft: "bg-brand-soft text-brand",
     cover: {
-      src: "/marketing/photography/home-labels.webp",
-      alt: "A person sorts printed category names beside labelled moving boxes and a printer.",
-      width: 1800,
-      height: 2700,
-      caption:
-        "Real contextual photography of labelling storage boxes. It does not show the Open Inventory app, RoomPlan, or LiDAR. Photo: Blue Bird / Pexels.",
+      src: "/marketing/screenshots/web-room-en.png",
+      alt: "Soldering station in the 3D workshop model",
+      width: 1590,
+      height: 922,
+      caption: "Soldering station in the 3D workshop model",
     },
     takeaways: [
       "AVFoundation supplies photos plus QR and barcode recognition",
@@ -509,7 +481,6 @@ export const englishArticles: BlogArticle[] = [
     sections: [
       {
         id: "native-app",
-        eyebrow: "More than a web view",
         title: "Native components and supported codes",
         paragraphs: [
           "The MIT-licensed SwiftUI app lives under `ios/Inventory`. AVFoundation provides camera frames and metadata for QR, EAN-8/13, UPC-E, Code 128, Data Matrix, PDF417, and Aztec codes.",
@@ -519,7 +490,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "capture-run",
-        eyebrow: "Inventory in seconds",
         title: "Persistent outbox and staged API calls",
         steps: [
           {
@@ -546,7 +516,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "lidar",
-        eyebrow: "RoomPlan",
         title: "RoomPlan geometry and object positions",
         paragraphs: [
           "On a LiDAR-capable iPhone, RoomPlan captures walls, openings, floors, and recognized furnishings as a parametric scene. Rooms from the same run share an ARKit coordinate space and can be rendered together in the web client.",
@@ -561,7 +530,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "limits",
-        eyebrow: "Before deployment",
         title: "Network, hardware, and environment limits",
         bullets: [
           "The iPhone must reach the server; bearer tokens are not sent over unencrypted HTTP to public hosts.",
@@ -573,7 +541,6 @@ export const englishArticles: BlogArticle[] = [
       },
       {
         id: "open-code",
-        eyebrow: "Build on the open code",
         title: "Code paths in the public repository",
         paragraphs: [
           "Server routes, DTOs, `APIClient`, `IntakeQueue`, RoomPlan controllers, and SwiftUI screens live in the same open-source repository. The mobile request path can be followed directly from a photo to the database record.",

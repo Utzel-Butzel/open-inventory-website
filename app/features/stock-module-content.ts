@@ -13,7 +13,6 @@ type ModuleCopy = Omit<FeatureGroup, "slug" | "menuTitle" | "screenshot"> & {
 const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
   inventur: {
     de: {
-      eyebrow: "08 · Inventur",
       title: "Inventur im Team",
       intro: "Öffnet dieselbe Inventur auf dem Handy oder im Browser. Ihr seht, welche Positionen noch offen sind und wo jemand nachzählen muss. Erst beim Abschluss ändert sich der Bestand.",
       description: "Inventur im Team mit Vollinventur, Stichproben, Zykluszählung, Blindzählung und Freigabe von Differenzen je Lagerplatz und Charge.",
@@ -39,8 +38,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Die Inventur abschließen", copy: "Sobald alle Positionen gezählt und geprüft sind, bucht die Leitung die Korrekturen gemeinsam. Hat sich der Sollbestand inzwischen geändert, stoppt der Abschluss." },
       ],
       example: {
-        eyebrow: "Abgeschlossene Inventur · M4-Schrauben",
-        title: "Von 128 auf 126 Stück",
+        title: "Nachzählung der M4-Schrauben",
         copy: "Bei der letzten Zykluszählung bestätigte die zweite Zählung den Fehlbestand. Die freigegebene Korrektur ist im Verlauf der betroffenen Charge zu sehen.",
         facts: [{ label: "Soll", value: "128 Stück" }, { label: "Gezählt", value: "126 Stück" }, { label: "Korrektur", value: "−2 Stück" }],
       },
@@ -49,7 +47,6 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
       trustPoints: ["Öffne die Inventur im Web unter Inventar oder auf iOS und Android unter Mehr.", "Für die gemeinsame Zählung brauchen alle Geräte eine Serververbindung.", "Eine Pause speichert den Fortschritt. Wer die Inventur abbricht, löst keine Bestandsbuchung aus."],
     },
     en: {
-      eyebrow: "08 · Team stocktaking",
       title: "Count stock together",
       intro: "Open the same stocktake on a phone or in a browser. See which lines still need counting and which need a second look. Stock changes only when the lead closes the count.",
       description: "Run team stocktakes, spot checks and cycle counts. Count blind, compare quantities by location and lot, and review discrepancies before posting.",
@@ -75,8 +72,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Close the stocktake", copy: "Once every line has been counted and reviewed, the lead posts the adjustments together. If the expected quantity has changed, the app stops the close." },
       ],
       example: {
-        eyebrow: "Completed count · M4 screws",
-        title: "From 128 screws to 126",
+        title: "Recounting the M4 screws",
         copy: "A recount confirmed the shortage during the last cycle count. The approved adjustment appears in the history of the affected lot.",
         facts: [{ label: "Expected", value: "128 units" }, { label: "Counted", value: "126 units" }, { label: "Adjustment", value: "−2 units" }],
       },
@@ -87,7 +83,6 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
   },
   chargenverwaltung: {
     de: {
-      eyebrow: "09 · Chargenverwaltung",
       title: "Jede Charge verfolgen",
       intro: "Welche Lieferung läuft zuerst ab? Wer hat Teile daraus bekommen? Über die Chargennummer findest du Restmengen je Lagerplatz und siehst, an wen das Material ging.",
       description: "Chargenverwaltung für Mengenbestand. Verfolge Lieferanten, Mindesthaltbarkeit, Lagerplätze und Empfänger vom Wareneingang bis zum Rückruf.",
@@ -113,8 +108,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Das Projekt ermitteln", copy: "Im Verlauf steht, dass 28 Kabelbinder für die Kabelbäume der Lastenräder ausgegeben wurden. Das Team weiß, welche Baugruppe es überprüfen muss." },
       ],
       example: {
-        eyebrow: "Beispiel · Kabelbinder in Fach K3",
-        title: "Drei Packungen mit unterschiedlichen Fristen",
+        title: "Drei Chargen Kabelbinder in Fach K3",
         copy: "Die erste Charge ist abgelaufen. Die zweite läuft demnächst ab. Bei der jüngsten Lieferung liegt die Restmenge schon unter dem festgelegten Minimum.",
         facts: [{ label: "KB-200-031", value: "8 Stück" }, { label: "KB-200-044", value: "18 Stück" }, { label: "KB-200-058", value: "8 Stück" }],
       },
@@ -123,7 +117,6 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
       trustPoints: ["Chargen gehören zu Artikeln mit Mengenbestand. Für Geräte mit Seriennummern verwendest du die Einzelverwaltung.", "Eine Chargennummer ist pro Artikel eindeutig. Jede Auslieferung kannst du mit einem Empfänger oder Projekt verknüpfen.", "Auf iOS und Android öffnest du die Chargen direkt am Artikel oder über Mehr."],
     },
     en: {
-      eyebrow: "09 · Lot tracking",
       title: "Trace each lot",
       intro: "Which delivery expires first? Who received parts from it? Look up the lot number to see what remains at each location and where the rest went.",
       description: "Track batches and lots by supplier, expiry date, location and recipient. Trace a delivery from receipt to issue and identify affected stock in a recall.",
@@ -149,8 +142,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Find the project", copy: "The history shows 28 cable ties issued for the cargo bike wiring harnesses. The team knows which assembly to inspect." },
       ],
       example: {
-        eyebrow: "Example · Cable ties in bin K3",
-        title: "Three packs with different expiry dates",
+        title: "Three lots of cable ties in bin K3",
         copy: "The first lot has expired. The second expires soon. The newest delivery is already below its minimum quantity.",
         facts: [{ label: "KB-200-031", value: "8 units" }, { label: "KB-200-044", value: "18 units" }, { label: "KB-200-058", value: "8 units" }],
       },
@@ -161,7 +153,6 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
   },
   "wartung-pruefungen": {
     de: {
-      eyebrow: "10 · Wartung & Prüfungen",
       title: "Wann muss das Gerät zur Prüfung?",
       intro: "Plane Wartungen nach Datum oder Betriebsstunden. Bei einem Mangel sperrt die App die Ausgabe und dokumentiert Reparatur und Nachprüfung im Gerätelogbuch.",
       description: "Wartung und Prüfungen für Geräte planen, Checklisten abarbeiten und Mängel, Reparaturkosten und Nachprüfungen im Gerätelogbuch dokumentieren.",
@@ -187,8 +178,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Die Funktion erneut prüfen", copy: "Die Spannung bleibt stabil, der Prüfpunkt erreicht 350 °C. Nach der bestandenen Prüfung für 15 € sind alle drei Stationen wieder verfügbar." },
       ],
       example: {
-        eyebrow: "Offener Mangel · Digitalmultimeter",
-        title: "9,82 Volt statt 10,00 Volt",
+        title: "Das Multimeter zeigt 9,82 Volt an",
         copy: "Das Multimeter DMM-TRMS-01 weicht bei der Vergleichsmessung ab. Das Team hat die Kalibrierung beauftragt. Bis zur bestandenen Nachprüfung bleibt dieses Gerät gesperrt.",
         facts: [{ label: "Referenz", value: "10,00 V" }, { label: "Messwert", value: "9,82 V" }, { label: "Ausgabe", value: "Gesperrt" }],
       },
@@ -197,7 +187,6 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
       trustPoints: ["Auf iOS und Android kannst du Geräte scannen und die Checkliste vor Ort ausfüllen.", "Bei Seriennummern gilt die Sperre für das betroffene Exemplar. Bei Mengenbestand umfasst sie den gesamten Artikel.", "Eine bestandene Nachprüfung hebt die Sperre dieses Plans auf. Andere offene Mängel blockieren die Ausgabe weiterhin."],
     },
     en: {
-      eyebrow: "10 · Maintenance & inspections",
       title: "When is the next service due?",
       intro: "Schedule maintenance by date or operating hours. If a device fails inspection, the app blocks checkout. Follow the repair and retest in the device log.",
       description: "Schedule equipment maintenance and inspections, work through checklists and log faults, repair costs and retests for each device.",
@@ -223,8 +212,7 @@ const copy: Record<StockModule["slug"], Record<MarketingLocale, ModuleCopy>> = {
         { title: "Test the station again", copy: "The voltage holds and the test point reaches 350 °C. The station passes its €15 retest and all three stations are available again." },
       ],
       example: {
-        eyebrow: "Open fault · Digital multimeter",
-        title: "A 10.00 V reference reads 9.82 V",
+        title: "The multimeter reads 9.82 V",
         copy: "Multimeter DMM-TRMS-01 failed its reference check. The team has requested calibration. The device remains on hold until it passes a retest.",
         facts: [{ label: "Reference", value: "10.00 V" }, { label: "Reading", value: "9.82 V" }, { label: "Checkout", value: "Blocked" }],
       },

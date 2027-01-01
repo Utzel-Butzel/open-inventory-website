@@ -11,11 +11,10 @@ export function RealWorldLabels({ locale, printingLink = false }: { locale: Mark
       <div className="site-shell">
         <div className="grid gap-6 md:grid-cols-2 md:gap-16">
           <div>
-            <p className="site-eyebrow">{de ? "Aus unserem Lager" : "From our storage room"}</p>
-            <h2 className="site-heading mt-4">{de ? "Am Regal lesen. Zum Eintrag scannen." : "Read the label. Scan for the details."}</h2>
+            <h2 className="site-heading">{de ? "QR-Etiketten an Regal und Teilebox" : "QR labels for shelves and bins"}</h2>
           </div>
           <div>
-            <p className="text-base leading-8 text-muted">{de ? "So nutzen wir die neuen Etiketten: direkt am Regalfach und an der Teilebox. Name und Artikelbild helfen beim Zuordnen. Der QR-Code verbindet den Platz im Lager mit dem Eintrag in Open Inventory." : "Our new labels go straight on the shelf and the parts bin. A name and item photo help identify what belongs there. The QR code connects the physical storage location to its record in Open Inventory."}</p>
+            <p className="text-base leading-8 text-muted">{de ? "Am Foto erkennst du, welche Batterie ins Fach gehört. Der QR-Code verbindet den Platz im Lager mit dem Eintrag in Open Inventory." : "The photo shows which battery belongs on each shelf. The QR code connects the physical storage location to its record in Open Inventory."}</p>
             <Link className="site-link mt-5" href={marketingHref(locale, printingLink ? "/docs#printing" : "/features/labels-api")}>
               {printingLink ? (de ? "Etiketten gestalten und drucken" : "Design and print labels") : (de ? "Mehr zu Etiketten und QR-Codes" : "Explore labels and QR codes")}
               <ArrowRight className="size-4" aria-hidden="true" />

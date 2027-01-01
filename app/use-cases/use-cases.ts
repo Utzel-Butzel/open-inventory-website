@@ -22,7 +22,6 @@ export type UseCaseFeature = {
 export type UseCase = {
   slug: string;
   name: string;
-  eyebrow: string;
   title: string;
   cardCopy: string;
   description: string;
@@ -90,10 +89,9 @@ export const useCases: UseCase[] = [
   {
     slug: "makerspace",
     name: "Makerspace",
-    eyebrow: "Makerspace · Konglomerat e.V.",
     title: "Was gibt es eigentlich alles im Rosenwerk?",
     cardCopy:
-      "Konglomerat e.V.: Werkzeuge und Geräte über mehrere Werkbereiche hinweg finden.",
+      "Wie Mitglieder im Makerspace des Konglomerat e.V. herausfinden, in welchem Bereich ein Werkzeug liegt.",
     description:
       "Im Rosenwerk des Konglomerat e.V. in Dresden wird unter anderem mit Holz, Textilien und Elektronik gearbeitet. Wer neu dazukommt, kennt weder alle Geräte noch deren Plätze. Genau diese Suche war einer der Anlässe für Open Inventory.",
     image: "/marketing/photography/workshop-team.webp",
@@ -182,10 +180,9 @@ export const useCases: UseCase[] = [
   {
     slug: "familie",
     name: "Familie",
-    eyebrow: "Haushalt & gemeinsames Eigentum",
     title: "Wissen, was da ist — und in welchem Karton es liegt.",
     cardCopy:
-      "Keller, Dachboden, Dokumente und geteilte Dinge ohne komplizierte Listen gemeinsam übersichtlich halten.",
+      "Mit einem Etikett an jeder Kiste findet die ganze Familie die Campingausrüstung im Keller wieder.",
     description:
       "Fotografiere, was du einpackst, und ergänze Kiste und Standort. Später findest du den Campingkocher über die Suche, ohne alle Kartons zu öffnen. Auch verliehene Dinge kannst du festhalten.",
     image: "/marketing/photography/home-labels.webp",
@@ -289,10 +286,9 @@ export const useCases: UseCase[] = [
   {
     slug: "startup",
     name: "Startup",
-    eyebrow: "Hardware-Startup · paperlesspaper",
     title: "Reichen die Teile für die nächsten Bilderrahmen?",
     cardCopy:
-      "paperlesspaper: Bauteile für E-Paper-Bilderrahmen im Blick behalten und rechtzeitig nachbestellen.",
+      "Bei paperlesspaper hängt die nächste Serie E-Paper-Bilderrahmen davon ab, wie viele Displays und Platinen noch da sind.",
     description:
       "Bei paperlesspaper bauen wir E-Paper-Bilderrahmen. Dafür brauchen wir Displays, Platinen und Gehäuseteile. Uns fehlte die Übersicht: Wie viel ist noch da, was müssen wir nachbestellen? Auch aus diesem Bedarf ist Open Inventory entstanden.",
     image: "/marketing/paperlesspaper/circuit-boards.jpg",
@@ -365,10 +361,9 @@ export const useCases: UseCase[] = [
   {
     slug: "verein",
     name: "Verein",
-    eyebrow: "Material & Ehrenamt",
     title: "Gemeinsames Material ohne Übergabe-Chaos verwalten.",
     cardCopy:
-      "Vom Veranstaltungskabel bis zum Trikot: Ausgabe, Lagerorte und Berechtigungen so dokumentieren, dass Ehrenamt einfach bleibt.",
+      "Wer hat das Funkmikrofon ausgeliehen und wann kommt es für die nächste Veranstaltung zurück?",
     description:
       "Für das nächste Fest braucht ihr Pavillon, Kabel und Mikrofone. Seht nach, was im Vereinslager liegt, reserviert die Ausrüstung und haltet fest, wer sie mitnimmt.",
     image: "/marketing/photography/qr-package-scan.webp",
@@ -461,10 +456,9 @@ export const useCases: UseCase[] = [
   {
     slug: "sammlung",
     name: "Sammlung",
-    eyebrow: "Objekte & dokumentierte Herkunft",
     title: "Eine Sammlung, die mehr weiß als ihre Regalfächer.",
     cardCopy:
-      "Fotos, Zustand, Standort, Beziehungen und eigene Metadaten in einem offenen, durchsuchbaren Katalog bewahren.",
+      "Zu jedem Stück hältst du Herkunft, Zustand und Standort fest und ergänzt Fotos und Dokumente.",
     description:
       "Zu einem Sammlungsstück gehören mehr als ein Name und ein Foto. Bewahre Herkunft, Kaufdatum, Zustand und Fundort am selben Eintrag auf – auch wenn das Stück später in eine andere Vitrine wandert.",
     image: "/marketing/photography/home-labels.webp",
@@ -572,7 +566,6 @@ export const useCases: UseCase[] = [
   {
     slug: "schule",
     name: "Schule",
-    eyebrow: "Leihgeräte & Fachräume",
     title: "Gemeinsame Geräte verwalten, ohne den Unterricht auszubremsen.",
     cardCopy:
       "Tablets, Experimentierkoffer und Fachraumausstattung schnell erfassen, ausgeben und regelmäßig prüfen.",
@@ -626,7 +619,6 @@ export const useCases: UseCase[] = [
   {
     slug: "handwerk",
     name: "Handwerk",
-    eyebrow: "Fahrzeuge & Baustellen",
     title: "Werkzeug dort buchen, wo es gerade eingesetzt wird.",
     cardCopy:
       "Werkzeug im Fahrzeug finden, verbrauchte Teile abbuchen und Nachschub fürs Lager planen.",
@@ -674,7 +666,6 @@ export const useCases: UseCase[] = [
   {
     slug: "labor",
     name: "Labor",
-    eyebrow: "Messgeräte & Prototyping",
     title: "Messgeräte, Teile und Aufbauten verlässlich wiederfinden.",
     cardCopy:
       "Geräte, Komponenten und Prototypteile mit Seriennummer, Standort, Stückliste und offenen Schnittstellen organisieren.",

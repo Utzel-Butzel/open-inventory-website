@@ -22,11 +22,11 @@
 .chapter { scroll-margin-top: 96px; padding-block: 32px; border-top: 1px solid var(--color-border-strong); }
 .chapter:first-child { padding-top: 0; border-top: 0; }
 .intro { display: flex; gap: clamp(24px, 3vw, 42px); align-items: start; }
-.intro img { display: block; width: 37%; height: auto; }
+.intro img { display: block; width: 42%; height: auto; }
 .intro > div { flex: 1; }
 .chapter h2, .chapter a span { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(21px, 2vw, 26px); line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
 .chapter svg { flex: none; color: var(--color-brand); }
-.chapter p { font-size: 15px; line-height: 1.65; color: var(--color-muted-strong); margin-top: 12px; }
+.chapter p { font-size: 16px; line-height: 1.65; color: var(--color-muted-strong); margin-top: 12px; }
 .chapter summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; font-size: 14px; font-weight: 600; color: var(--color-brand); padding-block: 10px; }
 .chapter summary::-webkit-details-marker { display: none; }
 .chapter details[open] summary svg { transform: rotate(180deg); }
@@ -41,7 +41,7 @@
 @media (min-width: 641px) {
   .intro:has(img) { min-height: 182px; }
   .chapter details { margin-top: -44px; }
-  .chapter summary { margin-left: calc(37% + clamp(24px, 3vw, 42px)); }
+  .chapter summary { margin-left: calc(42% + clamp(24px, 3vw, 42px)); }
   .intro p { padding-bottom: 56px; }
 }
 @media (max-width: 949px) {

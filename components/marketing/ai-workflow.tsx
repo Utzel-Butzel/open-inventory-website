@@ -18,7 +18,7 @@ export function AiWorkflow({ locale }: { locale: MarketingLocale }) {
     <section className={`site-section ${styles.aiSection}`} id="ki-werkzeuge">
       <div className="site-shell">
         <div className={styles.intro}>
-          <div><p className="site-eyebrow">{de ? "KI-Werkzeuge" : "AI tools"}</p><h2 className="site-heading mt-4">{de ? "Foto aufnehmen, Eintrag vorbereiten lassen." : "Take a photo. Let AI draft the record."}</h2></div>
+          <div><h2 className="site-heading">{de ? "Foto aufnehmen, Eintrag vorbereiten lassen." : "Take a photo. Let AI draft the record."}</h2></div>
           <p>{de ? "Du stehst vor einem Regal voller Werkzeug. Statt für jedes Teil die Bilder zu bearbeiten und alle Angaben einzutippen, fotografierst du es. Die optionale KI bereitet Bild und Text vor. Vor dem Speichern prüfst du die Vorschläge und ergänzt etwa Standort und Menge." : "You’re standing in front of a shelf full of tools. Instead of editing each photo and typing every detail, photograph the items. Optional AI prepares the image and text. Before saving, review the suggestions and add details such as location and quantity."}</p>
         </div>
         <ol className={styles.tasks}>{tasks.map(([title, copy], i) => <li key={title}><span className={styles.number}>0{i + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>

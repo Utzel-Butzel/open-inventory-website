@@ -78,7 +78,6 @@ export type FeatureItem = {
 export type FeatureGroup = {
   slug: FeatureSlug;
   menuTitle: string;
-  eyebrow: string;
   title: string;
   intro: string;
   description: string;
@@ -92,7 +91,6 @@ export type FeatureGroup = {
     copy: string;
   }>;
   example: {
-    eyebrow: string;
     title: string;
     copy: string;
     facts: Array<{
@@ -121,7 +119,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "erfassen",
     menuTitle: "Schnell erfassen",
-    eyebrow: "01 · Erfassen",
     title: "Inventar per Foto erfassen",
     intro: "Fotografiere einen Gegenstand und sein Typenschild. Wenn du die KI aktivierst, schlägt sie einen Titel, eine Beschreibung und Schlagwörter vor.",
     description: "Fotografiere ganze Serien, scanne Dokumente mit Texterkennung und prüfe auf Wunsch KI-Vorschläge zu Modell und Stückzahl.",
@@ -152,7 +149,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Werkstattregal",
       title: "Zwölf Gegenstände, ein gemeinsamer Standort",
       copy: "Wähle „Werkzeug“ und „Regal B2“ für alle zwölf Einträge. Fotografiere jedes Werkzeug einzeln und ergänze bei den Elektrowerkzeugen die Seriennummer.",
       facts: [
@@ -244,7 +240,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "strukturieren",
     menuTitle: "Inventar strukturieren",
-    eyebrow: "02 · Strukturieren",
     title: "Eigene Felder, Varianten und Beziehungen",
     intro: "Halte fest, in welchem Koffer die Kamera liegt und welche Objektive dazu passen. Verknüpfe die Einträge, damit du vom Gerät direkt zum Zubehör kommst.",
     description: "Richte eigene Inventartypen ein, verwalte Varianten, verknüpfe Zubehör und speichere gefilterte Ansichten für dein Team.",
@@ -275,7 +270,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Gerätekatalog",
       title: "Wann muss das Multimeter zur Kalibrierung?",
       copy: "Hinterlege den nächsten Termin und die zuständige Person am Messgerät. Verknüpfe den Koffer und die Messleitungen, damit das Team die komplette Ausrüstung findet.",
       facts: [
@@ -366,7 +360,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "bestand-ausleihe",
     menuTitle: "Bestand & Ausleihe",
-    eyebrow: "03 · Bestand und Ausleihe",
     title: "Bestände, Ausleihen und Bestellungen",
     intro:
       "Buche Lieferungen, Verbrauch und Ausleihen. Im Verlauf steht, wann sich der Bestand geändert hat und was ausgegeben oder zurückgenommen wurde.",
@@ -397,7 +390,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Makerspace",
       title: "Schrauben zählen, Oszilloskope einzeln verfolgen",
       copy: "M4-Schrauben werden je Regal als Menge geführt. Jedes Messgerät hat dagegen einen eigenen Code, Status und Standort und kann einer Person zugewiesen werden.",
       facts: [
@@ -506,7 +498,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "labels-api",
     menuTitle: "Etiketten, Drucken & API",
-    eyebrow: "04 · Etiketten und Schnittstellen",
     title: "Etiketten, Import und Schnittstellen",
     intro: "Ein QR-Code am Koffer führt zur Ausrüstung. Bestimme, was auf dem Etikett steht und welche Schritte der Scan vorbereitet.",
     description: "Gestalte QR-Etiketten, richte gemeinsame Drucker ein oder verbinde dein Inventar mit WooCommerce und eigenen Systemen über die REST-API.",
@@ -538,7 +529,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Werkzeugausgabe",
       title: "Welcher Koffer wird ausgegeben?",
       copy: "Scanne das Etikett auf dem Werkzeugkoffer. Prüfe, ob die Kennung WERK-0042 mit dem Auftrag übereinstimmt, und bestätige erst dann die Ausgabe.",
       facts: [
@@ -653,7 +643,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "orte-raeume",
     menuTitle: "Orte, Karten & Räume",
-    eyebrow: "05 · Orte und Räume",
     title: "Lagerorte, Karten und 3D-Räume",
     intro: "Ein Lagerort kann einfach „Schrank 3, Fach B“ heißen. Auf größeren Geländen zeigen dir Karten und Raumpläne den Weg dorthin.",
     description: "Markiere Lagerbereiche auf der Karte, ordne Geräte einem Raum zu und bearbeite gescannte Räume in 3D.",
@@ -683,7 +672,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Standortkette",
       title: "Gelände, Gebäude, Raum, Schrank",
       copy: "Die Karte führt zum Gebäude Nord. Im Eintrag des Messgeräts findest du das Elektroniklabor und den genauen Lagerplatz in Schrank 3, Fach B.",
       facts: [
@@ -756,7 +744,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "betrieb-sicherheit",
     menuTitle: "Betrieb & Sicherheit",
-    eyebrow: "06 · Betrieb und Sicherheit",
     title: "Server, Team und Zugriffsrechte",
     intro: "Betreibe Open Inventory auf deinem Server. Lege für jede Organisation fest, wer Bestände buchen, Preise sehen und Zugänge verwalten darf.",
     description: "Richte den Server mit Docker Compose ein, verwalte Rollen und Single Sign-on, wähle Benachrichtigungen und begrenze KI-Kosten.",
@@ -786,7 +773,6 @@ export const featureGroups: FeatureGroup[] = [
       },
     ],
     example: {
-      eyebrow: "Beispiel · Eigene Instanz",
       title: "Was auf deinem Server gespeichert wird",
       copy: "Web-App und API laufen im Container. PostgreSQL speichert die Einträge, ein separates Volume die Uploads. Externe Dienste für Anmeldung, KI und Dateispeicher richtest du bei Bedarf ein.",
       facts: [
@@ -876,7 +862,6 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "raumbuchung",
     menuTitle: "Raumbuchung",
-    eyebrow: "07 · Raumbuchung",
     title: "Räume und Arbeitsplätze buchen",
     intro: "Finde einen freien Raum mit der passenden Ausstattung. Reserviere ihn für jetzt, später oder als Serie. Ein E-Paper-Display von Paperless Paper zeigt an der Tür, wann der Raum wieder frei ist.",
     description: "Raumbuchung mit Raumfinder, Grundriss, Serienterminen, Check-in, Google- und Microsoft-Kalendern, Auswertungen und Türschildern von Paperless Paper.",
@@ -974,7 +959,6 @@ export const featureGroups: FeatureGroup[] = [
       { title: "Aktualisierung einstellen", copy: "Optional koppelst du die Anzeige per Einmalcode für Content Push. Änderungen stoßen dann ein neues Bild an. Ein schlafender Rahmen holt es bei seinem nächsten Abruf ab. In den Einstellungen siehst du den Zustellstatus je Rahmen." },
     ],
     example: {
-      eyebrow: "Beispiel · Besprechungsraum",
       title: "Jeden zweiten Dienstag im Monat ins Studio",
       copy: "Das Designteam braucht sechs Plätze und einen Bildschirm. Es legt den Termin als monatliche Serie an. Für einen Workshop mit mehr Gästen verschiebt es nur das betreffende Treffen in einen größeren Raum.",
       facts: [{ label: "Suche", value: "6 Plätze · Bildschirm" }, { label: "Wiederholung", value: "Zweiter Dienstag" }, { label: "Raumwechsel", value: "Einzelner Termin" }],

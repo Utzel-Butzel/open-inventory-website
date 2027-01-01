@@ -11,9 +11,7 @@ export function OldStoragePhotos({ locale }: { locale: MarketingLocale }) {
   const de = locale === "de";
   return (
     <div className="site-shell mt-12 border-t border-border pt-10">
-      <p className="site-eyebrow">{de ? "Die Ausgangssituation" : "The starting point"}</p>
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight">{de ? "Regale allein schaffen noch keine Übersicht." : "Shelves alone don’t tell you what you have."}</h3>
-      <p className="mt-4 max-w-3xl text-base leading-8 text-muted">{de ? "Diese älteren Aufnahmen zeigen die Situation vor der neuen Beschriftung: lose Kartons, einzelne Markierungen und viele Regalfächer ohne einheitliche Zuordnung. Genau da sollen die neuen Etiketten und ein gemeinsames Inventar helfen." : "These older photos show the situation before the new labels: loose boxes, scattered markings and many shelves without consistent identification. This is where the new labels and a shared inventory are meant to help."}</p>
+      <h3 className="mt-4 text-2xl font-semibold tracking-tight">{de ? "Unser Lager vor der Beschriftung" : "Our shelves before labelling"}</h3>
       <div className="mt-7 grid grid-cols-2 gap-5 md:grid-cols-3">
         {photos.map((photo, index) => (
           <figure key={photo.src} className={index === 0 ? "col-span-2 md:col-span-1" : undefined}>

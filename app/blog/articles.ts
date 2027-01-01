@@ -9,7 +9,6 @@ export type ArticleLink = {
 
 export type ArticleSection = {
   id: string;
-  eyebrow?: string;
   title: string;
   paragraphs?: string[];
   steps?: Array<{
@@ -34,8 +33,6 @@ export type BlogArticle = {
   publishedAt: string;
   publishedLabel: string;
   readingTime: string;
-  accent: string;
-  accentSoft: string;
   cover: {
     src: string;
     alt: string;
@@ -52,17 +49,15 @@ export const articles: BlogArticle[] = [
   {
     slug: "serienerfassung-in-sekunden",
     category: "Workflow",
-    title: "Serienerfassung: Was beim Batch-Workflow Zeit spart",
+    title: "Wie die Serienerfassung Fotos verarbeitet",
     shortTitle: "Serienerfassung als Batch",
     excerpt:
-      "Standort und Typ werden einmal gesetzt. Jede Aufnahme landet in einer Queue; Upload, Analyse und Cover laufen weiter, während du das nächste Objekt fotografierst.",
+      "Du legst Standort und Typ einmal für die ganze Serie fest. Während du den nächsten Gegenstand fotografierst, lädt die App die bisherigen Bilder hoch und verarbeitet sie.",
     description:
       "Technischer Überblick über Batch-Erfassung, Queue-Stufen und Idempotenz in Web-Client und nativer iOS-App.",
     publishedAt: "2026-08-13",
     publishedLabel: "13. August 2026",
     readingTime: "7 Min. Lesezeit",
-    accent: "from-[#665cff] to-[#9088ff]",
-    accentSoft: "bg-brand-soft text-brand",
     cover: {
       src: "/marketing/photography/workshop-team.webp",
       alt: "Drei Personen mit Schutzbrillen arbeiten gemeinsam an einer Maschine in einer Werkstatt.",
@@ -79,7 +74,6 @@ export const articles: BlogArticle[] = [
     sections: [
       {
         id: "warum-serienerfassung",
-        eyebrow: "Das eigentliche Problem",
         title: "Welche Eingaben pro Batch wiederverwendet werden",
         paragraphs: [
           "Bei einer Serie kosten die wiederholten Kontextwechsel mehr Zeit als ein einzelnes Textfeld. Typ und Standort ändern sich innerhalb eines Regals oft nicht. Deshalb setzt du diese Werte einmal und übernimmst sie für die folgenden Aufnahmen.",
@@ -89,7 +83,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "workflow",
-        eyebrow: "Der Ablauf",
         title: "Die Queue in fünf Schritten",
         steps: [
           {
@@ -121,7 +114,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "browser-oder-ios",
-        eyebrow: "Browser und iPhone",
         title: "Web-Client und iOS-App im Vergleich",
         paragraphs: [
           "Der Web-Client kombiniert Browser-Kamera und vorhandene Dateien. Das passt zu Laptop oder Tablet am Arbeitstisch. Die native SwiftUI-App nutzt AVFoundation direkt und enthält zusätzlich Code-Scanner und RoomPlan-Pfade.",
@@ -136,7 +128,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "danach",
-        eyebrow: "Nach der Aufnahme",
         title: "Nach der Verarbeitung: Felder und Bilder prüfen",
         paragraphs: [
           "Die Queue liefert zunächst einen bearbeitbaren Datensatz. Danach musst du prüfen, ob Standort, Tracking-Modus, Menge und Bilder zum realen Objekt passen. Für Seriennummern oder sicherheitsrelevante Angaben sollte kein Modellvorschlag ungeprüft übernommen werden.",
@@ -171,17 +162,15 @@ export const articles: BlogArticle[] = [
   {
     slug: "mengenbestand-oder-serialisiert",
     category: "Grundlagen",
-    title: "Mengenbestand oder serialisiert: Unterschiede im Datenmodell",
+    title: "Wann braucht ein Gerät einen eigenen Eintrag?",
     shortTitle: "Bulk und serialisiert",
     excerpt:
-      "Im Bulk-Modus wird eine Menge gebucht. Im serialisierten Modus hat jede Einheit Code, Status und Standort. Der Wechsel hat technische Nebenbedingungen.",
+      "Bei Schrauben genügt die Stückzahl pro Fach. Bei einem Bohrschrauber willst du wissen, welches Gerät ausgeliehen ist. Wie speichert Open Inventory diesen Unterschied?",
     description:
       "Technischer Vergleich von Bulk- und serialisiertem Tracking in Open Inventory, inklusive Bewegungen und Moduswechsel.",
     publishedAt: "2026-08-10",
     publishedLabel: "10. August 2026",
     readingTime: "8 Min. Lesezeit",
-    accent: "from-[#1eaf82] to-[#8ff0cc]",
-    accentSoft: "bg-success-soft text-success",
     cover: {
       src: "/marketing/photography/warehouse-scan.webp",
       alt: "Ein Lagerarbeiter scannt ein verpacktes Produkt am Regal mit einem Handscanner und hält ein Tablet.",
@@ -198,7 +187,6 @@ export const articles: BlogArticle[] = [
     sections: [
       {
         id: "unterschied",
-        eyebrow: "Zwei Modelle",
         title: "trackingMode legt die Buchungslogik fest",
         paragraphs: [
           "In der API heißt der Schalter `trackingMode`; in PostgreSQL liegt er als `stock_settings.tracking_mode`. `bulk` erlaubt Mengenbuchungen und Bestände pro Standort. Das passt zu Schrauben, Kabelbindern oder identischen Ersatzteilen.",
@@ -208,7 +196,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "entscheidung",
-        eyebrow: "Entscheidungshilfe",
         title: "Entscheidungskriterien",
         steps: [
           {
@@ -235,7 +222,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "beispiele",
-        eyebrow: "Praxis",
         title: "Beispiele für beide Modi",
         bullets: [
           "Makerspace: M4-Schrauben als Mengenbestand; Akkuschrauber mit Inventaretikett als serialisierte Einheiten.",
@@ -252,7 +238,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "wechsel",
-        eyebrow: "Grenzen",
         title: "Was beim Moduswechsel geprüft wird",
         paragraphs: [
           "Beim Wechsel von Bulk zu serialisiert erzeugt Open Inventory eine Einheit pro vorhandener Menge. Dafür müssen Variantenbestände auf null stehen, aktive Zuweisungen oder Reservierungen beendet sein und Bulk-Bestand am Ort „Unassigned“ liegen. Pro Konvertierung gilt außerdem ein Limit von 5.000 Einheiten.",
@@ -288,17 +273,15 @@ export const articles: BlogArticle[] = [
   {
     slug: "qr-etiketten-im-makerspace",
     category: "Makerspace",
-    title: "QR-Etiketten im Makerspace: Link, Layout und Scan-Workflow",
+    title: "QR-Etiketten für die Werkzeugausgabe",
     shortTitle: "QR-Etiketten im Makerspace",
     excerpt:
-      "Das Ressourcenetikett enthält einen kompakten Link unter /r/{code}. Layout, Material und Scan-Workflow entscheiden, ob es in der Werkstatt funktioniert.",
+      "Ein Scan am Werkzeugkoffer öffnet den passenden Eintrag. Wie du den Aufkleber bei Werkstattlicht testest und die Ausgabe des Geräts dokumentierst.",
     description:
       "Technischer Überblick über kompakte Ressourcenlinks, Etikettenlayout, Druck und transaktionale Scan-Workflows.",
     publishedAt: "2026-08-07",
     publishedLabel: "7. August 2026",
     readingTime: "9 Min. Lesezeit",
-    accent: "from-[#f09b32] to-[#f7c84d]",
-    accentSoft: "bg-warning-soft text-warning",
     cover: {
       src: "/marketing/photography/qr-package-scan.webp",
       alt: "Eine Person hält ein Smartphone über einen QR-Aufkleber auf einem Karton.",
@@ -315,7 +298,6 @@ export const articles: BlogArticle[] = [
     sections: [
       {
         id: "mehr-als-code",
-        eyebrow: "Vor dem Druck",
         title: "Was im Ressourcen-QR steckt",
         paragraphs: [
           "`lib/resource-short-link.ts` erzeugt aus der Resource-UUID einen kurzen Code. Das Etikett kodiert dann eine URL unter `/r/{code}`. Die Route löst den Code serverseitig wieder in die UUID auf und leitet zum Datensatz weiter.",
@@ -325,7 +307,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "workflow",
-        eyebrow: "Werkstatt-Workflow",
         title: "Pilot mit echten Werkzeugen",
         steps: [
           {
@@ -352,7 +333,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "scan-workflows",
-        eyebrow: "Zwei Arten von Scan",
         title: "Was passiert beim Scannen?",
         paragraphs: [
           "Der QR-Code auf dem Geräteetikett öffnet den Eintrag. Für eine Ausleihe prüfst du, ob die Seriennummer stimmt, und erfasst die Übergabe.",
@@ -367,7 +347,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "material",
-        eyebrow: "Physische Realität",
         title: "Drucker und Material sind Teil des Systems",
         paragraphs: [
           "Staub, Öl, Abrieb, Rundungen und Metallflächen entscheiden über die Lebensdauer eines Etiketts. Reinige die Fläche, wähle ein für den Untergrund geeignetes Material und platziere den Code dort, wo er beim normalen Gebrauch nicht übergriffen wird. Bei kleinen, heißen oder stark beanspruchten Werkzeugen kann ein Anhänger besser sein als ein Aufkleber.",
@@ -403,17 +382,15 @@ export const articles: BlogArticle[] = [
   {
     slug: "warum-inventar-selbst-hosten",
     category: "Open Source",
-    title: "Inventar selbst hosten: Komponenten und Betriebsaufgaben",
+    title: "Was auf deinem Inventarserver läuft",
     shortTitle: "Self-Hosting im Betrieb",
     excerpt:
-      "Next.js, PostgreSQL und Upload-Speicher lassen sich selbst betreiben. Dafür müssen Backups, TLS, Updates und externe Datenpfade sauber konfiguriert werden.",
+      "Wo speichert Open Inventory die Fotos? Welche Daten gehören ins Backup? Ein Blick auf die Dienste im Docker-Setup und die Aufgaben beim Betrieb.",
     description:
       "Technischer Überblick über den selbst gehosteten Open-Inventory-Stack, externe Dienste und laufende Betriebsaufgaben.",
     publishedAt: "2026-08-04",
     publishedLabel: "4. August 2026",
     readingTime: "8 Min. Lesezeit",
-    accent: "from-[#272936] to-[#665cff]",
-    accentSoft: "bg-surface-muted text-foreground",
     cover: {
       src: "/marketing/photography/server-rack.webp",
       alt: "Nahaufnahme von verkabelter Rack-Hardware mit orangefarbenen Patchkabeln.",
@@ -430,7 +407,6 @@ export const articles: BlogArticle[] = [
     sections: [
       {
         id: "was-self-hosting-heisst",
-        eyebrow: "Begriffe klären",
         title: "Welche Komponenten selbst laufen",
         paragraphs: [
           "Der eingecheckte Compose-Stack startet PostgreSQL, führt Migrationen aus und startet die Next.js-Anwendung. Persistente Volumes halten Datenbank und lokale Uploads außerhalb des Container-Dateisystems.",
@@ -440,7 +416,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "open-source",
-        eyebrow: "Open Source unter MIT",
         title: "MIT-Lizenz, Quellcode und API",
         paragraphs: [
           "Open Inventory steht unter der MIT-Lizenz. Server, Web-Client, Datenbankschema und iOS-App liegen im selben offenen Repository und können geprüft, verändert und intern verteilt werden, solange die Lizenzbedingungen eingehalten werden.",
@@ -450,7 +425,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "start",
-        eyebrow: "Praktischer Start",
         title: "Lokaler Start mit Docker Compose",
         steps: [
           {
@@ -477,7 +451,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "verantwortung",
-        eyebrow: "Betrieb",
         title: "Backups, Updates, TLS und Monitoring",
         bullets: [
           "Backups: PostgreSQL und Uploads gemeinsam sichern; einen Restore regelmäßig auf einem getrennten Ziel testen.",
@@ -493,7 +466,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "fuer-wen",
-        eyebrow: "Gute Passung",
         title: "Wann Self-Hosting sinnvoll ist",
         paragraphs: [
           "Self-Hosting passt, wenn bereits Docker-Anwendungen betrieben werden, interne API-Integrationen nötig sind oder Datenflüsse selbst dokumentiert werden müssen. Ein kleiner Heimserver reicht für einen Test; produktiver Betrieb braucht trotzdem Backups und Updates.",
@@ -528,24 +500,21 @@ export const articles: BlogArticle[] = [
   {
     slug: "iphone-lidar-inventarisierung",
     category: "iOS-App",
-    title: "iOS-App: Kamera, Outbox, RoomPlan und LiDAR",
+    title: "Wie die iPhone-App Fotos und Räume erfasst",
     shortTitle: "iOS, RoomPlan und LiDAR",
     excerpt:
-      "Die SwiftUI-App nutzt AVFoundation für Fotos und Codes, eine persistente Outbox für Uploads und RoomPlan für parametrische Raumgeometrie.",
+      "Wie die Kamera Barcodes liest, was bei einem abgebrochenen Upload passiert und wie RoomPlan aus einem Raumscan ein Modell erstellt.",
     description:
       "Technischer Überblick über AVFoundation, persistente Upload-Stufen, RoomPlan und ARKit in der Open-Source-iOS-App.",
     publishedAt: "2026-08-01",
     publishedLabel: "1. August 2026",
     readingTime: "9 Min. Lesezeit",
-    accent: "from-[#409cff] to-[#8ff0cc]",
-    accentSoft: "bg-brand-soft text-brand",
     cover: {
-      src: "/marketing/photography/home-labels.webp",
-      alt: "Eine Person sortiert gedruckte Kategorienamen vor beschrifteten Umzugskartons und einem Drucker.",
-      width: 1800,
-      height: 2700,
-      caption:
-        "Reale Kontextfotografie beim Beschriften von Aufbewahrungsboxen. Das Motiv zeigt weder die Open-Inventory-App noch RoomPlan oder LiDAR. Foto: Blue Bird / Pexels.",
+      src: "/marketing/screenshots/web-room-de.png",
+      alt: "Die Lötstation im 3D-Modell der Werkstatt",
+      width: 1590,
+      height: 922,
+      caption: "Die Lötstation im 3D-Modell der Werkstatt",
     },
     takeaways: [
       "AVFoundation liefert Fotos sowie QR- und Barcode-Erkennung",
@@ -555,7 +524,6 @@ export const articles: BlogArticle[] = [
     sections: [
       {
         id: "native-app",
-        eyebrow: "Mehr als eine Webansicht",
         title: "Native Komponenten und unterstützte Codes",
         paragraphs: [
           "Die MIT-lizenzierte SwiftUI-App liegt unter `ios/Inventory`. AVFoundation liefert Kamerabilder und Metadaten für QR, EAN-8/13, UPC-E, Code 128, Data Matrix, PDF417 und Aztec.",
@@ -565,7 +533,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "schneller-rundgang",
-        eyebrow: "Inventarisieren in Sekunden",
         title: "Persistente Outbox und stufenweise API-Aufrufe",
         steps: [
           {
@@ -592,7 +559,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "lidar",
-        eyebrow: "RoomPlan",
         title: "RoomPlan-Geometrie und Objektpositionen",
         paragraphs: [
           "Auf einem LiDAR-fähigen iPhone nimmt RoomPlan Wände, Öffnungen, Böden und erkannte Einrichtungsobjekte als parametrische Szene auf. Räume desselben Durchlaufs teilen sich ein ARKit-Koordinatensystem und können im Web gemeinsam gerendert werden.",
@@ -607,7 +573,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "grenzen",
-        eyebrow: "Vor dem Einsatz",
         title: "Grenzen von Netz, Hardware und Umgebung",
         bullets: [
           "Der Server muss vom iPhone erreichbar sein; Bearer-Tokens werden für öffentliche Hosts nicht über unverschlüsseltes HTTP gesendet.",
@@ -619,7 +584,6 @@ export const articles: BlogArticle[] = [
       },
       {
         id: "offen",
-        eyebrow: "Offen weiterbauen",
         title: "Codepfade im offenen Repository",
         paragraphs: [
           "Server-Routen, DTOs, `APIClient`, `IntakeQueue`, RoomPlan-Controller und SwiftUI-Oberflächen liegen gemeinsam im Open-Source-Repository. Dadurch lässt sich der mobile Request-Pfad vom Foto bis zum Datenbankeintrag direkt nachvollziehen.",

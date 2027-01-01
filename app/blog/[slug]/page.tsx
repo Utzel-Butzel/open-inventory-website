@@ -1,24 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ExternalLink,
-  Github,
-  Info,
-  Lightbulb,
-  TriangleAlert,
-} from "lucide-react";
-
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   MarketingFooter,
   MarketingHeader,
 } from "@/components/marketing/site-chrome";
 import { ArticleProductCapture } from "@/components/marketing/article-product-capture";
-import { EnglishBlogArticlePage } from "@/components/marketing/english-blog-pages";
 import {
   marketingHref,
   marketingOgLocale,
@@ -26,8 +14,8 @@ import {
 } from "@/lib/marketing-i18n";
 import { getMarketingLocale } from "@/lib/marketing-locale";
 
-import { articles, getArticle, githubUrl } from "../articles";
-import { getEnglishArticle } from "../articles.en";
+import { articles, getArticle } from "../articles";
+import { englishArticles, getEnglishArticle } from "../articles.en";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -80,48 +68,6 @@ export async function generateMetadata({
   };
 }
 
-function Note({
-  note,
-}: {
-  note: NonNullable<(typeof articles)[number]["sections"][number]["note"]>;
-}) {
-  const styles = {
-    brand: {
-      wrapper: "border-brand/20 bg-brand-soft",
-      icon: "bg-brand-solid text-on-brand",
-      Icon: Info,
-    },
-    warning: {
-      wrapper: "border-warning/25 bg-warning-soft",
-      icon: "bg-warning text-white",
-      Icon: TriangleAlert,
-    },
-    success: {
-      wrapper: "border-success/25 bg-success-soft",
-      icon: "bg-success text-white",
-      Icon: Lightbulb,
-    },
-  } as const;
-  const style = styles[note.tone ?? "brand"];
-  const Icon = style.Icon;
-
-  return (
-    <aside className={`mt-8 rounded-2xl border p-5 sm:p-6 ${style.wrapper}`}>
-      <div className="flex items-start gap-4">
-        <span className={`grid size-9 shrink-0 place-items-center rounded-[10px] ${style.icon}`}>
-          <Icon className="size-4" aria-hidden="true" />
-        </span>
-        <div>
-          <p className="text-sm font-semibold text-foreground">{note.title}</p>
-          <p className="mt-1.5 text-sm leading-6 text-muted-strong">
-            <InlineCode text={note.body} />
-          </p>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
 function InlineCode({ text }: { text: string }) {
   return text.split(/(`[^`]+`)/g).map((part, index) =>
     part.startsWith("`") && part.endsWith("`") ? (
@@ -146,253 +92,86 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   if (!article) notFound();
 
-  if (locale === "en") return <EnglishBlogArticlePage article={article} />;
-
-  const articleIndex = articles.findIndex((item) => item.slug === article.slug);
-  const nextArticle = articles[(articleIndex + 1) % articles.length];
+  const de = locale === "de";
+  const list = de ? articles : englishArticles;
+  const next = list[(list.indexOf(article) + 1) % list.length];
+  const href = (path: string) => marketingHref(locale, path);
 
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <>
       <MarketingHeader />
-
-      <main id="main-content">
-        <article>
-          <header className="relative overflow-hidden border-b border-border bg-background text-foreground">
-
-            <div className="site-shell relative pb-16 pt-12 sm:pb-24 sm:pt-16">
-              <Link
-                href={marketingHref(locale, "/blog")}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-muted transition hover:text-foreground"
-              >
-                <ArrowLeft className="size-3.5" aria-hidden="true" />
-                Alle Artikel
-              </Link>
-
-              <div className="mt-12 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-muted">
-                <span className="site-eyebrow rounded-md border border-border bg-surface px-3 py-1.5">
-                  {article.category}
-                </span>
-                <time dateTime={article.publishedAt}>{article.publishedLabel}</time>
-                <span aria-hidden="true">·</span>
-                <span>{article.readingTime}</span>
+      <main id="main-content" className="site-shell">
+        <article className="[overflow-wrap:anywhere]">
+          <header className="pt-8 pb-12 sm:pb-16">
+            <Link href={href("/blog")} className="site-link"><ArrowLeft aria-hidden="true" />{de ? "Alle Artikel" : "All articles"}</Link>
+            <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
+              <div>
+                <h1 className="site-title lg:!text-[clamp(42px,4vw,55px)]">{article.title}</h1>
+                <p className="mt-6 max-w-[60ch] text-lg leading-8 text-muted-strong">{article.excerpt}</p>
+                <p className="mt-5 text-sm text-muted">
+                  {article.category} · <time dateTime={article.publishedAt}>{article.publishedLabel}</time> · {article.readingTime}
+                </p>
               </div>
-
-              <h1 className="site-title mt-7 max-w-5xl">
-                {article.title}
-              </h1>
-              <p className="mt-7 max-w-3xl text-[17px] leading-8 text-muted sm:text-[19px]">
-                {article.excerpt}
-              </p>
-
-              <div className="mt-10 flex items-center gap-3 border-t border-border pt-6">
-                <span className="grid size-9 place-items-center rounded-[10px] bg-brand-soft text-xs font-bold text-foreground">
-                  OI
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-foreground">Open Inventory</p>
-                  <p className="mt-0.5 text-[11px] text-muted">Technische Notizen · MIT-lizenziert</p>
-                </div>
-              </div>
+              <ArticleProductCapture slug={article.slug} locale={locale} />
             </div>
           </header>
 
-          <figure className="site-shell pt-10 sm:pt-12">
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-border bg-surface-muted shadow-sm">
-              <Image
-                src={article.cover.src}
-                alt={article.cover.alt}
-                fill
-                sizes="(max-width: 1120px) 100vw, 1056px"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-3 text-xs leading-5 text-muted">
-              {article.cover.caption}
-            </figcaption>
-          </figure>
-
-          <div className="site-shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[220px_minmax(0,760px)] lg:justify-between">
-            <aside className="hidden lg:block">
-              <div className="sticky top-24">
-                <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-                  In diesem Artikel
-                </p>
-                <nav className="mt-3 grid gap-1" aria-label="Inhaltsverzeichnis">
-                  {article.sections.map((section) => (
-                    <Link
-                      key={section.id}
-                      href={marketingHref(locale, `#${section.id}`)}
-                      className="rounded-[10px] px-3 py-2.5 text-[12px] font-medium leading-5 text-muted transition hover:bg-surface hover:text-foreground"
-                    >
-                      {section.title}
-                    </Link>
-                  ))}
-                </nav>
-                <div className="mt-7 border-t border-border px-3 pt-6">
-                  <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-brand hover:text-brand-strong"
-                  >
-                    <Github className="size-3.5" aria-hidden="true" />
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </aside>
-
-            <div className="min-w-0">
-              <section className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
-                <p className="site-eyebrow">
-                  Kurz zusammengefasst
-                </p>
-                <ul className="mt-5 grid gap-4">
-                  {article.takeaways.map((takeaway) => (
-                    <li key={takeaway} className="flex items-start gap-3 text-sm leading-6 text-muted-strong">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success-soft text-success">
-                        <Check className="size-3" strokeWidth={2.5} aria-hidden="true" />
-                      </span>
-                      <InlineCode text={takeaway} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <ArticleProductCapture slug={article.slug} locale="de" />
-
-              <div className="mt-4">
-                {article.sections.map((section, sectionIndex) => (
-                  <section
-                    key={section.id}
-                    id={section.id}
-                    className="scroll-mt-28 border-b border-border py-14 last:border-0 sm:py-16"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-8 place-items-center rounded-[10px] bg-brand-soft text-[11px] font-semibold text-brand">
-                        {String(sectionIndex + 1).padStart(2, "0")}
-                      </span>
-                      {section.eyebrow ? (
-                        <p className="site-eyebrow">
-                          {section.eyebrow}
-                        </p>
-                      ) : null}
+          <div className="grid gap-10 border-t border-border py-12 lg:grid-cols-[240px_minmax(0,720px)] lg:justify-between lg:pr-[5%]">
+            <nav aria-label={de ? "Inhaltsverzeichnis" : "Table of contents"} className="hidden self-start lg:sticky lg:top-28 lg:grid lg:gap-4">
+              {article.sections.map(section => (
+                <a key={section.id} href={"#" + section.id} className="text-sm leading-6 text-muted-strong hover:text-brand hover:underline">{section.title}</a>
+              ))}
+            </nav>
+            <div className="min-w-0 text-[17px] leading-[1.8] text-muted-strong">
+              <ul className="list-disc space-y-3 pl-5">
+                {article.takeaways.map(text => <li key={text}><InlineCode text={text} /></li>)}
+              </ul>
+              {article.sections.map(section => (
+                <section key={section.id} id={section.id} className="mt-12 scroll-mt-28 space-y-6">
+                  <h2 className="text-3xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl">{section.title}</h2>
+                  {section.paragraphs?.map(text => <p key={text}><InlineCode text={text} /></p>)}
+                  {section.steps && (
+                    <ol className="site-steps text-foreground">
+                      {section.steps.map(step => (
+                        <li key={step.title}>
+                          <h3><InlineCode text={step.title} /></h3>
+                          <p><InlineCode text={step.body} /></p>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  {section.bullets && (
+                    <ul className="list-disc space-y-3 pl-5">
+                      {section.bullets.map(text => <li key={text}><InlineCode text={text} /></li>)}
+                    </ul>
+                  )}
+                  {section.note && (
+                    <aside className="border-y border-border py-5 text-base">
+                      <h3 className={section.note.tone === "warning" ? "font-semibold text-warning" : "font-semibold text-foreground"}>{section.note.title}</h3>
+                      <p className="mt-1"><InlineCode text={section.note.body} /></p>
+                    </aside>
+                  )}
+                </section>
+              ))}
+              <section className="mt-14">
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground">{de ? "Weiterführende Links" : "Further reading"}</h2>
+                <dl className="mt-5 divide-y divide-border text-base">
+                  {article.relatedLinks.map(link => (
+                    <div className="py-3" key={link.href}>
+                      <dt><a href={link.external ? link.href : href(link.href)} className="site-link">{link.label}</a></dt>
+                      <dd>{link.description}</dd>
                     </div>
-
-                    <h2 className="mt-5 text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-[42px]">
-                      {section.title}
-                    </h2>
-
-                    {section.paragraphs ? (
-                      <div className="mt-7 space-y-5 text-[15px] leading-7 text-muted-strong sm:text-base sm:leading-8">
-                        {section.paragraphs.map((paragraph) => (
-                          <p key={paragraph}>
-                            <InlineCode text={paragraph} />
-                          </p>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    {section.steps ? (
-                      <ol className="mt-8 grid gap-4">
-                        {section.steps.map((step, index) => (
-                          <li key={step.title} className="grid gap-4 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-[40px_1fr] sm:p-6">
-                            <span className="grid size-10 place-items-center rounded-[10px] bg-strong font-mono text-xs font-semibold text-on-strong">
-                              {String(index + 1).padStart(2, "0")}
-                            </span>
-                            <div>
-                              <h3 className="text-base font-semibold tracking-[-0.02em] text-foreground">
-                                <InlineCode text={step.title} />
-                              </h3>
-                              <p className="mt-2 text-sm leading-6 text-muted">
-                                <InlineCode text={step.body} />
-                              </p>
-                            </div>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : null}
-
-                    {section.bullets ? (
-                      <ul className="mt-8 grid gap-3">
-                        {section.bullets.map((bullet) => (
-                          <li key={bullet} className="flex items-start gap-3 rounded-[10px] bg-surface-subtle px-4 py-3.5 text-sm leading-6 text-muted-strong">
-                            <Check className="mt-1 size-3.5 shrink-0 text-brand" strokeWidth={2.5} aria-hidden="true" />
-                            <InlineCode text={bullet} />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    {section.note ? <Note note={section.note} /> : null}
-                  </section>
-                ))}
-              </div>
-
-              <section className="border-t border-border pt-14 sm:pt-16">
-                <p className="site-eyebrow">
-                  Weiterführend
-                </p>
-                <h2 className="mt-3 text-[30px] font-semibold tracking-[-0.03em] text-foreground">
-                  Vom Artikel in die Praxis
-                </h2>
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                  {article.relatedLinks.map((link) => {
-                    const content = (
-                      <>
-                        <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-sm font-semibold text-foreground">{link.label}</h3>
-                          {link.external ? (
-                            <ExternalLink className="size-3.5 shrink-0 text-muted transition group-hover:text-brand" aria-hidden="true" />
-                          ) : (
-                            <ArrowRight className="size-3.5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
-                          )}
-                        </div>
-                        <p className="mt-2 text-xs leading-5 text-muted">{link.description}</p>
-                      </>
-                    );
-
-                    const classes = "group rounded-2xl border border-border bg-surface p-5 transition hover:border-border-strong hover:shadow-md";
-
-                    return link.external ? (
-                      <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className={classes}>
-                        {content}
-                      </a>
-                    ) : (
-                      <Link key={link.href} href={marketingHref(locale, link.href)} className={classes}>
-                        {content}
-                      </Link>
-                    );
-                  })}
-                </div>
+                  ))}
+                </dl>
               </section>
             </div>
           </div>
         </article>
-
-        <section className="border-t border-border bg-surface-subtle">
-          <div className="site-shell py-16 sm:py-20">
-            <p className="site-eyebrow">
-              Als Nächstes
-            </p>
-            <Link href={marketingHref(locale, `/blog/${nextArticle.slug}`)} className="group mt-4 flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-7 shadow-sm transition hover:border-border-strong sm:flex-row sm:items-end sm:p-9">
-              <div>
-                <span className="site-eyebrow rounded-full px-3 py-1.5 bg-brand-soft">
-                  {nextArticle.category}
-                </span>
-                <h2 className="mt-5 max-w-2xl text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-[34px]">
-                  {nextArticle.title}
-                </h2>
-              </div>
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-strong text-on-strong transition group-hover:translate-x-1">
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </span>
-            </Link>
-          </div>
-        </section>
+        <Link href={href("/blog/" + next.slug)} className="flex items-center justify-between gap-6 border-t border-border py-10 text-xl font-semibold hover:text-brand">
+          {next.title}<ArrowRight className="shrink-0" aria-hidden="true" />
+        </Link>
       </main>
-
       <MarketingFooter />
-    </div>
+    </>
   );
 }

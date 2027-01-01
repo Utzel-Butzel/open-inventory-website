@@ -3,9 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { MarketingFooter, MarketingHeader } from "./site-chrome";
 import { marketingHref, type MarketingLocale } from "@/lib/marketing-i18n";
-import { publicDemoUrl } from "@/lib/site-config";
 import { useCaseWebCaptures, type UseCase } from "@/app/use-cases/use-cases";
-import { AiPhotoExample } from "./ai-photo-example";
+import { ProductCapture } from "./product-capture";
 import styles from "./use-case-detail.module.css";
 
 // These are example workflows, not customer testimonials or usage claims.
@@ -57,26 +56,18 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: M
           <Link href={href("/use-cases")} className="site-link"><ArrowLeft aria-hidden="true" />{de ? "Alle Einsatzbereiche" : "All use cases"}</Link>
           <div className={styles.heroGrid}>
             <div>
-              <p className={styles.label}>{useCase.eyebrow}</p>
               <h1>{example ? useCase.title : question}</h1>
               <p className={styles.intro}>{useCase.description}</p>
               {example && <p className={styles.note}><a href={example.url} className="site-link">{example.name}<ArrowRight aria-hidden="true" /></a></p>}
-              <div className={styles.actions}>
-                <a href={publicDemoUrl} className="site-button site-button-primary">{de ? "Demo ausprobieren" : "Try the demo"}<ArrowRight className="size-4" aria-hidden="true" /></a>
-                <Link href={href("/docs#docker")} className="site-link">{de ? "Selbst hosten" : "Host it yourself"}</Link>
-              </div>
-              <p className={styles.note}>{de ? "Kostenlose Software · MIT-Lizenz · Eigener Server erforderlich" : "Free software · MIT license · Requires your own server"}</p>
             </div>
             {example?.photoCaption && useCase.image ? (
             <figure className={styles.product}>
               <Image src={useCase.image} alt={useCase.imageAlt ?? ""} width={1920} height={1280} preload sizes="(max-width: 900px) 92vw, 650px" className="h-auto w-full" />
               <figcaption>{example.photoCaption}</figcaption>
             </figure>
-            ) : useCase.slug === "makerspace" && !example ? <AiPhotoExample locale={locale} eager /> : (
-            <figure className={styles.product}>
-              <Image src={useCaseWebCaptures[useCase.slug]} alt={caption} width={1440} height={960} preload sizes="(max-width: 900px) 92vw, 650px" className="h-auto w-full" />
-              <figcaption>{caption} · {de ? "Beispieldaten" : "Demo data, German interface"}</figcaption>
-            </figure>
+            ) : (
+              <ProductCapture locale={locale} src={useCaseWebCaptures[useCase.slug]} width={1440} height={960}
+                alt={caption} caption={caption + (de ? " mit Beispieldaten" : " with demo data in German")} eager />
             )}
           </div>
         </section>
@@ -84,27 +75,24 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: M
         {!example && <section className={styles.workflow}>
           <div className={`site-shell ${styles.workflowGrid}`}>
             <div>
-              <p className={styles.label}>{de ? "Ein Beispiel aus dem Alltag" : "An everyday example"}</p>
               <h2>{workflow}</h2>
               <p className={styles.body}>{useCase.challenge}</p>
             </div>
-            <ol className={styles.steps}>
-              {useCase.steps.map((step, index) => <li key={step.title}>
-                <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <div><h3>{step.title}</h3><p>{step.description}</p></div>
+            <ol className="site-steps">
+              {useCase.steps.map(step => <li key={step.title}>
+                <h3>{step.title}</h3><p>{step.description}</p>
               </li>)}
             </ol>
           </div>
         </section>}
 
         <section className={`site-shell ${styles.features}`}>
-          <p className={styles.label}>{example ? (de ? "Dafür ist Open Inventory gedacht" : "Where Open Inventory helps") : (de ? "Im Detail" : "In detail")}</p>
           <h2>{example?.sectionTitle ?? features}</h2>
           {example && <p className={styles.body}>{useCase.challenge}</p>}
-          <dl className={styles.featureList}>
+          <dl className="site-rows my-8">
             {useCase.features.map(feature => (
               <div key={feature.title}>
-                <dt>{feature.href ? <Link href={href(feature.href)} className="site-link">{feature.title}<ArrowRight className="size-4" aria-hidden="true" /></Link> : feature.title}</dt>
+                <dt>{feature.href ? <Link href={href(feature.href)} className="hover:text-brand underline decoration-border-strong underline-offset-4">{feature.title}</Link> : feature.title}</dt>
                 <dd>{feature.description}</dd>
               </div>
             ))}
@@ -112,12 +100,6 @@ export function UseCaseDetail({ useCase, locale }: { useCase: UseCase; locale: M
           <Link href={href("/features")} className="site-link">{de ? "Alle Funktionen ansehen" : "Explore all features"}<ArrowRight aria-hidden="true" /></Link>
         </section>
 
-        {!example && <section className={styles.closing}>
-          <div className={`site-shell ${styles.workflowGrid}`}>
-            <div><h2>{de ? "Passt das zu eurem Alltag?" : "Does it fit your day-to-day work?"}</h2><p className={styles.body}>{de ? "In der Demo kannst du Einträge, Standorte und Bestände ansehen. Für eigene Daten installierst du Open Inventory auf deinem Server." : "Explore records, locations and stock in the demo. To manage your own data, install Open Inventory on your server."}</p><div className={styles.actions}><a href={publicDemoUrl} className="site-button site-button-primary">{de ? "Live-Demo öffnen" : "Open live demo"}</a><Link className="site-link" href={href("/docs#docker")}>{de ? "Installationsanleitung" : "Installation guide"}<ArrowRight aria-hidden="true" /></Link></div></div>
-            <div className={styles.related}><p className={styles.label}>{de ? "Betrieb und Apps" : "Hosting and apps"}</p><p>{de ? "Du kümmerst dich um Zugang, Updates und Backups. Die mobilen Apps verbinden sich mit derselben Installation." : "You manage access, updates and backups. The mobile apps connect to the same installation."}</p><Link className="site-link" href={href("/open-source")}>{de ? "Lizenz und eigener Betrieb" : "License and self-hosting"}<ArrowRight aria-hidden="true" /></Link><Link className="site-link" href={href("/app#app-downloads")}>{de ? "Apps und Verfügbarkeit" : "Apps and availability"}<ArrowRight aria-hidden="true" /></Link></div>
-          </div>
-        </section>}
       </main>
       <MarketingFooter />
     </div>

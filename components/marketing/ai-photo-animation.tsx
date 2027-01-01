@@ -63,14 +63,14 @@ export function AiPhotoAnimation({ locale }: { locale: MarketingLocale }) {
           ))}
           <div className={styles.revealEdge} aria-hidden="true" />
         </div>
-        <div className={styles.stageLabel} aria-hidden="true"><span>0{step + 1}</span>{labels[step]}</div>
+        <div className={styles.stageLabel} aria-hidden="true">{labels[step]}</div>
         {!reducedMotion && <button type="button" className={styles.playback} onClick={() => setPlaying(current => !current)} aria-label={playing ? (de ? "Animation pausieren" : "Pause animation") : (de ? "Animation abspielen" : "Play animation")} title={playing ? (de ? "Pausieren" : "Pause") : (de ? "Abspielen" : "Play")}>
           {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
         </button>}
       </div>
       <div className={styles.steps} role="group" aria-label={de ? "Bildbearbeitung vergleichen" : "Compare image editing steps"}>
         {labels.map((label, index) => <button key={label} type="button" aria-pressed={step === index} className={styles.step} onClick={() => { setPlaying(false); setStep(index); }}>
-          <span className={styles.stepNumber}>0{index + 1}</span><span>{label}</span>
+          <span>{label}</span>
           <span className={styles.track} aria-hidden="true">{step === index && <span key={`${step}-${running}`} className={running ? styles.progress : styles.selected} />}</span>
         </button>)}
       </div>
